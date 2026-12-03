@@ -1,6 +1,9 @@
 # Raw traces are downloaded with traces/<category>/download_raw_data.py
 traces/fine_tuning/raw_data/
 traces/inference/raw_data/
+# Parsed traces that are not in git: Copilot is over GitHub's 100 MB limit, the licence of Swiss AI is unclear
+traces/inference/parsed_data/ghcp-2026/
+traces/inference/parsed_data/swissai/
 __pycache__/
 
 .venv/

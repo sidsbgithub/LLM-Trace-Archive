@@ -1,0 +1,36 @@
+[
+  {
+    "gpu_id": "A100-SXM4-80GB",
+    "name": "NVIDIA A100 80GB (SXM4)",
+    "memory_gb": 80,
+    "memory_bandwidth_gbps": 2039,
+    "fp_16_tensor_core_tflops": 312,
+    "gpu_cores": 6912,
+    "gpu_core_max_mhz": 1410,
+    "base_power_w": 400,
+    "mfu_factor": 0.4513,
+    "network_bandwidth_gbps": 4800,
+    "idle_power_w": 75,
+    "max_power_w": 400,
+    "mse_calib_factor": 1.0,
+    "spec_source": "Kavier library, NVIDIA-A100-SXM4-80GB",
+    "note": "Bristen cluster. The paper only says A100; CSCS documents 80 GB nodes and a variant with 96 GB."
+  },
+  {
+    "gpu_id": "GH200-96GB",
+    "name": "NVIDIA GH200 Grace Hopper (96 GB HBM3)",
+    "memory_gb": 96,
+    "memory_bandwidth_gbps": 4000,
+    "fp_16_tensor_core_tflops": 990,
+    "gpu_cores": 16896,
+    "gpu_core_max_mhz": 1980,
+    "base_power_w": null,
+    "mfu_factor": null,
+    "network_bandwidth_gbps": null,
+    "idle_power_w": null,
+    "max_power_w": null,
+    "mse_calib_factor": null,
+    "spec_source": "NVIDIA GH200 datasheet; cores = 132 SMs x 128, clock derived from 67 TFLOPS FP32",
+    "note": "Clariden and Breithorn clusters. The power is configurable, 450 to 1000 W for CPU and GPU together, so base_power_w has to be chosen for a simulation."
+  }
+]

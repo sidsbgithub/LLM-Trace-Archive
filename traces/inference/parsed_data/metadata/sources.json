@@ -1,0 +1,65 @@
+[
+  {
+    "source_id": "azure-2023",
+    "name": "Azure LLM Inference Trace 2023",
+    "paper": "Splitwise: Efficient Generative LLM Inference Using Phase Splitting",
+    "venue": "ISCA 2024",
+    "link": "https://www.microsoft.com/en-us/research/publication/splitwise-efficient-generative-llm-inference-using-phase-splitting/",
+    "repository": "https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "source_id": "azure-2025",
+    "name": "Azure LMM Inference Trace 2025",
+    "paper": "ModServe: Modality- and Stage-Aware Resource Disaggregation for Scalable Multimodal Model Serving",
+    "venue": "SoCC 2025",
+    "link": "https://arxiv.org/abs/2502.00937",
+    "repository": "https://github.com/Azure/AzurePublicDataset/blob/master/AzureLMMInferenceDataset2025.md",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "source_id": "ghcp-2026",
+    "name": "GitHub Copilot Coding Agent Traces 2026",
+    "paper": "Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale",
+    "venue": "arXiv preprint 2026",
+    "link": "https://arxiv.org/abs/2608.00101",
+    "repository": "https://github.com/Azure/AzurePublicDataset/blob/master/GitHubCopilotCodingAgentDataset2026.md",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "source_id": "mooncake",
+    "name": "Mooncake FAST'25 traces (Moonshot AI, Kimi)",
+    "paper": "Mooncake: Trading More Storage for Less Computation - A KVCache-centric Architecture for Serving LLM Chatbot",
+    "venue": "FAST 2025",
+    "link": "https://www.usenix.org/conference/fast25/presentation/qin",
+    "repository": "https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release",
+    "license": "Apache-2.0"
+  },
+  {
+    "source_id": "qwen-bailian",
+    "name": "Qwen-Bailian usage traces (Alibaba Cloud)",
+    "paper": "KVCache Cache in the Wild: Characterizing and Optimizing KVCache Cache at a Large Cloud Provider",
+    "venue": "USENIX ATC 2025",
+    "link": "https://www.usenix.org/conference/atc25/presentation/wang-jiahao",
+    "repository": "https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon",
+    "license": "Apache-2.0"
+  },
+  {
+    "source_id": "servegen",
+    "name": "ServeGen (Alibaba Cloud Model Studio)",
+    "paper": "ServeGen: Workload Characterization and Generation of Large Language Model Serving in Production (conversations); Batched in Back: Characterizing and Optimizing Offline LLM Inference in Production with ACDC (offline)",
+    "venue": "NSDI 2026 (conversations); SOSP 2026 (offline)",
+    "link": "https://arxiv.org/abs/2505.09999 (conversations); https://doi.org/10.1145/3830418.3843877 (offline)",
+    "repository": "https://github.com/alibaba/ServeGen",
+    "license": "Apache-2.0"
+  },
+  {
+    "source_id": "swissai",
+    "name": "Swiss AI / DataSys LLM serving trace (ETH Zurich)",
+    "paper": "OpenTela: Unifying Decentralized Computing Resources for Heterogeneous LLM Serving",
+    "venue": "OSDI 2026",
+    "link": "https://www.usenix.org/conference/osdi26/presentation/yao",
+    "repository": "https://huggingface.co/datasets/eth-easl/swissai-serving-trace",
+    "license": "unclear ('other', no terms given): do not redistribute"
+  }
+]

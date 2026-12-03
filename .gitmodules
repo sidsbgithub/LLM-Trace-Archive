@@ -1,0 +1,4 @@
+[submodule "external/kavier"]
+	path = external/kavier
+	url = https://github.com/sidsbgithub/Kavier
+	branch = add-qwen3-32b

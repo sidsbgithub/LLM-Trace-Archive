@@ -4,6 +4,8 @@ traces/inference/raw_data/
 # Parsed traces that are not in git: Copilot is over GitHub's 100 MB limit, the licence of Swiss AI is unclear
 traces/inference/parsed_data/ghcp-2026/
 traces/inference/parsed_data/swissai/
+# Built from parsed_data/ with traces/inference/kavier_scripts/to_kavier.py
+traces/inference/kavier_data/
 __pycache__/
 
 .venv/

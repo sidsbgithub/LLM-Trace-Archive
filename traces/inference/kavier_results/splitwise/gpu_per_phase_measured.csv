@@ -1,0 +1,5 @@
+trace,phase,measured_ms_a100,measured_ms_h100,time_h100_vs_a100,energy_h100_vs_a100,cost_h100_vs_a100,time_best,energy_best,cost_best,best,best_kavier
+azure-2023/code,prefill,185,95,0.513514,0.897561,1.10872,H100,H100,A100,H100,H100
+azure-2023/code,decode,52,31,0.596154,1.04201,1.28715,H100,A100,A100,A100,A100
+azure-2023/conv,prefill,155,84,0.541935,0.94724,1.17009,H100,H100,A100,H100,H100
+azure-2023/conv,decode,40,28,0.7,1.22352,1.51136,H100,A100,A100,A100,A100

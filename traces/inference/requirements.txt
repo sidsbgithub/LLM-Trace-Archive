@@ -1,6 +1,8 @@
 # for parser_scripts/, kavier_scripts/ and analysis_scripts/; download_scripts/ only need Python
 matplotlib>=3.9
+cachetools>=6.1  # for Kavier in kavier_scripts/splitwise_scenario.py, as is tqdm
 numpy>=2.0
 orjson>=3.10
 pandas>=2.2
 pyarrow>=17
+tqdm>=4.67

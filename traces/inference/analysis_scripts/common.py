@@ -66,10 +66,10 @@ def seconds(x):
 
 
 class Report:
-    """Collects the tables and charts of one topic in analysis_results/<topic>/ and writes them to report.md."""
+    """Collects the tables and charts of one topic in <out_dir>/<topic>/ and writes them to report.md."""
 
-    def __init__(self, topic, title, intro):
-        self.dir = OUT_DIR / topic
+    def __init__(self, topic, title, intro, out_dir=OUT_DIR):
+        self.dir = out_dir / topic
         self.dir.mkdir(parents=True, exist_ok=True)
         for old in [*self.dir.glob("*.csv"), *self.dir.glob("*.png"), *self.dir.glob("report.md")]:
             old.unlink()  # no leftovers of traces that are not present any more

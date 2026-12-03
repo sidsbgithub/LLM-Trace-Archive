@@ -7,8 +7,9 @@ download_scripts/  one script per source + common.py; they fill raw_data/
 raw_data/          original files, not in git
 parser_scripts/    one parser per source + common.py (schema, row rule, writer, metadata)
 parsed_data/       <source>/<trace>.parquet and metadata/*.json
-kavier_scripts/    to_kavier.py: parsed_data/ -> kavier_data/
+kavier_scripts/    to_kavier.py: parsed_data/ -> kavier_data/; splitwise_scenario.py: a GPU choice simulated with Kavier
 kavier_data/       the same traces as input files for Kavier, not in git
+kavier_results/    results of splitwise_scenario.py
 analysis_scripts/  one script per topic + common.py; they read parsed_data/
 analysis_results/  tables (CSV, Markdown) and charts (PNG); start with README.md
 ```
@@ -126,6 +127,21 @@ The files only have the columns that `kavier inference` reads, with the requests
   0.01% hits, with 10,000 prompts 38%). `--cache_scope` is `session` by default; use `global` to also share prefixes between sessions
   (Qwen `to-b` has one request per session, so it only has hits with `global`).
 - A hit only compares the first `--prefix_cache_min_tokens` (1,024) tokens, but skips the prefill of the whole prompt.
+
+## Splitwise scenario (`kavier_results/splitwise/`)
+
+Which GPU for the prefill and which for the decode, if we serve the Splitwise traces (`azure-2023`) with Llama 2 70B on A100 and H100?
+
+```
+git submodule update --init                     # once: Kavier is in external/kavier
+cd kavier_scripts
+python3 splitwise_scenario.py                   # ~1 second
+```
+
+It simulates every request on both GPUs with Kavier, compares time, energy and cost of each phase and of the four ways to combine the
+GPUs, and repeats the choice with the speeds measured in the Splitwise paper. See [report.md](kavier_results/splitwise/report.md). Kavier
+has no batching or queueing and does not check if the model fits into the memory, so compare the GPUs and do not use the latencies as
+predictions.
 
 ## Analysis (`analysis_results/`)
 

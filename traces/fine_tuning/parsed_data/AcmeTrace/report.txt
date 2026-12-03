@@ -1,0 +1,15 @@
+===== Report: AcmeTrace =====
+Files read:    2
+Files skipped: 0
+Files read with problems (partial rows kept): 0
+acmetrace_sft_jobs.csv.gz: 66979 rows, 20 columns
+  columns: source_file, source_line, cluster, job_id, user, node_num, gpu_num, cpu_num, mem_per_pod_GB, shared_mem_per_pod, type, state, submit_time, start_time, end_time, fail_time, stop_time, duration, queue, gpu_time
+Notes:
+  - seren: 66971 SFT jobs
+  - kalos: 8 SFT jobs
+  - Only jobs with type == 'SFT' (fine-tuning) are kept; all columns are kept as in the raw CSV.
+  - Columns present in only one cluster's file (kalos: mem_per_pod_GB, shared_mem_per_pod, fail_time, stop_time) are empty for the other cluster.
+  - All *_time columns converted to UTC (seren is logged in +08:00, kalos in +00:00).
+  - user is kept: it is an anonymized cluster ID (e.g. 'u212a'), not a name or email.
+  - source_line is the 1-based line number in the raw CSV (header = line 1).
+  - No time-series data in this source.

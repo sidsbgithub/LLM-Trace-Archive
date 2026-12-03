@@ -1,0 +1,201 @@
+===== Report: mlperf =====
+Files read:    3669
+Files skipped: 180
+  - not a log file (.png): 180 file(s)
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-ac-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5740-240517044141819407406_10/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_10/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_5/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_9/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_2/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-ac-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_5/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_3/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_8/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5730-240516232429153071029_9/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_3/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5731-240517004956429471933_4/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5732-240517021417989338667_7/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_1/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_3/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_4/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_17_to_24.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_25_to_32.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_33_to_40.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_41_to_48.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_49_to_56.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_57_to_64.png
+      mlperf/training_results_v4.0/smc-dc-power/results/64xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5864-240518083207394458159_6/nodes_9_to_16.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5740-240517044141819407406_10/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_10/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_5/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5742-240517053836692164828_9/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_2/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_3/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_4/nodes_1_to_8.png
+      mlperf/training_results_v4.0/smc-dc-power/results/8xSMC-H100-SXM-80GB/llama2_70b_lora/power/result_5788-240517123914680514896_5/nodes_1_to_8.png
+Files read with problems (partial rows kept): 3
+  - mlperf/training_results_v4.1/Lambda/results/lambda_1cc_n4_H100-SXM-80GB_ngc24.04_nemo/llama2_70b_lora/result_240928173116824495865_1.txt: 1 malformed MLLOG line(s) skipped
+  - mlperf/training_results_v5.0/Dell/results/9xXE9712x4GB200/llama2_70b_lora/result_9.txt: no run_stop event (incomplete run)
+  - mlperf/training_results_v5.1/Dell/results/1xXE9780x8B200-SXM-180GB/llama2_70b_lora/result_0.txt: no run_stop event (incomplete run)
+mlperf_runs.csv.gz: 1750 rows, 174 columns
+  columns: source_file, round, submitter_dir, system_dir, benchmark_dir, run_id, run_index, cache_clear, submission_benchmark, submission_org, submission_division, submission_status, submission_platform, seed, global_batch_size, train_samples, eval_samples, opt_learning_rate_warmup_factor, opt_adamw_weight_decay, opt_gradient_clip_norm, gradient_accumulation_steps, opt_learning_rate_training_steps, opt_base_learning_rate, lora_rank, lora_alpha, tracked_stats.throughput, eval_accuracy, run_stop, run_stop.samples_count, run_stop.status, init_start_time_utc, init_stop_time_utc, run_start_time_utc, block_start_time_utc, block_stop_time_utc, eval_start_time_utc, eval_stop_time_utc, run_stop_time_utc, block_start_count, tracked_stats_count, block_stop_count, eval_start_count, eval_accuracy_count, eval_stop_count, time_to_train_s, init_duration_s, n_mllog_events, n_malformed_lines, log_timing_start_local, log_timing_end_local, log_result.benchmark, log_result.field2, log_result.seconds, log_result.vendor, log_result.start_local, train_loss, train_loss_count, power_dir, n_power_files, total_power_kwh, run_stop.duration, tracked_stats.before_model_init, tracked_stats.after_model_init, tracked_stats.warmup_time, tracked_stats.init_finished, tracked_stats.train_step_time, tracked_stats.max_memory_usage, tracked_stats.validation_throughput, cache_clear_count, init_start_count, submission_org_count, submission_status_count, submission_platform_count, opt_learning_rate_warmup_factor_count, target_accuracy, tracked_stats.train_loss, tracked_stats.validation_time, run_stop.step, submission_benchmark_count, submission_division_count, target_accuracy_count, opt_base_learning_rate_count, opt_adamw_weight_decay_count, opt_gradient_clip_norm_count, lora_rank_count, lora_alpha_count, opt_learning_rate_training_steps_count, tflops_per_sec_per_gpu, system.submitter, system.division, system.status, system.system_name, system.number_of_nodes, system.host_processors_per_node, system.host_processor_model_name, system.host_processor_core_count, system.host_processor_vcpu_count, system.host_processor_frequency, system.host_processor_caches, system.host_processor_interconnect, system.host_memory_capacity, system.host_storage_type, system.host_storage_capacity, system.host_networking, system.host_networking_topology, system.host_memory_configuration, system.accelerators_per_node, system.accelerator_model_name, system.accelerator_host_interconnect, system.accelerator_frequency, system.accelerator_on-chip_memories, system.accelerator_memory_configuration, system.accelerator_memory_capacity, system.accelerator_interconnect, system.accelerator_interconnect_topology, system.cooling, system.hw_notes, system.framework, system.other_software_stack.cuda_version, system.other_software_stack.cuda_driver_version, system.other_software_stack.nccl_version, system.other_software_stack.cublas_version, system.other_software_stack.cudnn_version, system.other_software_stack.trt_version, system.other_software_stack.dali_version, system.other_software_stack.openmpi_version, system.operating_system, system.sw_notes, system_json_file, scaling.scaling_factor, system.other_software_stack.mofed_version, system.hardware, system.other_software_stack, system.other_software_stack.kernel_version, system.other_software_stack.nvidia_kernel_driver, system.host_network_card_count, system.other_software_stack.deepspeed_version, system.framework_name, package_checker_params, system.other_software_stack.gds_version, system.other_software_stack.nvidia-fs_version, system.system_type, system.boot_firmware_version, system.disk_controllers, system.disk_drives, system.filesystem, system.management_firmware_version, system.network_speed_mbit, system.nics_enabled_connected, system.nics_enabled_firmware, system.nics_enabled_os, system.number_of_type_nics_installed, system.other_hardware, system.power_management, system.power_supply_details, system.power_supply_quantity_and_rating_watts, system.system_type_detail, system.other_software_stack.rccl_version, system.other_software_stack.python, system.other_software_stack.rocm, system.other_software_stack.rccl, system.other_software_stack.rocm_version, system.other_software_stack.ROCM-SMI version, config.MAX_STEPS, config.LR, config.MINIBS, config.CP, config.FP8_ACT, config.NCCL_NVLS_ENABLE, config.VBOOST_VALUE, config.DGXNNODES, config.DGXNGPU, config.WALLTIME_RUNANDTIME, config.WALLTIME
+mlperf_events.csv.gz: 156585 rows, 24 columns
+  columns: source_file, line_no, time_ms, time_utc, event_type, key, value, meta.samples_count, value.throughput, meta.step, meta.status, meta.lr, meta.curr_global_step, meta.self.gbs, meta.duration, value.before_model_init, value.after_model_init, value.warmup_time, value.init_finished, value.train_step_time, value.max_memory_usage, value.validation_throughput, value.train_loss, value.validation_time
+mlperf_power.csv.gz: 152955 rows, 12 columns
+  columns: source_file, line_no, time_ms, time_utc, event_type, key, value, result_source_file, device, meta.switch_id, meta.measurement_type, meta.host
+Notes:
+  - Only the llama2_70b_lora benchmark is parsed; other benchmarks are out of scope and not listed as skipped.
+  - Dropped as personal data: submission_poc_name, submission_poc_email.
+  - Dropped as noise: MLLOG metadata.file/lineno (logger source location) and non-MLLOG lines (NCCL/NeMo/shell output), except RESULT and TIMING RUN lines.
+  - Identical MLLOG lines repeated by several ranks in a result log are kept once.
+  - time_*_utc come from MLLOG time_ms (epoch, UTC). *_local columns come from shell output with unknown timezone and are NOT UTC.
+  - System-level fields (system.*, scaling.*, config.*) are repeated on every run of that system.

@@ -1,0 +1,3 @@
+INFO AcmeTrace/trace_kalos.csv: 8 SFT jobs out of 62413
+INFO AcmeTrace/trace_seren.csv: 66971 SFT jobs out of 818327
+INFO wrote acmetrace_sft_jobs.csv.gz: 66979 rows x 20 columns

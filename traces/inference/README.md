@@ -7,12 +7,16 @@ download_scripts/  one script per source + common.py; they fill raw_data/
 raw_data/          original files, not in git
 parser_scripts/    one parser per source + common.py (schema, row rule, writer, metadata)
 parsed_data/       <source>/<trace>.parquet and metadata/*.json
+kavier_scripts/    to_kavier.py: parsed_data/ -> kavier_data/
+kavier_data/       the same traces as input files for Kavier, not in git
+analysis_scripts/  one script per topic + common.py; they read parsed_data/
+analysis_results/  tables (CSV, Markdown) and charts (PNG); start with README.md
 ```
 
 ## Run
 
 ```
-pip install -r requirements.txt                 # only for the parsers; tested with Python 3.12
+pip install -r requirements.txt                 # not needed for the downloads; tested with Python 3.12
 cd download_scripts
 python3 download_all.py                         # ~11 GB; or one source: python3 download_mooncake.py
 python3 download_servegen.py conversations      # or only some traces of a source
@@ -97,6 +101,54 @@ Read `known_issues` in `metadata/traces.json` before using a trace. The ones tha
 | `traces.json` | trace | source, GPU, model, start time, description, known issues, rows read / kept / dropped and why, status mapping, error rates, tokens per hash block, percentiles, share of filled rows per column |
 | `models.json` | `model_id` | name and the architecture fields Kavier needs, with their origin (`spec_source`); null for anonymized, proprietary and unknown models |
 | `gpus.json` | GPU | the hardware fields Kavier needs. Only the GPUs of the Swiss AI clusters: no trace says which GPU served a request |
+
+## Kavier input (`kavier_data/`)
+
+```
+cd kavier_scripts
+python3 to_kavier.py                            # every trace, ~10 seconds; or: python3 to_kavier.py mooncake qwen-bailian/to-c
+kavier inference --trace ../kavier_data/qwen-bailian/to-c.parquet --llm llama3-8b --gpu A100-80GB --max_cached_prompts 10000
+```
+
+The files only have the columns that `kavier inference` reads, with the requests in the same order:
+
+| Column | Content | Traces |
+|---|---|---|
+| `num_input_tokens`, `num_output_tokens` | as in `parsed_data/`; requests without these counts are left out | all |
+| `session_id` | as in `parsed_data/` | Copilot, Qwen, ServeGen conversations |
+| `input_tokens` | each hash ID repeated once per token of its block (`[7, 9]` with 16-token blocks and 20 tokens: 16 x 7, 4 x 9) | Mooncake, Qwen, Swiss AI bucket sample |
+| `output_tokens` | the same for the output hashes | ServeGen conversations |
+
+- `input_tokens` are not real token IDs; they only show which requests start with the same tokens. ServeGen conversations has none: its
+  hashes cover 0.8% of the prompts, and Kavier would count cache hits that the data does not support.
+- Kavier ignores arrival times: it simulates the requests one by one, in file order.
+- The prefix cache depends on two options. `--max_cached_prompts` is 10 by default, so almost nothing is reused (Mooncake `conversation`:
+  0.01% hits, with 10,000 prompts 38%). `--cache_scope` is `session` by default; use `global` to also share prefixes between sessions
+  (Qwen `to-b` has one request per session, so it only has hits with `global`).
+- A hit only compares the first `--prefix_cache_min_tokens` (1,024) tokens, but skips the prefill of the whole prompt.
+
+## Analysis (`analysis_results/`)
+
+```
+cd analysis_scripts
+python3 run_all.py                              # ~80 seconds, 5 GB of memory; or only some topics: python3 run_all.py latency kv_cache
+```
+
+[analysis_results/README.md](analysis_results/README.md) has one table with the main numbers of every trace. Each topic has a folder with
+`report.md` (tables and charts), the tables as CSV and the charts as PNG:
+
+| Topic | Question | Traces |
+|---|---|---|
+| `token_share` | How many of the tokens are input, how many output? | all |
+| `medians` | Medians of tokens, latency, time between arrivals, requests per session, ... | all |
+| `latency` | Is a long latency due to the input or the output tokens? | Copilot, ServeGen offline-d/e/f, Swiss AI |
+| `kv_cache` | How many prompt tokens does a prefix cache save with LRU, LFU, FIFO, the optimal policy or a time to live? | Mooncake, Qwen, Swiss AI bucket sample (simulated); Copilot (observed) |
+| `failures` | How many requests fail, when, and for which models? | Copilot, Swiss AI |
+
+- Traces whose parquet file is missing are skipped, and a new run replaces the old results. Build the Copilot and Swiss AI files first, or
+  their results disappear.
+- `latency` shows what the latency goes along with. No trace measures prefill, decode and queueing separately.
+- `kv_cache` simulates one cache for the whole trace, block by block. Kavier's cache works differently (see above), so its hit ratios differ.
 
 ## Add a source
 

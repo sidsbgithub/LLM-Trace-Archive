@@ -1,0 +1,8 @@
+trace,requests,latency_median_s,latency_p90_s,explained_by_input,explained_by_output,not_explained,main_cause,long_vs_short_input,long_vs_short_output,slowest_10pct_input_median,others_input_median,slowest_10pct_output_median,others_output_median
+ghcp-2026/coding-agent,9045867,5.32502,18.1995,0.0564618,0.588214,0.355324,output,1.35793,5.01987,74101,54946,2015,158
+ghcp-2026/coding-agent (uncached input),9045699,5.32501,18.1997,0.0337096,0.583623,0.382667,output,1.21702,4.68142,2513,1101,2015,158
+servegen/offline-d,49986,16.7325,72.659,0.0287819,0.580957,0.390261,output,1.04214,15.7313,63,55,3926,1294
+servegen/offline-e,49999,0.421,1.189,2.95671e-05,0,0.99997,neither,1.00475,,707,707,5,5
+servegen/offline-f,49985,19.279,46.923,0.00915015,0.0588942,0.931956,neither,1.25189,1.45098,1108,1090,479,449
+swissai/all,12518020,6.666,22.006,0.177739,0.569389,0.252872,output,5.85755,9.05314,1330,625,739,76
+swissai/qwen3-32b-buckets-sample,1918,7.4185,22.5521,0.0507689,0.898785,0.0504465,output,,,23,120,739.5,263

@@ -1,0 +1,4 @@
+trace,requests,ok_requests,ok_share,ok_latency_median_s,ok_without_token_counts,error_requests,error_share,error_latency_median_s,error_without_token_counts,cancelled_requests,cancelled_share,cancelled_latency_median_s,cancelled_without_token_counts,unknown_requests,unknown_share,unknown_latency_median_s,unknown_without_token_counts
+ghcp-2026/coding-agent,9300674,9177164,0.98672,5.31687,0.0142954,51638,0.00555207,1.66796,1,71872,0.00772761,9.96963,1,0,0,,
+swissai/all,16329237,13878069,0.849891,5.243,0.0970573,2451168,0.150109,0.009,0.977728,0,0,,,0,0,,
+swissai/qwen3-32b-buckets-sample,1918,1918,1,7.4185,0,0,0,,,0,0,,,0,0,,

@@ -1,0 +1,9 @@
+trace,token_hit_ratio,requests_with_hit,request_hit_share_median,requests,distinct_prompt_tokens,duration_s,same_session_token_hit_ratio
+mooncake/conversation,0.373624,0.999917,0.362606,12031,90695412,3537,
+mooncake/synthetic,0.651244,0.446281,0,3993,21341967,1022.02,
+mooncake/toolagent,0.570606,0.999831,0.819856,23608,87141305,3537,
+qwen-bailian/coder,0.664568,0.996396,0.586915,43011,82922957,7198.88,0.312652
+qwen-bailian/thinking,0.462429,0.921199,0.797342,10812,27682944,7191.73,0.150724
+qwen-bailian/to-b,0.538094,0.986788,0.676056,172800,72994665,7199.97,0
+qwen-bailian/to-c,0.579728,0.994635,0.67013,43058,42188087,7199.46,0.489093
+swissai/qwen3-32b-buckets-sample,0.382734,0.885819,0.372093,1918,134132,24755.4,

@@ -1,0 +1,3 @@
+initiator,trace,requests,errors,cancelled,error_rate,cancelled_rate,share_of_all_errors
+agent,ghcp-2026/coding-agent,8155285,18500,53176,0.00226847,0.00652043,0.358263
+user,ghcp-2026/coding-agent,1128972,31719,18690,0.0280955,0.0165549,0.614257

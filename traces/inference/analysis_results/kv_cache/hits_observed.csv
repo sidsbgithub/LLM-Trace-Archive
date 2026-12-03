@@ -1,0 +1,6 @@
+trace,group,requests,token_hit_ratio,requests_with_hit,request_hit_share_median,cached_tokens_median
+ghcp-2026/coding-agent,all requests,9045772,0.856778,0.938355,0.975786,48069
+ghcp-2026/coding-agent,first call of a session,266285,0.146173,0.383172,0,0
+ghcp-2026/coding-agent,later calls of a session,8779487,0.869807,0.955193,0.976951,49739
+ghcp-2026/coding-agent,initiator: user,1061670,0.480225,0.655724,0.383757,8909
+ghcp-2026/coding-agent,initiator: agent,7984102,0.90518,0.975937,0.979052,51889

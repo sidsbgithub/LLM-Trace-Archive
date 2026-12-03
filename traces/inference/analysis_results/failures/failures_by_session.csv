@@ -1,0 +1,2 @@
+trace,sessions,sessions_with_error,errors_per_affected_session_median,sessions_only_errors,errors_in_worst_1pct_of_sessions
+ghcp-2026/coding-agent,300749,0.086105,1,0.0236244,0.347167

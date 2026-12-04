@@ -7,9 +7,10 @@ download_scripts/  one script per source + common.py; they fill raw_data/
 raw_data/          original files, not in git
 parser_scripts/    one parser per source + common.py (schema, row rule, writer, metadata)
 parsed_data/       <source>/<trace>.parquet and metadata/*.json
-kavier_scripts/    to_kavier.py: parsed_data/ -> kavier_data/; splitwise_scenario.py: a GPU choice simulated with Kavier
+kavier_scripts/    to_kavier.py: parsed_data/ -> kavier_data/; run_paper_setups.py: every trace in Kavier with the models and GPUs of
+                   its paper; splitwise_scenario.py: a GPU choice simulated with Kavier
 kavier_data/       the same traces as input files for Kavier, not in git
-kavier_results/    results of splitwise_scenario.py
+kavier_results/    results of run_paper_setups.py and splitwise_scenario.py
 analysis_scripts/  one script per topic + common.py; they read parsed_data/
 analysis_results/  tables (CSV, Markdown) and charts (PNG); start with README.md
 ```
@@ -127,6 +128,33 @@ The files only have the columns that `kavier inference` reads, with the requests
   0.01% hits, with 10,000 prompts 38%). `--cache_scope` is `session` by default; use `global` to also share prefixes between sessions
   (Qwen `to-b` has one request per session, so it only has hits with `global`).
 - A hit only compares the first `--prefix_cache_min_tokens` (1,024) tokens, but skips the prefill of the whole prompt.
+
+## Every trace with the setup of its paper (`kavier_results/paper_setups/`)
+
+```
+git submodule update --init                     # once: Kavier is in external/kavier
+cd kavier_scripts
+python3 to_kavier.py                            # once: builds kavier_data/
+python3 run_paper_setups.py                     # every trace, ~2 minutes; or: python3 run_paper_setups.py mooncake qwen-bailian/to-c
+```
+
+Runs each trace with every model and GPU that the experiments of its paper use:
+
+| Traces | Models | GPUs |
+|---|---|---|
+| `azure-2023` | Llama2-70B, BLOOM-176B | A100, H100 |
+| `azure-2025` | language parts of Llama3.2-11B and InternVL-2.5 26B | A100 |
+| `ghcp-2026` | Qwen3-32B; Qwen3-235B-A22B | A100; A100, H200 |
+| `mooncake` | LLaMA3-70B | A800 |
+| `qwen-bailian` | Qwen2-7B, Llama2-13B, Llama3-70B | A800 |
+| `servegen/conversations` | Qwen2.5-14B; Qwen2.5-72B | A100; H20 |
+| `servegen/offline-d`, `-e`, `-f` | Qwen3-30B-A3B; Qwen3-32B | H20; H20, H100 |
+| `swissai` | the model of each request | GH200, A100 |
+
+[report.md](kavier_results/paper_setups/report.md) and `summary.csv` have one row per run, with the section of the paper. The times of every
+request are in `requests/<trace>/<model>_<gpu>.parquet` (280 MB, not in git); join them with `parsed_data/` on `request_index`. Running only
+some traces keeps the results of the others. The limits of Kavier are in the report: above all, it simulates one request at a time on one GPU,
+while the papers use up to 8 GPUs per model.
 
 ## Splitwise scenario (`kavier_results/splitwise/`)
 

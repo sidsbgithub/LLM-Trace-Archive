@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive - Kavier</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="traces.html">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item active">
+          <a class="nav-link" href="kavier.html" aria-current="page">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-container">
+  <h1 class="page-title">Kavier</h1>
+  <p class="lead-small"><a href="https://github.com/atlarge-research/Kavier">Kavier</a> is a physics-driven simulator of LLM inference and training. It predicts inference latency, training throughput, GPU utilization and MFU, energy, carbon emissions, and cost per token or sample. We run it from <a href="https://github.com/sidsbgithub/Kavier/tree/add-qwen3-32b">our fork</a> (branch <code>add-qwen3-32b</code>), which adds the 8 model specs our traces need.</p>
+
+  <ul class="nav nav-tabs section-tabs" role="tablist" aria-label="Sections">
+  <li class="nav-item"><a class="nav-link active" id="runnable-tab" data-toggle="tab" href="#runnable" role="tab" aria-controls="runnable" aria-selected="true">Traces</a></li>
+  <li class="nav-item"><a class="nav-link" id="models-tab" data-toggle="tab" href="#models" role="tab" aria-controls="models" aria-selected="false">Models</a></li>
+  <li class="nav-item"><a class="nav-link" id="gpus-tab" data-toggle="tab" href="#gpus" role="tab" aria-controls="gpus" aria-selected="false">GPUs</a></li>
+  <li class="nav-item"><a class="nav-link" id="splitwise-tab" data-toggle="tab" href="#splitwise" role="tab" aria-controls="splitwise" aria-selected="false">Splitwise scenario</a></li>
+  <li class="nav-item"><a class="nav-link" id="runs-tab" data-toggle="tab" href="#runs" role="tab" aria-controls="runs" aria-selected="false">Example runs</a></li>
+</ul>
+
+  <div class="tab-content">
+<div class="tab-pane active" id="runnable" role="tabpanel" aria-labelledby="runnable-tab">
+    <ul class="nav nav-pills section-pills" role="tablist" aria-label="Traces">
+  <li class="nav-item"><a class="nav-link active" id="inference-tab" data-toggle="pill" href="#inference" role="tab" aria-controls="inference" aria-selected="true">Inference</a></li>
+  <li class="nav-item"><a class="nav-link" id="fine-tuning-tab" data-toggle="pill" href="#fine-tuning" role="tab" aria-controls="fine-tuning" aria-selected="false">Fine-tuning</a></li>
+</ul>
+
+    <div class="tab-content">
+<div class="tab-pane active" id="inference" role="tabpanel" aria-labelledby="inference-tab">
+      <p>What <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/kavier_scripts/to_kavier.py">to_kavier.py</a> writes for each trace. Kavier ignores arrival times and simulates the requests one by one, in file order.</p>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th class="num">Requests</th><th class="num">In the Kavier input</th><th>Columns</th><th class="wrap">Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="azure-2023_code.html">azure-2023/code</a></td>
+              <td class="num">8,819</td>
+              <td class="num">8,819</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="azure-2023_conv.html">azure-2023/conv</a></td>
+              <td class="num">19,366</td>
+              <td class="num">19,366</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="azure-2025_multimodal.html">azure-2025/multimodal</a></td>
+              <td class="num">1,000,000</td>
+              <td class="num">1,000,000</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="ghcp-2026_coding-agent.html">ghcp-2026/coding-agent</a></td>
+              <td class="num">9,300,674</td>
+              <td class="num">-</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">session_id</span></td>
+              <td class="wrap">The parquet file is not hosted; build it first.</td>
+            </tr>
+            <tr>
+              <td><a href="mooncake_conversation.html">mooncake/conversation</a></td>
+              <td class="num">12,031</td>
+              <td class="num">12,031</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">input_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="mooncake_synthetic.html">mooncake/synthetic</a></td>
+              <td class="num">3,993</td>
+              <td class="num">3,993</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">input_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="mooncake_toolagent.html">mooncake/toolagent</a></td>
+              <td class="num">23,608</td>
+              <td class="num">23,608</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">input_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="qwen-bailian_coder.html">qwen-bailian/coder</a></td>
+              <td class="num">43,011</td>
+              <td class="num">43,011</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">session_id</span><span class="badge">input_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="qwen-bailian_thinking.html">qwen-bailian/thinking</a></td>
+              <td class="num">10,812</td>
+              <td class="num">10,812</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">session_id</span><span class="badge">input_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="qwen-bailian_to-b.html">qwen-bailian/to-b</a></td>
+              <td class="num">172,800</td>
+              <td class="num">172,800</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">session_id</span><span class="badge">input_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="qwen-bailian_to-c.html">qwen-bailian/to-c</a></td>
+              <td class="num">43,058</td>
+              <td class="num">43,058</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">session_id</span><span class="badge">input_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="servegen_conversations.html">servegen/conversations</a></td>
+              <td class="num">5,720</td>
+              <td class="num">5,720</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">session_id</span><span class="badge">output_tokens</span></td>
+              <td class="wrap">No input_tokens: the hashes cover only 0.8% of the tokens, below the 95% that to_kavier.py requires. </td>
+            </tr>
+            <tr>
+              <td><a href="servegen_offline-d.html">servegen/offline-d</a></td>
+              <td class="num">49,986</td>
+              <td class="num">49,986</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="servegen_offline-e.html">servegen/offline-e</a></td>
+              <td class="num">49,999</td>
+              <td class="num">49,999</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="servegen_offline-f.html">servegen/offline-f</a></td>
+              <td class="num">49,985</td>
+              <td class="num">49,985</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></td>
+              <td class="wrap"></td>
+            </tr>
+            <tr>
+              <td><a href="swissai_all.html">swissai/all</a></td>
+              <td class="num">16,329,237</td>
+              <td class="num">-</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></td>
+              <td class="wrap">The parquet file is not hosted; build it first.</td>
+            </tr>
+            <tr>
+              <td><a href="swissai_qwen3-32b-buckets-sample.html">swissai/qwen3-32b-buckets-sample</a></td>
+              <td class="num">1,918</td>
+              <td class="num">-</td>
+              <td class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">input_tokens</span></td>
+              <td class="wrap">The parquet file is not hosted; build it first. Model spec: <code>qwen3-32b</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote"><code>input_tokens</code> repeats each hash ID once per token of its block: not real token IDs, but they show which requests start with the same tokens.</p>
+
+</div>
+<div class="tab-pane" id="fine-tuning" role="tabpanel" aria-labelledby="fine-tuning-tab">
+      <p><code>kavier training</code> needs 7 fields: <code>model_name</code>, <code>method</code>, <code>gpu_model</code>, <code>tokens_per_sample</code>, <code>batch_size</code>, <code>number_gpus</code>, <code>number_nodes</code>, with a model and GPU from its library and a method from alora, full, gptq-lora, lora, qlora.</p>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th class="num">Jobs</th><th>Missing fields</th><th class="num">With all fields</th><th class="num">Runnable</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="acme_trace_kalos.html">AcmeTrace Kalos</a></td>
+              <td class="num">8</td>
+              <td><code>model_name</code>, <code>method</code>, <code>tokens_per_sample</code>, <code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="acme_trace_seren.html">AcmeTrace Seren</a></td>
+              <td class="num">66,971</td>
+              <td><code>model_name</code>, <code>method</code>, <code>tokens_per_sample</code>, <code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="mlperf_v4.0_llama2_70b_lora.html">MLPerf Training v4.0</a></td>
+              <td class="num">310</td>
+              <td><code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="mlperf_v4.1_llama2_70b_lora.html">MLPerf Training v4.1</a></td>
+              <td class="num">300</td>
+              <td><code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="mlperf_v5.0_llama2_70b_lora.html">MLPerf Training v5.0</a></td>
+              <td class="num">510</td>
+              <td><code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="mlperf_v5.1_llama2_70b_lora.html">MLPerf Training v5.1</a></td>
+              <td class="num">630</td>
+              <td><code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="mlperf_v6.0_llama2_70b_lora.html">MLPerf Training v6.0</a></td>
+              <td class="num">650</td>
+              <td><code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="mlperf_v6.1_llama2_70b_lora.html">MLPerf Training v6.1</a></td>
+              <td class="num">580</td>
+              <td><code>batch_size</code></td>
+              <td class="num">0</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td><a href="power_trace.html">LLM power trace</a></td>
+              <td class="num">251</td>
+              <td>none</td>
+              <td class="num">251</td>
+              <td class="num">33</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Runnable: all fields set, and a model, GPU and method that Kavier's library knows.</p>
+
+</div>
+    </div>
+
+</div>
+<div class="tab-pane" id="models" role="tabpanel" aria-labelledby="models-tab">
+    <ul class="nav nav-pills section-pills" role="tablist" aria-label="Models">
+  <li class="nav-item"><a class="nav-link active" id="added-tab" data-toggle="pill" href="#added" role="tab" aria-controls="added" aria-selected="true">Models we added</a></li>
+  <li class="nav-item"><a class="nav-link" id="library-tab" data-toggle="pill" href="#library" role="tab" aria-controls="library" aria-selected="false">Whole library</a></li>
+</ul>
+
+    <div class="tab-content">
+<div class="tab-pane active" id="added" role="tabpanel" aria-labelledby="added-tab">
+      <p>The library of the fork has 47 models. These 8 come from our commits; the comment of each spec names the Hugging Face model it was taken from.</p>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Name in Kavier</th><th>Taken from</th><th class="num">Parameters</th><th class="num">Active</th><th>Commit</th><th class="num">Requests in swissai/all</th><th class="num">Power-trace runs</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>apertus-70b</code></td>
+              <td class="wrap">swiss-ai/Apertus-70B-Instruct (GQA, 8 KV heads)</td>
+              <td class="num">70.6B</td>
+              <td class="num">-</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/cd88d4bc0f44cc84b648b024f6b51eb864713b7d">cd88d4b</a> 2026-12-03</td>
+              <td class="num" title="as swiss-ai/Apertus-70B-Instruct">9</td>
+              <td class="num">-</td>
+            </tr>
+            <tr>
+              <td><code>apertus-8b</code></td>
+              <td class="wrap">swiss-ai/Apertus-8B-Instruct (GQA, 8 KV heads)</td>
+              <td class="num">8.1B</td>
+              <td class="num">-</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/cd88d4bc0f44cc84b648b024f6b51eb864713b7d">cd88d4b</a> 2026-12-03</td>
+              <td class="num" title="as swiss-ai/Apertus-8B-Instruct">45</td>
+              <td class="num">-</td>
+            </tr>
+            <tr>
+              <td><code>qwen2.5-vl-72b</code></td>
+              <td class="wrap">Qwen/Qwen2.5-VL-72B-Instruct (GQA, 8 KV heads, vision)</td>
+              <td class="num">73.4B</td>
+              <td class="num">-</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/cd88d4bc0f44cc84b648b024f6b51eb864713b7d">cd88d4b</a> 2026-12-03</td>
+              <td class="num" title="as Qwen/Qwen2.5-VL-72B-Instruct">219,401</td>
+              <td class="num">-</td>
+            </tr>
+            <tr>
+              <td><code>qwen3-next-80b</code></td>
+              <td class="wrap">Qwen/Qwen3-Next-80B-A3B-Instruct (MoE, hybrid attention)</td>
+              <td class="num">81.3B</td>
+              <td class="num">3.0B</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/cd88d4bc0f44cc84b648b024f6b51eb864713b7d">cd88d4b</a> 2026-12-03</td>
+              <td class="num" title="as Qwen/Qwen3-Next-80B-A3B-Instruct">344,809</td>
+              <td class="num">-</td>
+            </tr>
+            <tr>
+              <td><code>gpt-oss-120b</code></td>
+              <td class="wrap">openai/gpt-oss-120b (MoE, MXFP4 weights)</td>
+              <td class="num">116.8B</td>
+              <td class="num">5.1B</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/cd88d4bc0f44cc84b648b024f6b51eb864713b7d">cd88d4b</a> 2026-12-03</td>
+              <td class="num" title="as openai/gpt-oss-120b">100,026</td>
+              <td class="num">-</td>
+            </tr>
+            <tr>
+              <td><code>qwen3-8b</code></td>
+              <td class="wrap">Qwen/Qwen3-8B (GQA, 8 KV heads)</td>
+              <td class="num">8.2B</td>
+              <td class="num">-</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/cd88d4bc0f44cc84b648b024f6b51eb864713b7d">cd88d4b</a> 2026-12-03</td>
+              <td class="num" title="as Qwen/Qwen3-8B">30,876</td>
+              <td class="num">3</td>
+            </tr>
+            <tr>
+              <td><code>qwen3-30b-a3b</code></td>
+              <td class="wrap">Qwen/Qwen3-30B-A3B (MoE, GQA, 4 KV heads)</td>
+              <td class="num">30.5B</td>
+              <td class="num">3.0B</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/cd88d4bc0f44cc84b648b024f6b51eb864713b7d">cd88d4b</a> 2026-12-03</td>
+              <td class="num">-</td>
+              <td class="num">3</td>
+            </tr>
+            <tr>
+              <td><code>qwen3-32b</code></td>
+              <td class="wrap">Qwen/Qwen3-32B (GQA, 8 KV heads)</td>
+              <td class="num">32.8B</td>
+              <td class="num">-</td>
+              <td><a href="https://github.com/sidsbgithub/Kavier/commit/d789c37bffbabd612b12e743aa3861528513e69b">d789c37</a> 2026-12-03</td>
+              <td class="num" title="as Qwen/Qwen3-32B">4,949,821</td>
+              <td class="num">3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Requests in swissai/all: requests whose model_id is the model named in the spec ("swiss-ai/" in Hugging Face is "swissai/" in the trace). With these specs, 5,644,987 of the 16,329,237 Swiss AI requests (35%) have a model that Kavier can simulate. Power-trace runs: runs whose model_name is the spec's name.</p>
+
+</div>
+<div class="tab-pane" id="library" role="tabpanel" aria-labelledby="library-tab">
+      <p>All 47 models of the fork, ours first.</p>
+      <div class="table-responsive">
+      <table id="llms" class="table table-striped compact" style="width:100%">
+        <thead><tr><th>Name</th><th class="num">Layers</th><th class="num">d_model</th><th class="num">Heads</th><th class="num">d_head</th><th class="num">Parameters</th><th class="num">Active</th><th class="num">Bytes per parameter</th><th>Origin</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>apertus-70b</code></td>
+            <td class="num">80</td><td class="num">8192</td><td class="num">64</td><td class="num">128</td>
+            <td class="num" data-order="70600000000.0">70.60B</td>
+            <td class="num" data-order="70600000000.0">-</td>
+            <td class="num">2</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>apertus-8b</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8050000000.0">8.05B</td>
+            <td class="num" data-order="8050000000.0">-</td>
+            <td class="num">2</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>gpt-oss-120b</code></td>
+            <td class="num">36</td><td class="num">2880</td><td class="num">64</td><td class="num">64</td>
+            <td class="num" data-order="116800000000.0">116.80B</td>
+            <td class="num" data-order="5100000000.0">5.10B</td>
+            <td class="num">0.5</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>qwen2.5-vl-72b</code></td>
+            <td class="num">80</td><td class="num">8192</td><td class="num">64</td><td class="num">128</td>
+            <td class="num" data-order="73400000000.0">73.40B</td>
+            <td class="num" data-order="73400000000.0">-</td>
+            <td class="num">2</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>qwen3-30b-a3b</code></td>
+            <td class="num">48</td><td class="num">2048</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="30500000000.0">30.50B</td>
+            <td class="num" data-order="3000000000.0">3.00B</td>
+            <td class="num">2</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>qwen3-32b</code></td>
+            <td class="num">64</td><td class="num">5120</td><td class="num">64</td><td class="num">128</td>
+            <td class="num" data-order="32800000000.0">32.80B</td>
+            <td class="num" data-order="32800000000.0">-</td>
+            <td class="num">2</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>qwen3-8b</code></td>
+            <td class="num">36</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8190000000.0">8.19B</td>
+            <td class="num" data-order="8190000000.0">-</td>
+            <td class="num">2</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>qwen3-next-80b</code></td>
+            <td class="num">48</td><td class="num">2048</td><td class="num">16</td><td class="num">256</td>
+            <td class="num" data-order="81300000000.0">81.30B</td>
+            <td class="num" data-order="3000000000.0">3.00B</td>
+            <td class="num">2</td>
+            <td><span class="badge badge-fork">our fork</span></td>
+          </tr>
+          <tr>
+            <td><code>allam-1-13b</code></td>
+            <td class="num">40</td><td class="num">5120</td><td class="num">40</td><td class="num">128</td>
+            <td class="num" data-order="13000000000.0">13.00B</td>
+            <td class="num" data-order="13000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>BLOOM-176B</code></td>
+            <td class="num">70</td><td class="num">14336</td><td class="num">112</td><td class="num">128</td>
+            <td class="num" data-order="176000000000.0">176.00B</td>
+            <td class="num" data-order="176000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-13b-v2</code></td>
+            <td class="num">40</td><td class="num">5632</td><td class="num">44</td><td class="num">128</td>
+            <td class="num" data-order="13000000000.0">13.00B</td>
+            <td class="num" data-order="13000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>Granite-20B</code></td>
+            <td class="num">52</td><td class="num">6144</td><td class="num">48</td><td class="num">128</td>
+            <td class="num" data-order="20000000000.0">20.00B</td>
+            <td class="num" data-order="20000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-20b-v2</code></td>
+            <td class="num">52</td><td class="num">6144</td><td class="num">48</td><td class="num">128</td>
+            <td class="num" data-order="20000000000.0">20.00B</td>
+            <td class="num" data-order="20000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-3-8b</code></td>
+            <td class="num">40</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8100000000.0">8.10B</td>
+            <td class="num" data-order="8100000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-3.1-2b</code></td>
+            <td class="num">40</td><td class="num">2048</td><td class="num">32</td><td class="num">64</td>
+            <td class="num" data-order="2530000000.0">2.53B</td>
+            <td class="num" data-order="2530000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-3.1-3b-a800m-instruct</code></td>
+            <td class="num">32</td><td class="num">1536</td><td class="num">24</td><td class="num">64</td>
+            <td class="num" data-order="3300000000.0">3.30B</td>
+            <td class="num" data-order="800000000.0">0.80B</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-3.1-8b-instruct</code></td>
+            <td class="num">40</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8100000000.0">8.10B</td>
+            <td class="num" data-order="8100000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-3.3-8b</code></td>
+            <td class="num">40</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8000000000.0">8.00B</td>
+            <td class="num" data-order="8000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-34b-code-base</code></td>
+            <td class="num">88</td><td class="num">6144</td><td class="num">48</td><td class="num">128</td>
+            <td class="num" data-order="34000000000.0">34.00B</td>
+            <td class="num" data-order="34000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-3b-code-base-128k</code></td>
+            <td class="num">32</td><td class="num">2560</td><td class="num">32</td><td class="num">80</td>
+            <td class="num" data-order="3480000000.0">3.48B</td>
+            <td class="num" data-order="3480000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-4.0-1b</code></td>
+            <td class="num">40</td><td class="num">2048</td><td class="num">16</td><td class="num">128</td>
+            <td class="num" data-order="1600000000.0">1.60B</td>
+            <td class="num" data-order="1600000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-4.0-350m</code></td>
+            <td class="num">28</td><td class="num">1024</td><td class="num">16</td><td class="num">64</td>
+            <td class="num" data-order="350000000.0">0.35B</td>
+            <td class="num" data-order="350000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-4.0-h-1b</code></td>
+            <td class="num">40</td><td class="num">1536</td><td class="num">12</td><td class="num">128</td>
+            <td class="num" data-order="1500000000.0">1.50B</td>
+            <td class="num" data-order="1500000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-4.0-h-micro</code></td>
+            <td class="num">40</td><td class="num">2048</td><td class="num">32</td><td class="num">64</td>
+            <td class="num" data-order="3000000000.0">3.00B</td>
+            <td class="num" data-order="3000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-4.0-h-small</code></td>
+            <td class="num">40</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="32000000000.0">32.00B</td>
+            <td class="num" data-order="9000000000.0">9.00B</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-4.0-h-tiny</code></td>
+            <td class="num">40</td><td class="num">1536</td><td class="num">12</td><td class="num">128</td>
+            <td class="num" data-order="7000000000.0">7.00B</td>
+            <td class="num" data-order="1000000000.0">1.00B</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-4.0-micro</code></td>
+            <td class="num">40</td><td class="num">2560</td><td class="num">40</td><td class="num">64</td>
+            <td class="num" data-order="3000000000.0">3.00B</td>
+            <td class="num" data-order="3000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-7b-base</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="6700000000.0">6.70B</td>
+            <td class="num" data-order="6700000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-8b-code-base</code></td>
+            <td class="num">36</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8000000000.0">8.00B</td>
+            <td class="num" data-order="8000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>granite-8b-japanese</code></td>
+            <td class="num">36</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8000000000.0">8.00B</td>
+            <td class="num" data-order="8000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama-13b</code></td>
+            <td class="num">40</td><td class="num">5120</td><td class="num">40</td><td class="num">128</td>
+            <td class="num" data-order="13000000000.0">13.00B</td>
+            <td class="num" data-order="13000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>Llama-2-13B</code></td>
+            <td class="num">40</td><td class="num">5120</td><td class="num">40</td><td class="num">128</td>
+            <td class="num" data-order="13000000000.0">13.00B</td>
+            <td class="num" data-order="13000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>Llama-3-8B</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8000000000.0">8.00B</td>
+            <td class="num" data-order="8000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama-7b</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="6700000000.0">6.70B</td>
+            <td class="num" data-order="6700000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama2-70b</code></td>
+            <td class="num">80</td><td class="num">8192</td><td class="num">64</td><td class="num">128</td>
+            <td class="num" data-order="70000000000.0">70.00B</td>
+            <td class="num" data-order="70000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama3-70b</code></td>
+            <td class="num">80</td><td class="num">8192</td><td class="num">64</td><td class="num">128</td>
+            <td class="num" data-order="70000000000.0">70.00B</td>
+            <td class="num" data-order="70000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama3-8b</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8000000000.0">8.00B</td>
+            <td class="num" data-order="8000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama3.1-70b</code></td>
+            <td class="num">80</td><td class="num">8192</td><td class="num">64</td><td class="num">128</td>
+            <td class="num" data-order="70000000000.0">70.00B</td>
+            <td class="num" data-order="70000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama3.1-8b</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="8000000000.0">8.00B</td>
+            <td class="num" data-order="8000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama3.2-1b</code></td>
+            <td class="num">16</td><td class="num">2048</td><td class="num">32</td><td class="num">64</td>
+            <td class="num" data-order="1230000000.0">1.23B</td>
+            <td class="num" data-order="1230000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>llama3.2-3b</code></td>
+            <td class="num">28</td><td class="num">3072</td><td class="num">24</td><td class="num">128</td>
+            <td class="num" data-order="3210000000.0">3.21B</td>
+            <td class="num" data-order="3210000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>mistral-123b-v2</code></td>
+            <td class="num">88</td><td class="num">12288</td><td class="num">96</td><td class="num">128</td>
+            <td class="num" data-order="123000000000.0">123.00B</td>
+            <td class="num" data-order="123000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>mistral-7b-v0.1</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="7000000000.0">7.00B</td>
+            <td class="num" data-order="7000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>mixtral-8x7b-instruct-v0.1</code></td>
+            <td class="num">32</td><td class="num">4096</td><td class="num">32</td><td class="num">128</td>
+            <td class="num" data-order="47000000000.0">47.00B</td>
+            <td class="num" data-order="13000000000.0">13.00B</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>MPT-30B</code></td>
+            <td class="num">48</td><td class="num">7168</td><td class="num">64</td><td class="num">112</td>
+            <td class="num" data-order="30000000000.0">30.00B</td>
+            <td class="num" data-order="30000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>OPT-175B</code></td>
+            <td class="num">96</td><td class="num">12288</td><td class="num">96</td><td class="num">128</td>
+            <td class="num" data-order="175000000000.0">175.00B</td>
+            <td class="num" data-order="175000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+          <tr>
+            <td><code>OPT-30B</code></td>
+            <td class="num">48</td><td class="num">7168</td><td class="num">56</td><td class="num">128</td>
+            <td class="num" data-order="30000000000.0">30.00B</td>
+            <td class="num" data-order="30000000000.0">-</td>
+            <td class="num">2</td>
+            <td>upstream</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+</div>
+    </div>
+
+</div>
+<div class="tab-pane" id="gpus" role="tabpanel" aria-labelledby="gpus-tab">
+    <p>The 11 GPUs of the library, unchanged from upstream.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Name</th><th class="num">Memory (GB)</th><th class="num">Bandwidth (GB/s)</th><th class="num">FP16 tensor TFLOPS</th><th class="num">Max power (W)</th><th class="num">Idle power (W)</th><th class="num">MFU factor</th></tr></thead>
+        <tbody><tr><td><code>A10</code></td><td class="num">24</td><td class="num">600</td><td class="num">125</td><td class="num">150</td><td class="num">30</td><td class="num">0.4</td></tr><tr><td><code>A100-40GB</code></td><td class="num">40</td><td class="num">1,555</td><td class="num">312</td><td class="num">250</td><td class="num">50</td><td class="num">0.42</td></tr><tr><td><code>A100-80GB</code></td><td class="num">80</td><td class="num">1,935</td><td class="num">312</td><td class="num">300</td><td class="num">60</td><td class="num">0.45</td></tr><tr><td><code>L4</code></td><td class="num">24</td><td class="num">300</td><td class="num">121</td><td class="num">72</td><td class="num">15</td><td class="num">0.38</td></tr><tr><td><code>L40S</code></td><td class="num">48</td><td class="num">864</td><td class="num">362</td><td class="num">350</td><td class="num">70</td><td class="num">0.1042</td></tr><tr><td><code>H100-PCIe</code></td><td class="num">80</td><td class="num">2,000</td><td class="num">756</td><td class="num">350</td><td class="num">70</td><td class="num">0.311</td></tr><tr><td><code>H100-SXM</code></td><td class="num">80</td><td class="num">3,350</td><td class="num">989</td><td class="num">700</td><td class="num">115</td><td class="num">0.55</td></tr><tr><td><code>H200 SXM</code></td><td class="num">141</td><td class="num">4,800</td><td class="num">989</td><td class="num">700</td><td class="num">115</td><td class="num">0.58</td></tr><tr><td><code>NVIDIA-A100-80GB-PCIe</code></td><td class="num">80</td><td class="num">1,935</td><td class="num">312</td><td class="num">300</td><td class="num">60</td><td class="num">0.4513</td></tr><tr><td><code>NVIDIA-H100-PCIe</code></td><td class="num">80</td><td class="num">2,000</td><td class="num">1,513</td><td class="num">350</td><td class="num">70</td><td class="num">0.1554</td></tr><tr><td><code>NVIDIA-A100-SXM4-80GB</code></td><td class="num">80</td><td class="num">2,039</td><td class="num">312</td><td class="num">400</td><td class="num">75</td><td class="num">0.4513</td></tr></tbody>
+      </table>
+    </div>
+
+</div>
+<div class="tab-pane" id="splitwise" role="tabpanel" aria-labelledby="splitwise-tab">
+    <p>Which GPU for the prefill and which for the decode, if we serve the Splitwise traces (azure-2023) with Llama 2 70B on A100 and H100? Kavier runs one request at a time on one GPU, without batching or queueing, and does not check the memory (Llama 2 70B needs 140 GB in 16 bit), so compare the GPUs and do not use the latencies as predictions.</p>
+    <ul class="nav nav-pills section-pills" role="tablist" aria-label="Splitwise scenario">
+  <li class="nav-item"><a class="nav-link active" id="per-phase-tab" data-toggle="pill" href="#per-phase" role="tab" aria-controls="per-phase" aria-selected="true">Best GPU per phase</a></li>
+  <li class="nav-item"><a class="nav-link" id="whole-requests-tab" data-toggle="pill" href="#whole-requests" role="tab" aria-controls="whole-requests" aria-selected="false">Whole requests</a></li>
+</ul>
+
+    <div class="tab-content">
+<div class="tab-pane active" id="per-phase" role="tabpanel" aria-labelledby="per-phase-tab">
+      <div class="graph splitwise-graph"><img src="graphs/splitwise/gpu_per_phase.png" alt="H100 compared with the A100 in each phase, one dot per trace" loading="lazy"></div>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th>Phase</th><th class="num">ms per token, A100</th><th class="num">H100</th><th class="num">Wh per 1M tokens, A100</th><th class="num">H100</th><th class="num">$ per 1M tokens, A100</th><th class="num">H100</th><th>Best (2 of 3)</th><th>With measured speeds</th></tr></thead>
+          <tbody>
+            <tr><td>azure-2023/code</td><td>prefill</td><td class="num">1.51</td><td class="num">0.484</td><td class="num">161</td><td class="num">90</td><td class="num">0.922</td><td class="num">0.639</td><td><strong>H100</strong></td><td>H100</td></tr>
+            <tr><td>azure-2023/code</td><td>decode</td><td class="num">114.4</td><td class="num">69.65</td><td class="num">12,198</td><td class="num">12,978</td><td class="num">69.93</td><td class="num">91.90</td><td><strong>A100</strong></td><td>A100</td></tr>
+            <tr><td>azure-2023/conv</td><td>prefill</td><td class="num">1.52</td><td class="num">0.494</td><td class="num">162</td><td class="num">92</td><td class="num">0.927</td><td class="num">0.651</td><td><strong>H100</strong></td><td>H100</td></tr>
+            <tr><td>azure-2023/conv</td><td>decode</td><td class="num">114.4</td><td class="num">69.65</td><td class="num">12,198</td><td class="num">12,978</td><td class="num">69.93</td><td class="num">91.90</td><td><strong>A100</strong></td><td>A100</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+</div>
+<div class="tab-pane" id="whole-requests" role="tabpanel" aria-labelledby="whole-requests-tab">
+      <div class="graph splitwise-graph"><img src="graphs/splitwise/configurations.png" alt="The four ways to combine the GPUs, relative to A100 only" loading="lazy"></div>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th>GPUs</th><th class="num">Median time to first token (s)</th><th class="num">Median latency (s)</th><th class="num">p99 latency (s)</th><th class="num">Wh per 1,000 requests</th><th class="num">$ per 1,000 requests</th></tr></thead>
+          <tbody><tr><td>azure-2023/code</td><td>A100 only</td><td class="num">2.22</td><td class="num">4.47</td><td class="num">31.66</td><td class="num">669</td><td class="num">3.84</td></tr><tr><td>azure-2023/code</td><td>H100 only</td><td class="num">0.718</td><td class="num">1.92</td><td class="num">18.56</td><td class="num">547</td><td class="num">3.87</td></tr><tr><td>azure-2023/code</td><td>H100 prefill, A100 decode</td><td class="num">0.718</td><td class="num">2.57</td><td class="num">29.64</td><td class="num">525</td><td class="num">3.26</td></tr><tr><td>azure-2023/code</td><td>A100 prefill, H100 decode</td><td class="num">2.22</td><td class="num">3.75</td><td class="num">20.81</td><td class="num">691</td><td class="num">4.45</td></tr><tr><td>azure-2023/conv</td><td>A100 only</td><td class="num">1.55</td><td class="num">16.54</td><td class="num">70.31</td><td class="num">2,762</td><td class="num">15.84</td></tr><tr><td>azure-2023/conv</td><td>H100 only</td><td class="num">0.506</td><td class="num">9.54</td><td class="num">42.35</td><td class="num">2,846</td><td class="num">20.15</td></tr><tr><td>azure-2023/conv</td><td>H100 prefill, A100 decode</td><td class="num">0.506</td><td class="num">15.32</td><td class="num">69.28</td><td class="num">2,682</td><td class="num">15.52</td></tr><tr><td>azure-2023/conv</td><td>A100 prefill, H100 decode</td><td class="num">1.55</td><td class="num">11.05</td><td class="num">43.50</td><td class="num">2,927</td><td class="num">20.47</td></tr></tbody>
+        </table>
+      </div>
+
+</div>
+    </div>
+    <p class="footnote">Prices: $2.20 and $4.75 per GPU hour (Splitwise, Table I). Measured speeds: Splitwise, Table IV. Script: <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/kavier_scripts/splitwise_scenario.py">splitwise_scenario.py</a>, report: <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/tree/main/traces/inference/kavier_results/splitwise">kavier_results/splitwise</a>.</p>
+
+</div>
+<div class="tab-pane" id="runs" role="tabpanel" aria-labelledby="runs-tab">
+    <p>Runs of <code>kavier inference</code> on our traces, the latest per trace, model and GPU.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Trace</th><th>Model</th><th>GPU</th><th>Prefix cache</th><th class="num">Prefill (s)</th><th class="num">Decode (s)</th><th class="num">Total (h)</th><th class="num">p95 latency (s)</th><th class="num">Cache hits</th></tr></thead>
+        <tbody><tr><td><a href="azure-2023_conv.html">azure-2023/conv</a></td><td>qwen3-32b</td><td>A100-80GB</td><td>prefill | &gt;=1024t | session</td><td class="num">16,157</td><td class="num">231,022</td><td class="num">68.66</td><td class="num">26.28</td><td class="num">0.00%</td></tr><tr><td><a href="azure-2023_conv.html">azure-2023/conv</a></td><td>qwen3-32b</td><td>H100-SXM</td><td>prefill | &gt;=1024t | session</td><td class="num">5,428</td><td class="num">133,441</td><td class="num">38.57</td><td class="num">14.99</td><td class="num">0.00%</td></tr><tr><td><a href="azure-2023_conv.html">azure-2023/conv</a></td><td>qwen3-32b</td><td>H200 SXM</td><td>prefill | &gt;=1024t | session</td><td class="num">5,428</td><td class="num">93,131</td><td class="num">27.38</td><td class="num">10.54</td><td class="num">0.00%</td></tr></tbody>
+      </table>
+    </div>
+<p class="footnote">azure-2023/conv has no hash IDs, so the prefix cache cannot find shared prompts.</p>    <p>One Copilot request and one power-trace job through the whole workflow, with their Kavier runs, are on the trace format page: <a href="format.html#example">inference</a> and <a href="format.html#ft-example">fine-tuning</a>.</p>
+
+</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+<script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
+<script>
+  $(function () { $("#llms").DataTable({ paging: false, info: false, order: [[8, "asc"], [0, "asc"]], autoWidth: false, language: { search: "Search models:" } }); });
+</script>
+</body>
+</html>

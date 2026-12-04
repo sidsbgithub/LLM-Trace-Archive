@@ -1,0 +1,76 @@
+{# Section tabs. nav(items): items are (id, label) or (id, label, has_content); a tab without content is left out.
+   pane(id, active): one section, written with {% call sec.pane("id") %}...{% endcall %}. static/sections.js opens
+   the section named in the URL hash, also for an element inside a section. #}
+{% macro nav(items, pills=false, label="Sections") %}
+<ul class="nav {{ 'nav-pills section-pills' if pills else 'nav-tabs section-tabs' }}" role="tablist" aria-label="{{ label }}">
+  {% for item in items if item | length < 3 or item[2] %}
+  <li class="nav-item"><a class="nav-link{% if loop.first %} active{% endif %}" id="{{ item[0] }}-tab" data-toggle="{{ 'pill' if pills else 'tab' }}" href="#{{ item[0] }}" role="tab" aria-controls="{{ item[0] }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ item[1] }}</a></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro pane(id, active=false) %}
+<div class="tab-pane{% if active %} active{% endif %}" id="{{ id }}" role="tabpanel" aria-labelledby="{{ id }}-tab">
+{{ caller() }}
+</div>
+{% endmacro %}
+
+{% macro workflow(steps, side=none, side_intro="") %}
+<div class="workflow">
+  {% for step in steps %}
+  <div class="step">
+    <h5>{{ loop.index }}. {{ step.title }}</h5>
+    <p class="mb-1">{{ step.text }}</p>
+    <ul>
+      {% for label, url in step.extra or [] %}<li><a href="{{ url }}">{{ label }}</a> (our fork)</li>{% endfor %}
+      {% for s in step.scripts %}<li><a href="{{ texts.BLOB ~ step.folder.rstrip('/') ~ '/' ~ s }}">{{ s }}</a></li>{% endfor %}
+    </ul>
+    <div class="out">&rarr; {% if step.output_link %}<a href="{{ step.output_link }}">{{ step.output }}</a>{% elif step.output_link is none %}{{ step.output }} <span class="text-muted">(not in git)</span>{% else %}{{ step.output }}{% endif %}</div>
+  </div>
+  {% if not loop.last %}<div class="arrow" aria-hidden="true"><i class="fa fa-long-arrow-right"></i></div>{% endif %}
+  {% endfor %}
+</div>
+{% if side %}
+<p class="mb-1">{{ side_intro }}</p>
+<div class="workflow side">
+  <div class="step">
+    <h5>{{ side.title }}</h5>
+    <p class="mb-1">{{ side.text }}</p>
+    <ul>{% for s in side.scripts %}<li><a href="{{ texts.BLOB ~ side.folder.rstrip('/') ~ '/' ~ s }}">{{ s }}</a></li>{% endfor %}</ul>
+    <div class="out">&rarr; <a href="{{ side.output_link }}">{{ side.output }}</a></div>
+  </div>
+</div>
+{% endif %}
+{% endmacro %}
+
+{# One-row table of (header, value, numeric); a cell without a value is left out. #}
+{% macro info_table(cells) %}
+<div class="table-responsive">
+  <table class="tg table">
+    <thead><tr>{% for h, v, num in cells if v is filled %}<th{% if num %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody><tr>{% for h, v, num in cells if v is filled %}<td{% if num %} class="num"{% endif %}>{{ v }}</td>{% endfor %}</tr></tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{# Table of rows with columns (key, header, kind[, default]), kind text, num, pct, pct2 or x. Columns without a value
+   in any row and rows without a value are left out; a missing value in a kept cell stays blank. #}
+{% macro data_table(rows, cols) %}
+{% set keep, shown = rows | table_view(cols) %}
+{% if shown %}
+<div class="table-responsive">
+  <table class="tg table">
+    <thead><tr>{% for k, h, kind, default in keep %}<th{% if kind != "text" %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in shown %}<tr>{% for k, h, kind, default in keep %}{% set v = r[k] %}<td{% if kind != "text" %} class="num"{% endif %}>{% if v is filled %}{{ v | cell(kind) }}{% elif default %}{{ default }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endif %}
+{% endmacro %}
+
+{# Distribution statistics of the trace pages. #}
+{% macro stats(rows) %}
+{{ data_table(rows, [("label", "", "text"), ("unit", "Unit", "text"), ("min", "Min", "num"), ("p25", "25th percentile", "num"),
+    ("mean", "Mean", "num"), ("p50", "Median", "num"), ("p75", "75th percentile", "num"), ("p95", "95th percentile", "num"),
+    ("p99", "99th percentile", "num"), ("max", "Max", "num"), ("std", "Standard deviation", "num"),
+    ("cov", "Coefficient of variation", "num")]) }}
+{% endmacro %}

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% import "_sections.html" as sec with context %}
+{% block title %}LLM Trace Archive - Kavier{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" crossorigin="anonymous">
+{% endblock %}
+{% block content %}
+<div class="container-fluid page-container">
+  <h1 class="page-title">Kavier</h1>
+  <p class="lead-small"><a href="{{ texts.KAVIER_UPSTREAM }}">Kavier</a> is a physics-driven simulator of LLM inference and training. It predicts inference latency, training throughput, GPU utilization and MFU, energy, carbon emissions, and cost per token or sample. We run it from <a href="{{ texts.KAVIER_FORK }}/tree/{{ lib.branch }}">our fork</a> (branch <code>{{ lib.branch }}</code>), which adds the {{ added | length }} model specs our traces need.</p>
+
+  {{ sec.nav([("runnable", "Traces"), ("models", "Models"), ("gpus", "GPUs"), ("splitwise", "Splitwise scenario"), ("runs", "Example runs")]) }}
+  <div class="tab-content">
+  {% call sec.pane("runnable", true) %}
+    {{ sec.nav([("inference", "Inference"), ("fine-tuning", "Fine-tuning")], pills=true, label="Traces") }}
+    <div class="tab-content">
+    {% call sec.pane("inference", true) %}
+      <p>What <a href="{{ 'traces/inference/kavier_scripts/to_kavier.py' | blob }}">to_kavier.py</a> writes for each trace. Kavier ignores arrival times and simulates the requests one by one, in file order.</p>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th class="num">Requests</th><th class="num">In the Kavier input</th><th>Columns</th><th class="wrap">Notes</th></tr></thead>
+          <tbody>
+          {% for t in traces %}
+            <tr>
+              <td><a href="{{ t.slug }}.html">{{ t.trace_id }}</a></td>
+              <td class="num">{{ t.row_count | fmt }}</td>
+              <td class="num">{{ t.kavier_rows | fmt if t.kavier_rows is defined else "-" }}</td>
+              <td class="cols-badges">{% for c in t.kavier_cols %}<span class="badge">{{ c }}</span>{% endfor %}</td>
+              <td class="wrap">{% for n in t.kavier_notes %}{{ n }} {% endfor %}{% if not t.local %}The parquet file is not hosted; build it first.{% endif %}{% if t.kavier_llm %} Model spec: <code>{{ t.kavier_llm }}</code>.{% endif %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote"><code>input_tokens</code> repeats each hash ID once per token of its block: not real token IDs, but they show which requests start with the same tokens.</p>
+    {% endcall %}
+    {% call sec.pane("fine-tuning") %}
+      <p><code>kavier training</code> needs {{ texts.KAVIER_TRAINING_FIELDS | length }} fields: {% for f in texts.KAVIER_TRAINING_FIELDS %}<code>{{ f }}</code>{% if not loop.last %}, {% endif %}{% endfor %}, with a model and GPU from its library and a method from {{ methods | join(", ") }}.</p>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th class="num">Jobs</th><th>Missing fields</th><th class="num">With all fields</th><th class="num">Runnable</th></tr></thead>
+          <tbody>
+          {% for f in ft %}
+            <tr>
+              <td><a href="{{ f.slug }}.html">{{ f.title }}</a></td>
+              <td class="num">{{ f.jobs | fmt }}</td>
+              <td>{% for m in f.kavier.missing %}<code>{{ m }}</code>{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}</td>
+              <td class="num">{{ f.kavier.complete | fmt }}</td>
+              <td class="num">{{ f.kavier.known | fmt }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Runnable: all fields set, and a model, GPU and method that Kavier's library knows.</p>
+    {% endcall %}
+    </div>
+  {% endcall %}
+  {% call sec.pane("models") %}
+    {{ sec.nav([("added", "Models we added"), ("library", "Whole library")], pills=true, label="Models") }}
+    <div class="tab-content">
+    {% call sec.pane("added", true) %}
+      <p>The library of the fork has {{ lib.llms | length }} models. These {{ added | length }} come from our commits; the comment of each spec names the Hugging Face model it was taken from.</p>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Name in Kavier</th><th>Taken from</th><th class="num">Parameters</th><th class="num">Active</th><th>Commit</th><th class="num">Requests in swissai/all</th><th class="num">Power-trace runs</th></tr></thead>
+          <tbody>
+          {% for s in added %}
+            <tr>
+              <td><code>{{ s.key }}</code></td>
+              <td class="wrap">{{ s.comment }}</td>
+              <td class="num">{{ (s.m_params / 1e9) | fmt(1) }}B</td>
+              <td class="num">{{ ((s.active_params / 1e9) | fmt(1)) ~ "B" if s.active_params else "-" }}</td>
+              <td><a href="{{ texts.KAVIER_FORK }}/commit/{{ s.added.hash }}">{{ s.added.short }}</a> {{ s.added.date }}</td>
+              <td class="num"{% if s.swiss_model %} title="as {{ s.swiss_model }}"{% endif %}>{{ s.swiss_requests | fmt }}</td>
+              <td class="num">{{ s.power_runs | fmt if s.power_runs else "-" }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Requests in swissai/all: requests whose model_id is the model named in the spec ("swiss-ai/" in Hugging Face is "swissai/" in the trace). With these specs, {{ covered | fmt }} of the {{ swiss_total | fmt }} Swiss AI requests ({{ (covered / swiss_total) | pct(0) }}) have a model that Kavier can simulate. Power-trace runs: runs whose model_name is the spec's name.</p>
+    {% endcall %}
+    {% call sec.pane("library") %}
+      <p>All {{ lib.llms | length }} models of the fork, ours first.</p>
+      <div class="table-responsive">
+      <table id="llms" class="table table-striped compact" style="width:100%">
+        <thead><tr><th>Name</th><th class="num">Layers</th><th class="num">d_model</th><th class="num">Heads</th><th class="num">d_head</th><th class="num">Parameters</th><th class="num">Active</th><th class="num">Bytes per parameter</th><th>Origin</th></tr></thead>
+        <tbody>
+        {% for s in llms %}
+          <tr>
+            <td><code>{{ s.key }}</code></td>
+            <td class="num">{{ s.n_layers }}</td><td class="num">{{ s.d_model }}</td><td class="num">{{ s.n_heads }}</td><td class="num">{{ s.d_head }}</td>
+            <td class="num" data-order="{{ s.m_params }}">{{ (s.m_params / 1e9) | fmt(2) }}B</td>
+            <td class="num" data-order="{{ s.active_params or s.m_params }}">{{ ((s.active_params / 1e9) | fmt(2)) ~ "B" if s.active_params else "-" }}</td>
+            <td class="num">{{ s.p_bytes }}</td>
+            <td>{% if s.added %}<span class="badge badge-fork">our fork</span>{% else %}upstream{% endif %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% endcall %}
+    </div>
+  {% endcall %}
+  {% call sec.pane("gpus") %}
+    <p>The {{ gpus | length }} GPUs of the library, unchanged from upstream.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Name</th><th class="num">Memory (GB)</th><th class="num">Bandwidth (GB/s)</th><th class="num">FP16 tensor TFLOPS</th><th class="num">Max power (W)</th><th class="num">Idle power (W)</th><th class="num">MFU factor</th></tr></thead>
+        <tbody>{% for g in gpus %}<tr><td><code>{{ g.key }}</code></td><td class="num">{{ g.memory_gb }}</td><td class="num">{{ g.memory_bandwidth_gbps | fmt }}</td><td class="num">{{ g.fp_16_tensor_core_tflops | fmt }}</td><td class="num">{{ g.max_power_w | fmt }}</td><td class="num">{{ g.idle_power_w | fmt }}</td><td class="num">{{ g.mfu_factor | round(4) }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  {% endcall %}
+  {% call sec.pane("splitwise") %}
+    <p>Which GPU for the prefill and which for the decode, if we serve the Splitwise traces (azure-2023) with Llama 2 70B on A100 and H100? Kavier runs one request at a time on one GPU, without batching or queueing, and does not check the memory (Llama 2 70B needs 140 GB in 16 bit), so compare the GPUs and do not use the latencies as predictions.</p>
+    {{ sec.nav([("per-phase", "Best GPU per phase"), ("whole-requests", "Whole requests")], pills=true, label="Splitwise scenario") }}
+    <div class="tab-content">
+    {% call sec.pane("per-phase", true) %}
+      <div class="graph splitwise-graph">{% for img in splitwise.images if 'phase' in img.name %}<img src="graphs/splitwise/{{ img.name }}" alt="H100 compared with the A100 in each phase, one dot per trace" loading="lazy">{% endfor %}</div>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th>Phase</th><th class="num">ms per token, A100</th><th class="num">H100</th><th class="num">Wh per 1M tokens, A100</th><th class="num">H100</th><th class="num">$ per 1M tokens, A100</th><th class="num">H100</th><th>Best (2 of 3)</th><th>With measured speeds</th></tr></thead>
+          <tbody>
+          {% for r in splitwise.phase %}{% set m = splitwise.measured | selectattr("trace", "equalto", r.trace) | selectattr("phase", "equalto", r.phase) | first %}
+            <tr><td>{{ r.trace }}</td><td>{{ r.phase }}</td><td class="num">{{ r.time_a100 | fmt }}</td><td class="num">{{ r.time_h100 | fmt }}</td><td class="num">{{ r.energy_a100 | fmt(0) }}</td><td class="num">{{ r.energy_h100 | fmt(0) }}</td><td class="num">{{ r.cost_a100 | fmt }}</td><td class="num">{{ r.cost_h100 | fmt }}</td><td><strong>{{ r.best }}</strong></td><td>{{ m.best if m else "-" }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endcall %}
+    {% call sec.pane("whole-requests") %}
+      <div class="graph splitwise-graph">{% for img in splitwise.images if 'configurations' in img.name %}<img src="graphs/splitwise/{{ img.name }}" alt="The four ways to combine the GPUs, relative to A100 only" loading="lazy">{% endfor %}</div>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Trace</th><th>GPUs</th><th class="num">Median time to first token (s)</th><th class="num">Median latency (s)</th><th class="num">p99 latency (s)</th><th class="num">Wh per 1,000 requests</th><th class="num">$ per 1,000 requests</th></tr></thead>
+          <tbody>{% for r in splitwise.configs %}<tr><td>{{ r.trace }}</td><td>{{ r.config }}</td><td class="num">{{ r.ttft_median_s | fmt }}</td><td class="num">{{ r.latency_median_s | fmt }}</td><td class="num">{{ r.latency_p99_s | fmt }}</td><td class="num">{{ r.wh_per_1000_requests | fmt(0) }}</td><td class="num">{{ r.usd_per_1000_requests | fmt }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    {% endcall %}
+    </div>
+    <p class="footnote">Prices: $2.20 and $4.75 per GPU hour (Splitwise, Table I). Measured speeds: Splitwise, Table IV. Script: <a href="{{ 'traces/inference/kavier_scripts/splitwise_scenario.py' | blob }}">splitwise_scenario.py</a>, report: <a href="{{ texts.TREE }}traces/inference/kavier_results/splitwise">kavier_results/splitwise</a>.</p>
+  {% endcall %}
+  {% call sec.pane("runs") %}
+    {% if runs %}
+    <p>Runs of <code>kavier inference</code> on our traces, the latest per trace, model and GPU.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Trace</th><th>Model</th><th>GPU</th><th>Prefix cache</th><th class="num">Prefill (s)</th><th class="num">Decode (s)</th><th class="num">Total (h)</th><th class="num">p95 latency (s)</th><th class="num">Cache hits</th></tr></thead>
+        <tbody>{% for r in runs %}<tr><td><a href="{{ r.trace_id.replace('/', '_') }}.html">{{ r.trace_id }}</a></td><td>{{ r.llm }}</td><td>{{ r.gpu }}</td><td>{{ r.prefix_cache }}</td><td class="num">{{ r.prefill_s | fmt }}</td><td class="num">{{ r.decode_s | fmt }}</td><td class="num">{{ (r.total_s / 3600) | fmt }}</td><td class="num">{{ (r.p95_ms / 1000) | fmt }}</td><td class="num">{{ r.hit_ratio }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    {% set nohash = runs | map(attribute="trace_id") | unique | reject("in", traces | selectattr("kavier_cols", "contains", "input_tokens") | map(attribute="trace_id") | list) | list %}
+    {% if nohash %}<p class="footnote">{{ nohash | join(", ") }} {{ "has" if nohash | length == 1 else "have" }} no hash IDs, so the prefix cache cannot find shared prompts.</p>{% endif %}
+    {% endif %}
+    <p>One Copilot request and one power-trace job through the whole workflow, with their Kavier runs, are on the trace format page: <a href="format.html#example">inference</a> and <a href="format.html#ft-example">fine-tuning</a>.</p>
+  {% endcall %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
+<script>
+  $(function () { $("#llms").DataTable({ paging: false, info: false, order: [[8, "asc"], [0, "asc"]], autoWidth: false, language: { search: "Search models:" } }); });
+</script>
+{% endblock %}

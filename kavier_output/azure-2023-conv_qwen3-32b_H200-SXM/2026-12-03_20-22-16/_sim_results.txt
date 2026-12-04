@@ -1,0 +1,16 @@
+
+----------------------------------------------
+              SIMULATION SUMMARY              
+----------------------------------------------
+GPU                         | H200 SXM
+Model                       | qwen3-32b
+Export rate (s)             | 0.1
+KV cache enabled            | True
+Prefix cache                | prefill | >=1024t | session
+Prefill time                |   5,428.3s (  1.51 h)
+Decode time                 |  93,130.7s ( 25.87 h)
+Total time                  |  98,559.0 s  ( 27.38 h)
+p95 latency                 |    10,544 ms
+Cache hit ratio             |     0.00%
+LRU evictions               |         0
+----------------------------------------------

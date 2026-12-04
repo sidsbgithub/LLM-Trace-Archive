@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="jumbotron main-jumbotron">
+  <div class="jumbotron-img" role="img" aria-label="Every hosted request as a dot: input tokens against output tokens"></div>
+  <div class="container landing-title-container text-center">
+    <h1 class="display-4 landing-title">LLM Trace Archive</h1>
+    <p class="lead">An open archive of LLM inference and fine-tuning traces, all in one format.</p>
+    <a class="btn btn-light btn-lg" href="traces.html" role="button">Browse the traces</a>
+  </div>
+</div>
+
+<div class="numbers-section">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-6 col-lg-3"><span class="number">{{ n_traces }}</span>inference traces from {{ n_sources }} sources</div>
+      <div class="col-6 col-lg-3"><span class="number">{{ n_requests | fmt }}</span>LLM requests</div>
+      <div class="col-6 col-lg-3"><span class="number">{{ n_ft }}</span>fine-tuning traces from {{ n_ft_sources }} sources</div>
+      <div class="col-6 col-lg-3"><span class="number">{{ n_jobs | fmt }}</span>fine-tuning jobs and runs</div>
+    </div>
+  </div>
+</div>
+
+<div class="container logos-row">
+  <h5 class="logo-type-heading text-center">Traces by</h5>
+  <div class="row justify-content-center source-names">
+    {% for s in sources %}
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="{{ s.repository }}">{{ s.name }}</a></div>
+    {% endfor %}
+    {% for key, info in texts.FT_SOURCES.items() %}
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="{{ info.home }}">{{ info.name }}</a></div>
+    {% endfor %}
+  </div>
+  <h5 class="logo-type-heading text-center">Simulated with</h5>
+  <div class="row justify-content-center source-names">
+    <div class="col text-center"><a href="kavier.html">Kavier</a>, from <a href="{{ texts.KAVIER_UPSTREAM }}">atlarge-research/Kavier</a> with our model specs</div>
+  </div>
+</div>
+{% endblock %}

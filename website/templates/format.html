@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% import "_sections.html" as sec with context %}
+{% block title %}LLM Trace Archive - Trace format{% endblock %}
+{% block content %}
+<div class="container-fluid page-container doc">
+  <h1 class="page-title">Trace format</h1>
+  <p class="lead-small">Inference traces have one row per LLM request, fine-tuning traces one row per job. Both are parquet files with the same columns or fields for every trace.</p>
+
+  {{ sec.nav([("inference", "Inference traces"), ("fine-tuning", "Fine-tuning traces")]) }}
+  <div class="tab-content">
+  {% call sec.pane("inference", true) %}
+    {{ sec.nav([("inference-format", "Format"), ("columns", "Columns"), ("metadata", "Metadata"), ("workflow", "Workflow"), ("example", "Worked example")], pills=true, label="Inference format") }}
+    <div class="tab-content">
+    {% call sec.pane("inference-format", true) %}
+      <p>The format consists of five objects: <strong>Request</strong>, <strong>Trace</strong>, <strong>Source</strong>, <strong>Model</strong> and <strong>GPU</strong>. Every inference trace is one parquet file with one Request per row and the same 21 columns; the other objects are JSON files in <code>parsed_data/metadata/</code>. The objects and the relations between them are shown in the figure below.</p>
+      {% set lh = 14 %}
+      <svg class="uml" viewBox="0 0 1020 500" role="img" aria-label="Object diagram: a Source has one or more Traces, a Trace has Requests, a Request may reference a Model, a GPU and a parent Request">
+        {% for o in uml %}
+        <g>
+          <rect class="obj" x="{{ o.x }}" y="{{ o.y }}" width="{{ o.w }}" height="{{ o.h }}"></rect>
+          <text class="head" x="{{ o.x + o.w / 2 }}" y="{{ o.y + 15 }}" text-anchor="middle">Object:{{ o.name }}</text>
+          <text class="field" x="{{ o.x + o.w / 2 }}" y="{{ o.y + 27 }}" text-anchor="middle" font-style="italic">{{ o.file }}</text>
+          <line class="sep" x1="{{ o.x }}" x2="{{ o.x + o.w }}" y1="{{ o.y + 32 }}" y2="{{ o.y + 32 }}"></line>
+          {% for f in o.fields %}<text class="field" x="{{ o.x + 6 }}" y="{{ o.y + 45 + loop.index0 * lh }}">{{ f }}</text>{% endfor %}
+        </g>
+        {% endfor %}
+        <line class="rel" x1="190" x2="255" y1="70" y2="70"></line>
+        <text class="mult" x="195" y="64">1</text><text class="mult" x="232" y="64">1..*</text>
+        <line class="rel" x1="445" x2="510" y1="70" y2="70"></line>
+        <text class="mult" x="450" y="64">1</text><text class="mult" x="487" y="64">0..*</text>
+        <line class="rel" x1="710" x2="800" y1="110" y2="110"></line>
+        <text class="mult" x="715" y="104">0..*</text><text class="mult" x="777" y="104">0..1</text>
+        <line class="rel" x1="710" x2="800" y1="300" y2="300"></line>
+        <text class="mult" x="715" y="294">0..*</text><text class="mult" x="777" y="294">0..1</text>
+        <path class="rel" d="M 570 350 V 380 H 650 V 350"></path>
+        <text class="mult" x="576" y="372">0..1</text><text class="mult" x="656" y="372">0..*</text>
+        <text class="mult" x="610" y="395" text-anchor="middle">parent_request_index</text>
+      </svg>
+      <h4>Rules</h4>
+      <ul>
+        {% for head, text in rules %}<li><strong>{{ head }}</strong> {{ text }}</li>{% endfor %}
+      </ul>
+    {% endcall %}
+    {% call sec.pane("columns") %}
+      <p>The 21 columns of a Request, in six groups. Types are the Arrow types stored in the files; a value the source does not have is null.</p>
+      <div class="table-responsive">
+        <table class="tg table columns">
+          <thead>
+            <tr><th>Column</th><th>Type</th><th>Unit</th><th>Null means</th><th>Description</th><th>Example</th><th>Filled per trace</th></tr>
+          </thead>
+          <tbody>
+          {% for gkey, gtitle, gtext, cols in groups %}
+            <tr class="group-row" id="group-{{ gkey }}"><td colspan="7">{{ gtitle }}<span>{{ gtext }}</span></td></tr>
+            {% for name, unit, null, desc in cols %}
+            {% set ns = namespace(n=0) %}{% for t in traces %}{% if t.column_fill.get(name, 0) > 0 %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}
+            <tr id="col-{{ name }}">
+              <td><code>{{ name }}</code></td>
+              <td class="type">{{ types[name] }}</td>
+              <td>{{ unit or "-" }}</td>
+              <td class="null">{{ null }}</td>
+              <td class="desc">{{ desc }}</td>
+              <td class="example"><code>{{ examples[name][0] }}</code><small>{{ examples[name][1] }}</small></td>
+              <td>
+                <span class="strip" role="img" aria-label="{{ name }} is filled in {{ ns.n }} of {{ traces | length }} traces">{% for t in traces %}{% set s = t.column_fill.get(name, 0) %}<span style="{{ s | fill_style }}" title="{{ t.trace_id }}: {{ s | pct }}"></span>{% endfor %}</span>
+                <small class="d-block text-muted">{{ ns.n }} of {{ traces | length }} traces</small>
+              </td>
+            </tr>
+            {% endfor %}
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Filled per trace: one block per trace, blue as far as the column is filled, in this order: {{ traces | map(attribute="trace_id") | join(", ") }}. The <a href="compare.html#fill">compare page</a> has the full matrix.</p>
+    {% endcall %}
+    {% call sec.pane("metadata") %}
+      <p>One object per trace in <code>traces.json</code>; <code>sources.json</code> has the paper, venue, links and licence of each source, <code>models.json</code> and <code>gpus.json</code> the architecture and hardware fields that Kavier needs.</p>
+      <div class="table-responsive">
+        <table class="tg table">
+          <thead><tr><th>Field of traces.json</th><th>Type</th><th class="wrap">Description</th></tr></thead>
+          <tbody>{% for name, typ, desc in trace_fields %}<tr><td><code>{{ name }}</code></td><td class="type">{{ typ }}</td><td class="wrap">{{ desc }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    {% endcall %}
+    {% call sec.pane("workflow") %}
+      <p>From the original files to a simulation. Every script is in the <a href="{{ texts.REPO }}">repository</a>; the folders marked "not in git" are made by running them.</p>
+      {{ sec.workflow(workflow, analysis_step, "parsed_data/ also feeds the analysis:") }}
+    {% endcall %}
+    {% call sec.pane("example") %}
+      <p>A real LLM call of the GitHub Copilot coding agent trace, from the raw file to a Kavier run.</p>
+
+      <div class="example-step">
+        <h4>1. Raw data</h4>
+        <p>Line {{ ex.line }} of <code>{{ ex.member }}</code> in <a href="{{ ex.archive }}">{{ ex.archive.split("/")[-1] }}</a>, read from the first {{ (ex.bytes_read / 1048576) | round | int }} MB of the archive. The line is one session with {{ ex.turns_in_session }} turn{{ "s" if ex.turns_in_session != 1 }} and {{ ex.calls_in_turn }} LLM calls in its first turn; this call is the first one in the file with status Success and token counts. The other calls and the tool batches are left out below.</p>
+        <pre class="code">{{ ex_raw }}</pre>
+        <p class="footnote">The five parts of the prompt in <code>message_metadata</code> add up to {{ ex.message_token_sum | fmt }} tokens, the value of <code>tokens.prompt</code>.</p>
+      </div>
+
+      <div class="example-step">
+        <h4>2. Unified format</h4>
+        <p><a href="{{ 'traces/inference/parser_scripts/parse_ghcp_2026.py' | blob }}">parse_ghcp_2026.py</a> turns the call into one row with the 21 columns.</p>
+        <div class="table-responsive">
+          <table class="tg table">
+            <thead><tr><th>Column</th><th>Value</th><th class="wrap">Taken from</th></tr></thead>
+            <tbody>{% for col, val in ex.unified.items() %}<tr><td><code>{{ col }}</code></td><td><code>{{ val | tojson }}</code></td><td class="wrap">{{ unified_rules.get(col, "not in the source") }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="example-step">
+        <h4>3. Kavier format</h4>
+        <p><a href="{{ 'traces/inference/kavier_scripts/to_kavier.py' | blob }}">to_kavier.py</a> keeps the columns that Kavier reads. The trace has sessions, so <code>session_id</code> stays; it has no hashes, so there is no <code>input_tokens</code>.</p>
+        <div class="table-responsive">
+          <table class="tg table">
+            <thead><tr>{% for col in ex.kavier_input %}<th class="num">{{ col }}</th>{% endfor %}</tr></thead>
+            <tbody><tr>{% for col, val in ex.kavier_input.items() %}<td class="num">{{ val }}</td>{% endfor %}</tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="example-step">
+        <h4>4. Kavier run</h4>
+        <p>The model names of Copilot are anonymized, so the run uses <code>{{ ex.kavier.llm }}</code>, a model our fork adds, on an {{ ex.kavier.gpu }}.</p>
+        <pre class="code">$ {{ ex.kavier.command }}
+    {% for line in ex.kavier.log %}{{ line }}
+    {% endfor %}
+    {{ ex.kavier.summary }}</pre>
+        <p>The run writes <code>tasks.parquet</code>, one row per request (duration in ms):</p>
+        <div class="table-responsive">
+          <table class="tg table">
+            <thead><tr>{% for k in ex.kavier.tasks[0] %}<th class="num">{{ k }}</th>{% endfor %}</tr></thead>
+            <tbody>{% for r in ex.kavier.tasks %}<tr>{% for v in r.values() %}<td class="num">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+          </table>
+        </div>
+        <p>and <code>fragments.parquet</code>, {{ ex.kavier.fragments.rows }} rows of GPU usage, one per export interval of {{ ex.kavier.fragments.duration_s[0] }} s. Kavier gives {{ (ex.kavier.tasks[0].duration / 1000) | fmt }} s for a call that took {{ ex.unified.latency_s | fmt }} s in production: the real model and GPU are unknown, Kavier runs one request at a time, and without hashes it cannot reuse the {{ ex.unified.num_cached_tokens | fmt }} cached tokens. Compare runs with each other, not with the trace.</p>
+      </div>
+    {% endcall %}
+    </div>
+  {% endcall %}
+
+  {% call sec.pane("fine-tuning") %}
+    {{ sec.nav([("ft-format", "Format"), ("ft-fields", "Fields"), ("ft-workflow", "Workflow"), ("ft-example", "Worked example")], pills=true, label="Fine-tuning format") }}
+    <div class="tab-content">
+    {% call sec.pane("ft-format", true) %}
+      <p>Fine-tuning traces have one row per job, with the fields grouped into nested objects. The <code>workload</code> group uses the field names of Kavier's training input; the other groups are optional, and a group is null on a row where none of its fields are set.</p>
+      <svg class="uml" viewBox="0 0 910 680" role="img" aria-label="Object diagram: a Job has exactly one Workload and at most one Training, Scheduling, Execution, Energy and Benchmark">
+        {% for b in ft_uml %}
+        <g>
+          <rect class="obj" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"></rect>
+          <text class="head" x="{{ b.x + b.w / 2 }}" y="{{ b.y + 15 }}" text-anchor="middle">Object:{{ b.name }}</text>
+          <text class="field" x="{{ b.x + b.w / 2 }}" y="{{ b.y + 28 }}" text-anchor="middle" font-style="italic">{{ b.required }}</text>
+          <line class="sep" x1="{{ b.x }}" x2="{{ b.x + b.w }}" y1="{{ b.y + 34 }}" y2="{{ b.y + 34 }}"></line>
+          {% for f in b.fields %}<text class="field" x="{{ b.x + 6 }}" y="{{ b.y + 48 + loop.index0 * 14 }}">{{ f }}</text>{% endfor %}
+          {% if b.path %}<path class="rel" d="{{ b.path }}"></path><text class="mult" x="{{ b.label_x }}" y="{{ b.label_y }}" text-anchor="{{ b.anchor }}">{{ b.mult }}</text>{% endif %}
+          {% for x, y, side in b.diamonds or [] %}<path d="M {{ x }} {{ y }} l {{ 7 * side }} -5 l {{ 7 * side }} 5 l {{ -7 * side }} 5 z" fill="#000"></path>{% endfor %}
+        </g>
+        {% endfor %}
+      </svg>
+      <p class="footnote">Times are UTC, durations are in seconds and power is in watts.</p>
+    {% endcall %}
+    {% call sec.pane("ft-fields") %}
+      <p>Every field with its type and how full it is in each trace.</p>
+      <div class="table-responsive">
+        <table class="tg table columns">
+          <thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Filled per trace</th></tr></thead>
+          <tbody>
+          {% for key, title, required, text, fields in ft_groups %}
+            <tr class="group-row" id="ft-{{ key }}"><td colspan="4">{{ title }} ({{ required }})<span>{{ text }}</span></td></tr>
+            {% for name, desc in fields.items() %}{% set col = name if key == "job" else key ~ "." ~ name %}
+            {% set ns = namespace(n=0) %}{% for f in ft %}{% if f.fill.get(col, 0) > 0 %}{% set ns.n = ns.n + 1 %}{% endif %}{% endfor %}
+            <tr>
+              <td><code>{{ name }}</code></td>
+              <td class="type">{{ ft_types.get(col, "") }}</td>
+              <td class="desc">{{ desc }}</td>
+              <td>
+                <span class="strip" role="img" aria-label="{{ name }} is filled in {{ ns.n }} of {{ ft | length }} traces">{% for f in ft %}{% set s = f.fill.get(col, 0) %}<span style="{{ s | fill_style }}" title="{{ f.title }}: {{ s | pct }}"></span>{% endfor %}</span>
+                <small class="d-block text-muted">{{ ns.n }} of {{ ft | length }} traces</small>
+              </td>
+            </tr>
+            {% endfor %}
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote">Filled per trace, in this order: {{ ft | map(attribute="title") | join(", ") }}.</p>
+    {% endcall %}
+    {% call sec.pane("ft-workflow") %}
+      <p>From the original files to a simulation. Every script is in the <a href="{{ texts.TREE }}traces/fine-tuning">repository</a>; the folder marked "not in git" is made by running the download script.</p>
+      {{ sec.workflow(ft_workflow, ft_analysis_step, "data/normalized/ also feeds the characterization:") }}
+    {% endcall %}
+    {% call sec.pane("ft-example") %}
+      <p>A real run of the LLM power trace, from the parsed file to a Kavier run.</p>
+      <div class="example-step">
+        <h4>1. Parsed data</h4>
+        <p><a href="{{ 'traces/fine-tuning/parser/parse_power_trace.py' | blob }}">parse_power_trace.py</a> reads the bundle of the run and writes one row of <code>data/parsed/power_trace/power_trace.csv</code>; the row has {{ ftx.parsed_columns }} columns, the empty ones are left out below.</p>
+        <pre class="code">{{ ftx_parsed }}</pre>
+      </div>
+      <div class="example-step">
+        <h4>2. Unified format</h4>
+        <p><a href="{{ 'traces/fine-tuning/normalize.py' | blob }}">normalize.py</a> renames and maps the columns, and <a href="{{ 'traces/fine-tuning/parquet/parquet.py' | blob }}">parquet.py</a> nests them into the groups. The {{ ftx.unified_null_fields }} null fields and the empty groups are left out below.</p>
+        <pre class="code">{{ ftx_unified }}</pre>
+        <div class="table-responsive">
+          <table class="tg table">
+            <thead><tr><th>Field</th><th>Value</th><th class="wrap">Taken from</th></tr></thead>
+            <tbody>{% for col, rule in ft_rules.items() %}{% set parts = col.split(".") %}{% set val = ftx.unified[parts[0]][parts[1]] if parts | length > 1 else ftx.unified[col] %}<tr><td><code>{{ col }}</code></td><td><code>{{ val | tojson }}</code></td><td class="wrap">{{ rule }}</td></tr>{% endfor %}</tbody>
+          </table>
+        </div>
+        <p class="footnote">The other fields keep the name and value of the parsed column; "Not reported" becomes null.</p>
+      </div>
+      <div class="example-step">
+        <h4>3. Kavier run</h4>
+        <p>The seven <code>workload</code> fields are the arguments of <code>kavier training</code>.</p>
+        <pre class="code">$ {{ ftx.kavier.command }}
+{% for w in ftx.kavier.warnings %}UserWarning: {{ w }}
+{% endfor %}
+{{ ftx.kavier.result | tojson(indent=2) }}</pre>
+        {% set r = ftx.kavier.result %}
+        <p>Kavier gives {{ r.train_tokens_per_second | fmt(0) }} tokens per second ({{ r.train_samples_per_second | fmt }} samples per second) for this job. The trace records how long the run took ({{ ftx.unified.execution.train_runtime | fmt }} s) and its energy ({{ ftx.unified.energy.energy_wh | fmt(0) }} Wh), but not how many tokens it trained on, so Kavier's run time (<code>train_runtime</code>, 0 without <code>--total_tokens</code>) cannot be checked against it.</p>
+      </div>
+    {% endcall %}
+    </div>
+  {% endcall %}
+  </div>
+</div>
+{% endblock %}

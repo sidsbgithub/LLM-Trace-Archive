@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% import "_sections.html" as sec with context %}
+{% block title %}LLM Trace Archive - Compare{% endblock %}
+{% set dashes = {"-": "", "--": "6 3", ":": "2 3"} %}
+{% block content %}
+<div class="container-fluid page-container">
+  <h1 class="page-title">Compare</h1>
+  <p class="lead-small">Up to three inference traces side by side, and which columns and fields every trace fills.</p>
+
+  {{ sec.nav([("side-by-side", "Side by side"), ("fill", "Column fill"), ("fill-fine-tuning", "Fine-tuning fields")]) }}
+  <div class="tab-content">
+  {% call sec.pane("side-by-side", true) %}
+    <form id="compare-pickers" class="form-row" onsubmit="return false" aria-label="Traces to compare">
+      {% for i in range(3) %}
+      <div class="col-12 col-md-4 mb-2">
+        <label for="pick-{{ i }}"><svg class="swatch" width="28" height="10" aria-hidden="true"><line x1="1" y1="5" x2="27" y2="5" stroke="{{ compare_slots[i][0] }}" stroke-width="2.5" stroke-dasharray="{{ dashes[compare_slots[i][1]] }}"/></svg>Trace {{ i + 1 }}</label>
+        <select id="pick-{{ i }}" class="form-control form-control-sm compare-select" data-slot="{{ i }}">
+          <option value="">None</option>
+          {% for d, ts in by_domain.items() if ts %}
+          <optgroup label="{{ d }}">
+            {% for t in ts %}<option value="{{ t.slug }}">{{ t.trace_id }}{% if not t.local %} (numbers only){% endif %}</option>{% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+    </form>
+    <div class="compare-legend" id="compare-legend" aria-live="polite"></div>
+
+    {{ sec.nav([("distributions", "Distributions"), ("numbers", "Main numbers")], pills=true, label="Side by side") }}
+    <div class="tab-content">
+    {% call sec.pane("distributions", true) %}
+      <div class="row">
+        {% for key, title, xlabel, ylabel, text in metrics %}
+        <div class="col-12 col-md-6 col-xl-4 graph compact cdf-cell" data-metric="{{ key }}">
+          <h4>{{ title }}</h4>
+          <p>{{ text }}</p>
+          <div class="cdf-chart" data-metric="{{ key }}" role="img" aria-label="{{ title }} of the selected traces"></div>
+          <p class="compare-note" data-metric="{{ key }}"></p>
+        </div>
+        {% endfor %}
+      </div>
+      <p id="compare-empty" class="not-available" hidden>No trace selected.</p>
+    {% endcall %}
+    {% call sec.pane("numbers") %}
+      <p>From traces.json and the analysis results; traces without a hosted parquet file have numbers but no lines.</p>
+      <div class="table-responsive">
+        <table class="tg table" id="compare-stats"><thead></thead><tbody></tbody></table>
+      </div>
+    {% endcall %}
+    </div>
+  {% endcall %}
+
+  {% call sec.pane("fill") %}
+    <p>Share of the rows in which each of the 21 columns has a value, for every inference trace.</p>
+    <div class="table-responsive">
+      <table class="fill" aria-label="Share of rows with a value, per trace and column">
+        <thead>
+          <tr><th></th>{% for gkey, gtitle, gtext, cols in groups %}<th class="group" colspan="{{ cols | length }}">{{ gtitle }}</th>{% endfor %}</tr>
+          <tr><th></th>{% for c in columns %}<th class="rot" scope="col"><div>{{ c }}</div></th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+        {% for t in traces %}
+          <tr>
+            <th class="rowhead" scope="row"><a href="{{ t.slug }}.html">{{ t.trace_id }}</a></th>
+            {% for c in columns %}{% set s = t.column_fill.get(c, 0) %}<td class="cell" style="{{ s | fill_style }}" title="{{ t.trace_id }}, {{ c }}: {{ s | pct }}">{{ s | share_label }}</td>{% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote fill-legend">Filled in<span style="{{ 1 | fill_style }}"></span>every row,<span style="{{ 0.5 | fill_style }}"></span>part of the rows (the number is the percentage),<span style="{{ 0 | fill_style }}"></span>no row.</p>
+  {% endcall %}
+
+  {% call sec.pane("fill-fine-tuning") %}
+    <p>Share of the jobs in which each field has a value, for every fine-tuning trace.</p>
+    <div class="table-responsive">
+      <table class="fill" aria-label="Share of jobs with a value, per field and fine-tuning trace">
+        <thead>
+          <tr><th></th>{% for f in ft %}<th class="rot" scope="col"><div><a href="{{ f.slug }}.html">{{ f.title }}</a></div></th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+        {% for key, title, required, _, fields in ft_groups %}
+          <tr><th class="group" colspan="{{ ft | length + 1 }}">{{ title }}{% if required == "required" %} (required){% endif %}</th></tr>
+          {% for name in fields %}{% set col = name if key == "job" else key ~ "." ~ name %}
+          <tr>
+            <th class="rowhead" scope="row"><code>{{ name }}</code></th>
+            {% for f in ft %}{% set s = f.fill.get(col, 0) %}<td class="cell" style="{{ s | fill_style }}" title="{{ f.title }}, {{ col }}: {{ s | pct }}">{{ s | share_label }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote fill-legend">Filled in<span style="{{ 1 | fill_style }}"></span>every job,<span style="{{ 0.5 | fill_style }}"></span>part of the jobs (the number is the percentage),<span style="{{ 0 | fill_style }}"></span>no job.</p>
+  {% endcall %}
+  </div>
+</div>
+<script type="application/json" id="compare-data">{{ compare_json | safe }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="static/compare.js"></script>
+{% endblock %}

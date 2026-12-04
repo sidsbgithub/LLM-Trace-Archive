@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive - ghcp-2026/coding-agent</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="traces.html" aria-current="page">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kavier.html">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-container">
+<div id="trace-details-div">
+  <div class="page-head">
+    <a class="btn btn-outline-primary btn-sm back-link" href="traces.html#inference" data-back="traces.html"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to traces</a>
+    <h1 class="page-title">ghcp-2026/coding-agent</h1>
+    <p class="text-muted">GitHub Copilot Coding Agent Traces 2026 &middot; agent &middot; 9,300,674 requests</p>
+  </div>
+  <p>This page contains generic and detailed information about the <strong>ghcp-2026/coding-agent</strong> trace.</p>
+
+  <ul class="nav nav-tabs section-tabs" role="tablist" aria-label="Sections">
+  <li class="nav-item"><a class="nav-link active" id="general-tab" data-toggle="tab" href="#general" role="tab" aria-controls="general" aria-selected="true">General information</a></li>
+  <li class="nav-item"><a class="nav-link" id="workload-tab" data-toggle="tab" href="#workload" role="tab" aria-controls="workload" aria-selected="false">Workload</a></li>
+  <li class="nav-item"><a class="nav-link" id="failures-tab" data-toggle="tab" href="#failures" role="tab" aria-controls="failures" aria-selected="false">Failures</a></li>
+  <li class="nav-item"><a class="nav-link" id="latency-tab" data-toggle="tab" href="#latency" role="tab" aria-controls="latency" aria-selected="false">Latency</a></li>
+  <li class="nav-item"><a class="nav-link" id="kv-cache-tab" data-toggle="tab" href="#kv-cache" role="tab" aria-controls="kv-cache" aria-selected="false">KV cache</a></li>
+  <li class="nav-item"><a class="nav-link" id="kavier-tab" data-toggle="tab" href="#kavier" role="tab" aria-controls="kavier" aria-selected="false">Kavier</a></li>
+</ul>
+
+  <div class="tab-content">
+<div class="tab-pane active" id="general" role="tabpanel" aria-labelledby="general-tab">
+    <h2>General trace information</h2>
+    <h5>Trace description</h5>
+    <p>Uniform sample of agentic coding sessions of non-enterprise GitHub Copilot users, one week. One row per LLM call: a session has turns (user messages), a turn has one or more LLM calls. Model names are anonymized (Model A is the most used) and the GPU is not disclosed.</p>
+    <h6>Source of this trace:</h6>
+    <ul>
+      <li>GitHub Copilot Coding Agent Traces 2026: <a href="https://github.com/Azure/AzurePublicDataset/blob/master/GitHubCopilotCodingAgentDataset2026.md">original data</a></li>
+      <li>Paper: Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale, arXiv preprint 2026 (<a href="https://arxiv.org/abs/2608.00101">link</a>)</li>
+    </ul>
+
+    <h5>Download &amp; citing this trace</h5>
+    <p>Not hosted here: the file is 208 MB, over GitHub&#39;s limit of 100 MB. Build it with the download and parser scripts. Licence: CC-BY-4.0.</p>
+    <ul>
+      <li>Download script: <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/download_scripts/download_ghcp_2026.py">download_ghcp_2026.py</a></li>
+      <li>Parser script: <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/parser_scripts/parse_ghcp_2026.py">parse_ghcp_2026.py</a></li>
+    </ul>
+    <p>If you use this trace, please cite the paper above.</p>
+
+    <h5>Known issues</h5>
+    <ul><li>9,581 calls with a timestamp outside the published week (2019 to July 2026: resumed older sessions and wrong clocks) are dropped. 277 sessions disappear completely and 171 lose some of their calls.</li><li>254,701 calls have no token counts (131,191 of them with status ok); they are kept because they have a status. Remove them before a simulation.</li><li>The tool calls between the LLM calls (name, status, duration) and the composition of the prompt by message type are not part of the unified format and are left out.</li><li>23 calls have a negative duration in the raw data; their latency_s is null. A few others are implausibly long (maximum 17 days).</li><li>16,417 calls have an empty initiator in the raw data (null here).</li><li>session_id, turn_id and call_id are positions in the raw files and replace the hashed IDs of the source. 6,931 turns without any LLM call have no row. Together with the dropped calls this leaves gaps in session_id, turn_id and call_id.</li></ul>
+
+</div>
+<div class="tab-pane" id="workload" role="tabpanel" aria-labelledby="workload-tab">
+    <h4>Generic workload information</h4>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Trace id</th><th>Domain</th><th class="num">Requests</th><th class="num">Sessions</th><th class="num">Duration</th><th>Start (UTC)</th><th>Model</th><th class="num">Rows read</th><th class="num">Rows dropped</th></tr></thead>
+    <tbody><tr><td>ghcp-2026/coding-agent</td><td>agent</td><td class="num">9,300,674</td><td class="num">300,749</td><td class="num">1 week</td><td>2026-06-01T00:00:00Z</td><td>per request</td><td class="num">9,310,255</td><td class="num">9,581</td></tr></tbody>
+  </table>
+</div>
+
+<p class="footnote">Dropped: 9,581 rows, timestamp outside the published week (2026-06-01 to 2026-06-07 UTC).</p><p class="footnote">Duration: The published week, 2026-06-01 to 2026-06-07.</p>
+    <h4>Request statistics</h4>
+    <p>Percentiles from traces.json and medians from the analysis, as the parquet file is not hosted here.</p>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th></th><th>Unit</th><th class="num">Min</th><th class="num">25th percentile</th><th class="num">Mean</th><th class="num">Median</th><th class="num">75th percentile</th><th class="num">95th percentile</th><th class="num">99th percentile</th><th class="num">Max</th></tr></thead>
+    <tbody><tr><td>Input tokens</td><td>tokens</td><td class="num">0</td><td class="num">30,738</td><td class="num">69,732</td><td class="num">56,829</td><td class="num">93,959</td><td class="num">169,963</td><td class="num">251,644</td><td class="num">1,001,234</td></tr><tr><td>Output tokens</td><td>tokens</td><td class="num">0</td><td class="num">109</td><td class="num">542.8</td><td class="num">175</td><td class="num">429</td><td class="num">2,093</td><td class="num">6,175</td><td class="num">66,138</td></tr><tr><td>Cached input tokens</td><td>tokens</td><td class="num">0</td><td class="num">21,663</td><td class="num">59,745</td><td class="num">48,069</td><td class="num">85,353</td><td class="num">152,897</td><td class="num">227,341</td><td class="num">989,132</td></tr><tr><td>Latency</td><td>s</td><td class="num">0.0013</td><td class="num">3.65</td><td class="num">11.88</td><td class="num">5.31</td><td class="num">9.27</td><td class="num">30.44</td><td class="num">83.56</td><td class="num">1,440,742</td></tr><tr><td>Time between arrivals</td><td>s</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">0.033</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr><tr><td>Requests per session</td><td>requests</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num">11</td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td></tr></tbody>
+  </table>
+</div>
+
+
+
+    <h4>Columns with data</h4>
+    <p>Share of the rows in which each column is filled; columns without data in this trace are left out.</p>
+    <div class="table-responsive">
+      <table class="fill" aria-label="Share of rows with a value, per column">
+        <thead><tr><th class="rot"><div>trace_id</div></th><th class="rot"><div>request_index</div></th><th class="rot"><div>arrival_s</div></th><th class="rot"><div>latency_s</div></th><th class="rot"><div>num_input_tokens</div></th><th class="rot"><div>num_output_tokens</div></th><th class="rot"><div>num_cached_tokens</div></th><th class="rot"><div>session_id</div></th><th class="rot"><div>turn_id</div></th><th class="rot"><div>call_id</div></th><th class="rot"><div>initiator</div></th><th class="rot"><div>status</div></th><th class="rot"><div>model_id</div></th></tr></thead>
+        <tbody><tr><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="trace_id: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="request_index: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="arrival_s: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="latency_s: 100.0%">&gt;99</td><td class="cell" style="background:rgba(2,128,201,0.98);color:#fff" title="num_input_tokens: 97.3%">97</td><td class="cell" style="background:rgba(2,128,201,0.98);color:#fff" title="num_output_tokens: 97.3%">97</td><td class="cell" style="background:rgba(2,128,201,0.98);color:#fff" title="num_cached_tokens: 97.3%">97</td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="session_id: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="turn_id: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="call_id: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="initiator: 99.8%">&gt;99</td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="status: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="model_id: 100.0%"></td></tr></tbody>
+      </table>
+    </div>
+    <p class="footnote fill-legend">Filled in<span style="background:rgba(2,128,201,1.00);color:#fff"></span>every row,<span style="background:rgba(2,128,201,0.57);color:#222"></span>part of the rows (the number is the percentage).</p>
+
+    <h4>Token share</h4>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th class="num">Input tokens</th><th class="num">Output tokens</th><th class="num">Input share</th><th class="num">Output share</th><th class="num">Median input share per request</th><th class="num">Requests with more output than input</th></tr></thead>
+        <tbody><tr><td class="num">630,791,000,000</td><td class="num">4,910,120,000</td><td class="num">99.2%</td><td class="num">0.8%</td><td class="num">99.6%</td><td class="num">0.0%</td></tr></tbody>
+      </table>
+    </div>
+
+</div>
+<div class="tab-pane" id="failures" role="tabpanel" aria-labelledby="failures-tab">
+    <h4>Request status and failures</h4>
+    <p><code>error</code>: the request failed. <code>cancelled</code>: the user stopped it; it does not count as an error. Raw values: Failure is error, Success is ok, UserCancel is cancelled, UserFault is error.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Status</th><th class="num">Requests</th><th class="num">Share</th><th class="num">Median latency (s)</th><th class="num">Without token counts</th></tr></thead>
+        <tbody>
+          <tr><td>ok</td><td class="num">9,177,164</td><td class="num">98.67%</td><td class="num">5.32</td><td class="num">1.4%</td></tr>
+          <tr><td>error</td><td class="num">51,638</td><td class="num">0.56%</td><td class="num">1.67</td><td class="num">100.0%</td></tr>
+          <tr><td>cancelled</td><td class="num">71,872</td><td class="num">0.77%</td><td class="num">9.97</td><td class="num">100.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h6>By initiator</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Initiator</th><th class="num">Requests</th><th class="num">Errors</th><th class="num">Cancelled</th><th class="num">Error rate</th><th class="num">Cancelled rate</th><th class="num">Share of all errors</th></tr></thead>
+      <tbody><tr><td>agent</td><td class="num">8,155,285</td><td class="num">18,500</td><td class="num">53,176</td><td class="num">0.23%</td><td class="num">0.65%</td><td class="num">35.8%</td></tr><tr><td>user</td><td class="num">1,128,972</td><td class="num">31,719</td><td class="num">18,690</td><td class="num">2.81%</td><td class="num">1.66%</td><td class="num">61.4%</td></tr></tbody>
+    </table></div>
+    <h6>By session</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">Sessions</th><th class="num">Sessions with an error</th><th class="num">Errors per affected session (median)</th><th class="num">Sessions with only errors</th><th class="num">Errors in the worst 1% of sessions</th></tr></thead>
+      <tbody><tr><td class="num">300,749</td><td class="num">8.6%</td><td class="num">1</td><td class="num">2.4%</td><td class="num">34.7%</td></tr></tbody>
+    </table></div>
+    <h6>By model (10 with the most requests, of 37)</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Model</th><th class="num">Requests</th><th class="num">Errors</th><th class="num">Cancelled</th><th class="num">Error rate</th><th class="num">Share of all errors</th></tr></thead>
+      <tbody><tr><td>ghcp-2026/Model A</td><td class="num">2,396,479</td><td class="num">8,189</td><td class="num">16,262</td><td class="num">0.34%</td><td class="num">15.9%</td></tr><tr><td>ghcp-2026/Model B</td><td class="num">1,313,698</td><td class="num">9,278</td><td class="num">8,252</td><td class="num">0.71%</td><td class="num">18.0%</td></tr><tr><td>ghcp-2026/Model C</td><td class="num">973,888</td><td class="num">3,125</td><td class="num">5,412</td><td class="num">0.32%</td><td class="num">6.1%</td></tr><tr><td>ghcp-2026/Model F</td><td class="num">848,677</td><td class="num">8,216</td><td class="num">7,964</td><td class="num">0.97%</td><td class="num">15.9%</td></tr><tr><td>ghcp-2026/Model E</td><td class="num">766,557</td><td class="num">4,776</td><td class="num">3,934</td><td class="num">0.62%</td><td class="num">9.2%</td></tr><tr><td>ghcp-2026/Model D</td><td class="num">762,603</td><td class="num">4,445</td><td class="num">3,981</td><td class="num">0.58%</td><td class="num">8.6%</td></tr><tr><td>ghcp-2026/Model H</td><td class="num">433,968</td><td class="num">1,404</td><td class="num">3,101</td><td class="num">0.32%</td><td class="num">2.7%</td></tr><tr><td>ghcp-2026/Model I</td><td class="num">399,858</td><td class="num">1,278</td><td class="num">2,255</td><td class="num">0.32%</td><td class="num">2.5%</td></tr><tr><td>ghcp-2026/Model G</td><td class="num">386,746</td><td class="num">1,491</td><td class="num">2,495</td><td class="num">0.39%</td><td class="num">2.9%</td></tr><tr><td>ghcp-2026/Model K</td><td class="num">200,547</td><td class="num">1,787</td><td class="num">13,975</td><td class="num">0.89%</td><td class="num">3.5%</td></tr></tbody>
+    </table></div>
+
+</div>
+<div class="tab-pane" id="latency" role="tabpanel" aria-labelledby="latency-tab">
+    <h4>Causes of latency</h4>
+    <p>How much of the differences in latency between requests goes along with each token count (R² of a regression on ranks, split between the two). It is a correlation, not a measurement of the prefill and decode times.</p>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Requests used</th><th class="num">Requests</th><th class="num">Median latency (s)</th><th class="num">90th percentile (s)</th><th>Main cause</th><th class="num">Explained by input</th><th class="num">Explained by output</th><th class="num">Not explained</th><th class="num">Long vs short input</th><th class="num">Long vs short output</th></tr></thead>
+    <tbody><tr><td>all with a latency</td><td class="num">9,045,867</td><td class="num">5.33</td><td class="num">18.20</td><td>output</td><td class="num">5.6%</td><td class="num">58.8%</td><td class="num">35.5%</td><td class="num">1.36x</td><td class="num">5.02x</td></tr><tr><td>uncached input</td><td class="num">9,045,699</td><td class="num">5.33</td><td class="num">18.20</td><td>output</td><td class="num">3.4%</td><td class="num">58.4%</td><td class="num">38.3%</td><td class="num">1.22x</td><td class="num">4.68x</td></tr></tbody>
+  </table>
+</div>
+
+    <h6>The slowest 10% of the requests compared with the others (median tokens)</h6>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Requests used</th><th class="num">Input, slowest 10%</th><th class="num">Input, others</th><th class="num">Output, slowest 10%</th><th class="num">Output, others</th></tr></thead>
+    <tbody><tr><td>all with a latency</td><td class="num">74,101</td><td class="num">54,946</td><td class="num">2,015</td><td class="num">158</td></tr><tr><td>uncached input</td><td class="num">2,513</td><td class="num">1,101</td><td class="num">2,015</td><td class="num">158</td></tr></tbody>
+  </table>
+</div>
+
+
+</div>
+<div class="tab-pane" id="kv-cache" role="tabpanel" aria-labelledby="kv-cache-tab">
+    <h4>KV cache hits</h4>
+    <p>Input tokens that the provider served from its prefix cache, as the trace logs them.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Requests</th><th class="num">Count</th><th class="num">Cached input tokens</th><th class="num">Requests with a hit</th><th class="num">Median share cached per request</th><th class="num">Median cached tokens</th></tr></thead>
+      <tbody><tr><td>all requests</td><td class="num">9,045,772</td><td class="num">85.7%</td><td class="num">93.8%</td><td class="num">97.6%</td><td class="num">48,069</td></tr><tr><td>first call of a session</td><td class="num">266,285</td><td class="num">14.6%</td><td class="num">38.3%</td><td class="num">0.0%</td><td class="num">0</td></tr><tr><td>later calls of a session</td><td class="num">8,779,487</td><td class="num">87.0%</td><td class="num">95.5%</td><td class="num">97.7%</td><td class="num">49,739</td></tr><tr><td>initiator: user</td><td class="num">1,061,670</td><td class="num">48.0%</td><td class="num">65.6%</td><td class="num">38.4%</td><td class="num">8,909</td></tr><tr><td>initiator: agent</td><td class="num">7,984,102</td><td class="num">90.5%</td><td class="num">97.6%</td><td class="num">97.9%</td><td class="num">51,889</td></tr></tbody>
+    </table></div>
+
+</div>
+<div class="tab-pane" id="kavier" role="tabpanel" aria-labelledby="kavier-tab">
+    <h2>Simulating this trace with Kavier</h2>
+    <p><a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/kavier_scripts/to_kavier.py">to_kavier.py</a> writes the requests that have both token counts to <code>kavier_data/ghcp-2026/coding-agent.parquet</code>, with these columns:</p>
+    <p class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span><span class="badge">session_id</span></p>
+    <pre class="code">kavier inference --trace ../kavier_data/ghcp-2026/coding-agent.parquet --llm llama3-8b --gpu A100-80GB</pre>
+    <p class="footnote">The trace does not name its model, so the command uses the model of the example in <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/README.md">traces/inference/README.md</a>; the <a href="kavier.html#models">Kavier page</a> lists the others.</p>
+
+</div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+<script src="static/trace.js"></script>
+</body>
+</html>

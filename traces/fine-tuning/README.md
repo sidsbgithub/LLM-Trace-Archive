@@ -14,6 +14,24 @@
 | mlperf/mlperf_v6.1_llama2_70b_lora.csv | [mlcommons/training_results_v6.1](https://github.com/mlcommons/training_results_v6.1) | "MLPerf Training Benchmark", MLSys 2020 ([arXiv:1910.01500](https://arxiv.org/abs/1910.01500)) | Apache-2.0 | 2026-12-04 | default branch (`--depth 1`, not pinned) |
 | power_trace/power_trace.csv | [systems-power-review/AI-power-trace-explorer](https://github.com/systems-power-review/AI-power-trace-explorer) (`LLM-Power-Trace-Representative-v2`, via the public Google Drive store) | "LLM-PowerTrace: A Dataset of Time-Resolved GPU Power Traces for AI Compute", preprint, under submission ([arXiv:2610.38315](https://arxiv.org/abs/2610.38315)) | CC-BY-4.0 (data, per paper and repo), Apache-2.0 (code) | 2026-12-04 | `main` at `e7d28b8` when checked; download revision not recorded |
 
+## Trace Data format
+
+Each normalized CSV is also stored as Parquet in `data/unified/<source>/<name>.parquet`, with one row per job. All files share the schema in `parquet/schema.py`. Regenerate them with `.venv/bin/python parquet/parquet.py`.
+
+The fields are grouped into nested objects. The `workload` group uses Kavier's training-input field names, so its fields can be passed to Kavier as they are. A field is null where the trace does not record it. An optional group is null on a row where none of its fields are set.
+
+| Group | Required | Fields |
+|---|---|---|
+| (top level) | yes | `source`, `trace`, `job_id`, `is_valid` |
+| `workload` | yes | `model_name`, `method`, `gpu_model`, `tokens_per_sample`, `batch_size` (per GPU), `number_gpus` (per node), `number_nodes`, `total_gpus` |
+| `training` | no | `workload_type`, `global_batch_size`, `grad_accum_steps`, `parallelism`, `precision`, `compute_dtype`, `quantization_bits`, `model_family`, `checkpoint_interval` |
+| `scheduling` | no | `user`, `type`, `cpu_num`, `mem_per_pod_GB`, `shared_mem_per_pod`, `submit_time`, `queue_time` |
+| `execution` | no | `run_id`, `state`, `start_time`, `end_time`, `fail_time`, `stop_time`, `train_runtime`, `init_time_s`, `gpu_time`, `duration_declared_min` |
+| `energy` | no | `gpu_power_watts`, `energy_wh`, `mean`/`p95`/`p99`/`max_total_power_w`, `ramp_*`, `num_samples`, `num_gpus_observed`, `sampling_interval_*` |
+| `benchmark` | no | `company`, `system_name`, `log_file`, `final_eval_accuracy`, `num_evals`, `samples_count_at_stop` |
+
+Times are UTC timestamps, durations are in seconds and power is in watts. `number_gpus` is null for 11 ACME jobs whose GPUs are spread unevenly over nodes.
+
 ## Characterization
 
 Regenerate the numbers and figures below with `.venv/bin/python characterize.py` (from this directory). All statistics are **medians** over runs with `is_valid == True`. Power is the run's mean total power divided by its GPU count (every run uses 4 GPUs on one node).

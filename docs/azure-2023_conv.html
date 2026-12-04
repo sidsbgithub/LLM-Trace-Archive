@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive - azure-2023/conv</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="traces.html" aria-current="page">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kavier.html">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-container">
+<div id="trace-details-div">
+  <div class="page-head">
+    <a class="btn btn-outline-primary btn-sm back-link" href="traces.html#inference" data-back="traces.html"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to traces</a>
+    <h1 class="page-title">azure-2023/conv</h1>
+    <p class="text-muted">Azure LLM Inference Trace 2023 &middot; chat &middot; 19,366 requests</p>
+  </div>
+  <p>This page contains generic and detailed information about the <strong>azure-2023/conv</strong> trace.</p>
+
+  <ul class="nav nav-tabs section-tabs" role="tablist" aria-label="Sections">
+  <li class="nav-item"><a class="nav-link active" id="general-tab" data-toggle="tab" href="#general" role="tab" aria-controls="general" aria-selected="true">General information</a></li>
+  <li class="nav-item"><a class="nav-link" id="workload-tab" data-toggle="tab" href="#workload" role="tab" aria-controls="workload" aria-selected="false">Workload</a></li>
+  <li class="nav-item"><a class="nav-link" id="graphs-tab" data-toggle="tab" href="#graphs" role="tab" aria-controls="graphs" aria-selected="false">Graphs</a></li>
+  <li class="nav-item"><a class="nav-link" id="kavier-tab" data-toggle="tab" href="#kavier" role="tab" aria-controls="kavier" aria-selected="false">Kavier</a></li>
+</ul>
+
+  <div class="tab-content">
+<div class="tab-pane active" id="general" role="tabpanel" aria-labelledby="general-tab">
+    <h2>General trace information</h2>
+    <h5>Trace description</h5>
+    <p>About one hour of requests to a conversation service in Azure. Model and GPU are not disclosed; the paper&#39;s own experiments use Llama2-70B and BLOOM-176B on DGX-A100 and DGX-H100.</p>
+    <h6>Source of this trace:</h6>
+    <ul>
+      <li>Azure LLM Inference Trace 2023: <a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md">original data</a></li>
+      <li>Paper: Splitwise: Efficient Generative LLM Inference Using Phase Splitting, ISCA 2024 (<a href="https://www.microsoft.com/en-us/research/publication/splitwise-efficient-generative-llm-inference-using-phase-splitting/">link</a>)</li>
+    </ul>
+
+    <h5>Download &amp; citing this trace</h5>
+    <p>The trace can be downloaded in the following format(s):</p>
+    <ul><li><a href="https://github.com/sidsbgithub/LLM-Trace-Archive/raw/main/traces/inference/parsed_data/azure-2023/conv.parquet" download>conv.parquet</a> (Parquet format, 0.2 MB, CC-BY-4.0)</li></ul>
+    <p>If you use this trace, please cite the paper above.</p>
+
+    <h5>Known issues</h5>
+    <ul><li>The raw timestamps have no time zone; start_time_utc assumes they are UTC.</li><li>The dataset page says the data was collected on 2023-11-11, but the timestamps are from 2023-11-16.</li></ul>
+
+</div>
+<div class="tab-pane" id="workload" role="tabpanel" aria-labelledby="workload-tab">
+    <h4>Generic workload information</h4>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Trace id</th><th>Domain</th><th class="num">Requests</th><th class="num">Duration</th><th>Start (UTC)</th><th class="num">Rows read</th><th class="num">Rows dropped</th></tr></thead>
+    <tbody><tr><td>azure-2023/conv</td><td>chat</td><td class="num">19,366</td><td class="num">58 min</td><td>2023-11-16T18:15:46.680590Z</td><td class="num">19,366</td><td class="num">0</td></tr></tbody>
+  </table>
+</div>
+
+
+    <h4>Request statistics</h4>
+    <p>Distributions of the numeric columns, from the parquet file and the percentiles in traces.json.</p>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th></th><th>Unit</th><th class="num">Min</th><th class="num">25th percentile</th><th class="num">Mean</th><th class="num">Median</th><th class="num">75th percentile</th><th class="num">95th percentile</th><th class="num">99th percentile</th><th class="num">Max</th><th class="num">Standard deviation</th><th class="num">Coefficient of variation</th></tr></thead>
+    <tbody><tr><td>Input tokens</td><td>tokens</td><td class="num">2</td><td class="num">396</td><td class="num">1,155</td><td class="num">1,020</td><td class="num">1,189</td><td class="num">4,083</td><td class="num">4,142</td><td class="num">14,050</td><td class="num">1,109</td><td class="num">0.960</td></tr><tr><td>Output tokens</td><td>tokens</td><td class="num">7</td><td class="num">85</td><td class="num">211.1</td><td class="num">129</td><td class="num">395</td><td class="num">451</td><td class="num">601</td><td class="num">1,000</td><td class="num">162.9</td><td class="num">0.771</td></tr><tr><td>Time between arrivals</td><td>s</td><td class="num">2e-06</td><td class="num">0.048</td><td class="num">0.181</td><td class="num">0.118</td><td class="num">0.247</td><td class="num">0.565</td><td class="num">0.890</td><td class="num">4.31</td><td class="num">0.198</td><td class="num">1.09</td></tr></tbody>
+  </table>
+</div>
+
+
+
+    <h4>Columns with data</h4>
+    <p>Share of the rows in which each column is filled; columns without data in this trace are left out.</p>
+    <div class="table-responsive">
+      <table class="fill" aria-label="Share of rows with a value, per column">
+        <thead><tr><th class="rot"><div>trace_id</div></th><th class="rot"><div>request_index</div></th><th class="rot"><div>arrival_s</div></th><th class="rot"><div>num_input_tokens</div></th><th class="rot"><div>num_output_tokens</div></th></tr></thead>
+        <tbody><tr><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="trace_id: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="request_index: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="arrival_s: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="num_input_tokens: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="num_output_tokens: 100.0%"></td></tr></tbody>
+      </table>
+    </div>
+    <p class="footnote fill-legend">Filled in<span style="background:rgba(2,128,201,1.00);color:#fff"></span>every row,<span style="background:rgba(2,128,201,0.57);color:#222"></span>part of the rows (the number is the percentage).</p>
+
+    <h4>Token share</h4>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th class="num">Input tokens</th><th class="num">Output tokens</th><th class="num">Input share</th><th class="num">Output share</th><th class="num">Median input share per request</th><th class="num">Requests with more output than input</th></tr></thead>
+        <tbody><tr><td class="num">22,361,900</td><td class="num">4,088,660</td><td class="num">84.5%</td><td class="num">15.5%</td><td class="num">78.2%</td><td class="num">4.6%</td></tr></tbody>
+      </table>
+    </div>
+
+</div>
+<div class="tab-pane" id="graphs" role="tabpanel" aria-labelledby="graphs-tab">
+    <h2>Detailed request statistics</h2>
+    <p>The distributions of the requests of the trace, drawn from its parquet file.</p>
+    <div class="container-fluid px-0">
+      <div class="row">
+        <div class="col-12 col-xl-12 graph wide">
+          <h4>Request arrival graph</h4>
+          <p>The request arrival graph depicts how many requests arrive over time. The figure has one sub-plot per granularity of the horizontal axis: seconds and minutes; the vertical axis depicts the number of requests arriving.</p>
+          <img src="graphs/azure-2023_conv/arrival.png" alt="Request arrival graph for the azure-2023/conv trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Request arrival CDF</h4>
+          <p>The figure below shows the CDF of request arrivals. The horizontal axis depicts the time since the start of the trace, the vertical axis the share of requests that had arrived by then.</p>
+          <img src="graphs/azure-2023_conv/arrival_cdf.png" alt="Request arrival CDF for the azure-2023/conv trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Inter-arrival time CDF</h4>
+          <p>The figure below shows the CDF of the time between two consecutive requests. The horizontal axis depicts that time in seconds, the vertical axis the share of requests.</p>
+          <img src="graphs/azure-2023_conv/gaps_cdf.png" alt="Inter-arrival time CDF for the azure-2023/conv trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Input tokens CDF</h4>
+          <p>The figure below shows the CDF of the prompt size, history included. The horizontal axis depicts the number of input tokens, the vertical axis the share of requests.</p>
+          <img src="graphs/azure-2023_conv/input_cdf.png" alt="Input tokens CDF for the azure-2023/conv trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Output tokens CDF</h4>
+          <p>The figure below shows the CDF of the answer size. The horizontal axis depicts the number of output tokens, the vertical axis the share of requests.</p>
+          <img src="graphs/azure-2023_conv/output_cdf.png" alt="Output tokens CDF for the azure-2023/conv trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Input and output tokens</h4>
+          <p>Each cell counts the requests with that combination of input and output tokens. Both axes are logarithmic; requests with 0 tokens are drawn at 1.</p>
+          <img src="graphs/azure-2023_conv/tokens.png" alt="Input and output tokens for the azure-2023/conv trace." loading="lazy">
+        </div>
+      </div>
+    </div>
+
+</div>
+<div class="tab-pane" id="kavier" role="tabpanel" aria-labelledby="kavier-tab">
+    <h2>Simulating this trace with Kavier</h2>
+    <p><a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/kavier_scripts/to_kavier.py">to_kavier.py</a> writes 19,366 of the 19,366 requests to <code>kavier_data/azure-2023/conv.parquet</code>, with these columns:</p>
+    <p class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></p>
+    <pre class="code">kavier inference --trace ../kavier_data/azure-2023/conv.parquet --llm llama3-8b --gpu A100-80GB</pre>
+    <p class="footnote">The trace does not name its model, so the command uses the model of the example in <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/README.md">traces/inference/README.md</a>; the <a href="kavier.html#models">Kavier page</a> lists the others.</p>
+    <h4>Runs of this trace</h4>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Model</th><th>GPU</th><th class="num">Prefill (s)</th><th class="num">Decode (s)</th><th class="num">Total (h)</th><th class="num">p95 latency (s)</th><th>Cache hits</th></tr></thead>
+      <tbody><tr><td>qwen3-32b</td><td>A100-80GB</td><td class="num">16,157</td><td class="num">231,022</td><td class="num">68.66</td><td class="num">26.28</td><td>0.00%</td></tr><tr><td>qwen3-32b</td><td>H100-SXM</td><td class="num">5,428</td><td class="num">133,441</td><td class="num">38.57</td><td class="num">14.99</td><td>0.00%</td></tr><tr><td>qwen3-32b</td><td>H200 SXM</td><td class="num">5,428</td><td class="num">93,131</td><td class="num">27.38</td><td class="num">10.54</td><td>0.00%</td></tr></tbody>
+    </table></div>
+    <h4>Splitwise scenario</h4>
+    <p>Llama 2 70B on an A100 and an H100: the best GPU per phase for this trace (2 of 3 criteria: time, energy, cost). Details on the <a href="kavier.html#splitwise">Kavier page</a>.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Phase</th><th class="num">ms per token, A100</th><th class="num">H100</th><th>Faster</th><th>Less energy</th><th>Cheaper</th><th>Best</th></tr></thead>
+      <tbody><tr><td>prefill</td><td class="num">1.52</td><td class="num">0.494</td><td>H100</td><td>H100</td><td>H100</td><td><strong>H100</strong></td></tr><tr><td>decode</td><td class="num">114.4</td><td class="num">69.65</td><td>H100</td><td>A100</td><td>A100</td><td><strong>A100</strong></td></tr></tbody>
+    </table></div>
+
+</div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+<script src="static/trace.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive - LLM power trace</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="traces.html" aria-current="page">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kavier.html">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-container">
+<div id="trace-details-div">
+  <div class="page-head">
+    <a class="btn btn-outline-primary btn-sm back-link" href="traces.html#fine-tuning" data-back="traces.html"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to traces</a>
+    <h1 class="page-title">LLM power trace</h1>
+    <p class="text-muted">LLM power trace &middot; fine-tuning &middot; 251 jobs</p>
+  </div>
+  <p>This page contains generic and detailed information about the <strong>LLM power trace</strong> fine-tuning trace (<code>power_trace/power_trace</code>).</p>
+
+  <ul class="nav nav-tabs section-tabs" role="tablist" aria-label="Sections">
+  <li class="nav-item"><a class="nav-link active" id="general-tab" data-toggle="tab" href="#general" role="tab" aria-controls="general" aria-selected="true">General information</a></li>
+  <li class="nav-item"><a class="nav-link" id="jobs-tab" data-toggle="tab" href="#jobs" role="tab" aria-controls="jobs" aria-selected="false">Jobs</a></li>
+  <li class="nav-item"><a class="nav-link" id="hardware-tab" data-toggle="tab" href="#hardware" role="tab" aria-controls="hardware" aria-selected="false">Hardware and models</a></li>
+  <li class="nav-item"><a class="nav-link" id="fields-tab" data-toggle="tab" href="#fields" role="tab" aria-controls="fields" aria-selected="false">Fields</a></li>
+  <li class="nav-item"><a class="nav-link" id="graphs-tab" data-toggle="tab" href="#graphs" role="tab" aria-controls="graphs" aria-selected="false">Graphs</a></li>
+  <li class="nav-item"><a class="nav-link" id="kavier-tab" data-toggle="tab" href="#kavier" role="tab" aria-controls="kavier" aria-selected="false">Kavier</a></li>
+</ul>
+
+  <div class="tab-content">
+<div class="tab-pane active" id="general" role="tabpanel" aria-labelledby="general-tab">
+    <h2>General trace information</h2>
+    <h5>Trace description</h5>
+    <p>Fine-tuning runs with time-resolved GPU power, one row per run: full fine-tuning, LoRA and QLoRA on one node with four GPUs.</p>
+    <h6>Source of this trace:</h6>
+    <ul>
+      <li>LLM power trace: <a href="https://github.com/systems-power-review/AI-power-trace-explorer">original data</a></li>
+      <li>Paper: LLM-PowerTrace: A Dataset of Time-Resolved GPU Power Traces for AI Compute, preprint, under submission (<a href="https://arxiv.org/abs/2610.38315">link</a>)</li>
+    </ul>
+
+    <h5>Download &amp; citing this trace</h5>
+    <p>The trace can be downloaded in the following format(s):</p>
+    <ul><li><a href="https://github.com/sidsbgithub/LLM-Trace-Archive/raw/main/traces/fine-tuning/data/unified/power_trace/power_trace.parquet" download>power_trace.parquet</a> (Parquet format, 50 kB, licence: CC-BY-4.0 (data), Apache-2.0 (code))</li></ul>
+    <p>It is built by <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/fine-tuning/parser/parse_power_trace.py">parse_power_trace.py</a>, <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/fine-tuning/normalize.py">normalize.py</a> and <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/fine-tuning/parquet/parquet.py">parquet.py</a>. If you use this trace, please cite the paper above.</p>
+
+</div>
+<div class="tab-pane" id="jobs" role="tabpanel" aria-labelledby="jobs-tab">
+    <h4>Generic workload information</h4>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Trace id</th><th class="num">Jobs</th><th class="num">Valid jobs</th><th class="num">GPU models</th><th class="num">Models</th><th>Methods</th></tr></thead>
+    <tbody><tr><td>power_trace/power_trace</td><td class="num">251</td><td class="num">215</td><td class="num">4</td><td class="num">57</td><td>qlora, lora, full</td></tr></tbody>
+  </table>
+</div>
+
+    <p class="footnote">A job is valid if it has a run time and, where the trace has a state, completed. Power-trace runs shorter than 20 minutes at idle power (below 115 W per GPU) are not valid.</p>
+
+    <h4>Job statistics</h4>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th></th><th>Unit</th><th class="num">Min</th><th class="num">25th percentile</th><th class="num">Mean</th><th class="num">Median</th><th class="num">75th percentile</th><th class="num">95th percentile</th><th class="num">99th percentile</th><th class="num">Max</th><th class="num">Standard deviation</th><th class="num">Coefficient of variation</th></tr></thead>
+    <tbody><tr><td>Run time</td><td>s</td><td class="num">64.10</td><td class="num">7,191</td><td class="num">5,781</td><td class="num">7,202</td><td class="num">7,212</td><td class="num">7,360</td><td class="num">8,981</td><td class="num">8,999</td><td class="num">2,769</td><td class="num">0.479</td></tr><tr><td>GPUs per node</td><td>GPUs</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td class="num">0</td></tr><tr><td>Nodes per job</td><td>nodes</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr><tr><td>Tokens per sample</td><td>tokens</td><td class="num">256</td><td class="num">1,024</td><td class="num">1,017</td><td class="num">1,024</td><td class="num">1,024</td><td class="num">1,024</td><td class="num">1,024</td><td class="num">1,024</td><td class="num">66.37</td><td class="num">0.065</td></tr><tr><td>Batch size per GPU</td><td>samples</td><td class="num">1</td><td class="num">8</td><td class="num">7.75</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">1.30</td><td class="num">0.168</td></tr><tr><td>Global batch size</td><td>samples</td><td class="num">32</td><td class="num">32</td><td class="num">67.19</td><td class="num">32</td><td class="num">128</td><td class="num">128</td><td class="num">128</td><td class="num">128</td><td class="num">46.35</td><td class="num">0.690</td></tr><tr><td>Power per GPU (mean)</td><td>W</td><td class="num">66.72</td><td class="num">132.2</td><td class="num">161.2</td><td class="num">153.6</td><td class="num">195.3</td><td class="num">249.3</td><td class="num">262.0</td><td class="num">270.0</td><td class="num">45.59</td><td class="num">0.283</td></tr><tr><td>Energy</td><td>Wh</td><td class="num">4.83</td><td class="num">938.9</td><td class="num">1,092</td><td class="num">1,162</td><td class="num">1,400</td><td class="num">2,117</td><td class="num">2,579</td><td class="num">2,696</td><td class="num">613.6</td><td class="num">0.562</td></tr><tr><td>Total power, p99</td><td>W</td><td class="num">270.0</td><td class="num">757.0</td><td class="num">897.2</td><td class="num">972.9</td><td class="num">1,066</td><td class="num">1,159</td><td class="num">1,175</td><td class="num">1,310</td><td class="num">230.9</td><td class="num">0.257</td></tr></tbody>
+  </table>
+</div>
+
+
+
+
+</div>
+<div class="tab-pane" id="hardware" role="tabpanel" aria-labelledby="hardware-tab">
+    <h4>Hardware and models</h4>
+    <h6>GPU models</h6>
+<div class="table-responsive"><table class="tg table">
+  <thead><tr><th>GPU model</th><th class="num">Jobs</th><th class="num">Share</th></tr></thead>
+  <tbody><tr><td>H200 SXM</td><td class="num">150</td><td class="num">59.8%</td></tr><tr><td>H100-SXM</td><td class="num">52</td><td class="num">20.7%</td></tr><tr><td>A100-80GB</td><td class="num">35</td><td class="num">13.9%</td></tr><tr><td>L40S</td><td class="num">14</td><td class="num">5.6%</td></tr></tbody>
+</table></div>
+
+<h6>Fine-tuning methods</h6>
+<div class="table-responsive"><table class="tg table">
+  <thead><tr><th>Method</th><th class="num">Jobs</th><th class="num">Share</th></tr></thead>
+  <tbody><tr><td>qlora</td><td class="num">94</td><td class="num">37.5%</td></tr><tr><td>lora</td><td class="num">82</td><td class="num">32.7%</td></tr><tr><td>full</td><td class="num">75</td><td class="num">29.9%</td></tr></tbody>
+</table></div>
+    <h6>Models (57)</h6>
+    <p>google/gemma-3-4b-it (12), google/gemma-2b-it (12), google/gemma-3-12b-it (10), google/gemma-7b-it (10), google/gemma-3-1b-it (10), google/gemma-3-270m-it (10), google/gemma-2-2b-it (10), google/gemma-4-E2B-it (10), google/gemma-4-E4B-it (8), google/gemma-4-26B-A4B-it (7), google/gemma-2-9b-it (7), google/gemma-3-27b-it (6), google/gemma-4-31B-it (5), google/gemma-2-27b-it (5), openai-community/gpt2-large (3), openai-community/gpt2-medium (3), openai-community/gpt2 (3), openai-community/gpt2-xl (3), meta-llama/Llama-2-7b-chat-hf (3), Llama-2-13B (3), llama2-70b (3), llama3-8b (3), llama3.1-8b (3), llama3-70b (3), llama3.1-70b (3), meta-llama/Llama-3.3-70B-Instruct (3), Qwen/Qwen2-1.5B-Instruct (3), Qwen/Qwen2-0.5B-Instruct (3), Qwen/Qwen2-7B-Instruct (3), Qwen/Qwen2-57B-A14B-Instruct (3), Qwen/Qwen2-72B-Instruct (3), Qwen/Qwen3-0.6B (3), Qwen/Qwen3-1.7B (3), Qwen/Qwen3-4B (3), Qwen/Qwen3-14B (3), qwen3-8b (3), qwen3-32b (3), qwen3-30b-a3b (3), Qwen/Qwen3-235B-A22B (3), deepseek-ai/deepseek-llm-67b-chat (3), deepseek-ai/deepseek-llm-7b-chat (3), mistral-7b-v0.1 (3), deepseek-ai/deepseek-moe-16b-chat (3), mistralai/Mistral-7B-Instruct-v0.2 (3), mistralai/Mistral-7B-Instruct-v0.3 (3), mistralai/Mistral-Small-Instruct-2409 (3), mistralai/Mistral-Small-3.2-24B-Instruct-2506 (3), mistralai/Mistral-Small-24B-Instruct-2501 (3), mistralai/Ministral-8B-Instruct-2410 (3), mistralai/Ministral-3-3B-Instruct-2512 (3), mistralai/Ministral-3-8B-Instruct-2512 (3), mixtral-8x7b-instruct-v0.1 (3), mistralai/Ministral-3-14B-Instruct-2512 (3), mistralai/Mixtral-8x22B-Instruct-v0.1 (3), EleutherAI/gpt-j-6B (3), EleutherAI/gpt-neox-20b (3), EleutherAI/pythia-6.9b (3)</p>
+
+</div>
+<div class="tab-pane" id="fields" role="tabpanel" aria-labelledby="fields-tab">
+    <h4>Fields with data</h4>
+    <p>Share of the jobs in which each field is filled; fields without data in this trace are left out.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Group</th><th>Field</th><th>Type</th><th class="num">Filled</th></tr></thead>
+        <tbody>
+          <tr><td>Job</td><td><code>source</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Job</td><td><code>trace</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Job</td><td><code>job_id</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Job</td><td><code>is_valid</code></td><td class="type">bool</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>model_name</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>method</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>gpu_model</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>tokens_per_sample</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>batch_size</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>number_gpus</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>number_nodes</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Training</td><td><code>workload_type</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Training</td><td><code>global_batch_size</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Training</td><td><code>grad_accum_steps</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Training</td><td><code>parallelism</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Training</td><td><code>precision</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,0.51);color:#222">42%</td></tr>
+          <tr><td>Training</td><td><code>compute_dtype</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,0.46);color:#222">37%</td></tr>
+          <tr><td>Training</td><td><code>quantization_bits</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,0.33);color:#222">21%</td></tr>
+          <tr><td>Training</td><td><code>model_family</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,0.69);color:#fff">63%</td></tr>
+          <tr><td>Training</td><td><code>checkpoint_interval</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,0.89);color:#fff">87%</td></tr>
+          <tr><td>Execution</td><td><code>run_id</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Execution</td><td><code>train_runtime</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Execution</td><td><code>duration_declared_min</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,0.69);color:#fff">63%</td></tr>
+          <tr><td>Energy</td><td><code>gpu_power_watts</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,0.69);color:#fff">63%</td></tr>
+          <tr><td>Energy</td><td><code>energy_wh</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>mean_total_power_w</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>p95_total_power_w</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>p99_total_power_w</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>max_total_power_w</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>ramp_up_p95_1s_w_per_s</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,0.69);color:#fff">63%</td></tr>
+          <tr><td>Energy</td><td><code>ramp_up_p99_1s_w_per_s</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>ramp_down_p99_1s_w_per_s</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,0.69);color:#fff">63%</td></tr>
+          <tr><td>Energy</td><td><code>ramp_event_frequency_1s</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,0.69);color:#fff">63%</td></tr>
+          <tr><td>Energy</td><td><code>num_samples</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>num_gpus_observed</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>sampling_interval_observed_median_s</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Energy</td><td><code>sampling_interval_observed_p95_s</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,0.69);color:#fff">63%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+</div>
+<div class="tab-pane" id="graphs" role="tabpanel" aria-labelledby="graphs-tab">
+    <h2>Detailed job statistics</h2>
+    <p>The distributions of the jobs of the trace, drawn from its parquet file.</p>
+    <div class="container-fluid px-0">
+      <div class="row">
+        <div class="col-12 col-lg-6 graph">
+          <h4>Job runtime CDF</h4>
+          <p>The figure below shows the CDF of the job run times. The horizontal axis depicts the run time in seconds, the vertical axis the share of jobs.</p>
+          <img src="graphs/power_trace/runtime_cdf.png" alt="Job runtime CDF for the LLM power trace trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Power per GPU CDF</h4>
+          <p>The figure below shows the CDF of the mean power per GPU of the valid runs, one line per fine-tuning method.</p>
+          <img src="graphs/power_trace/power_cdf.png" alt="Power per GPU CDF for the LLM power trace trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Median power per GPU by GPU and method</h4>
+          <p>The figure below shows the median of the mean power per GPU of the valid runs, by GPU model and method.</p>
+          <img src="graphs/power_trace/power_by_gpu.png" alt="Median power per GPU by GPU and method for the LLM power trace trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Energy per run CDF</h4>
+          <p>The figure below shows the CDF of the energy of a run. The horizontal axis depicts watt-hours, the vertical axis the share of runs.</p>
+          <img src="graphs/power_trace/energy_cdf.png" alt="Energy per run CDF for the LLM power trace trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Runs per GPU model</h4>
+          <p>The figure below shows how many runs use each GPU model.</p>
+          <img src="graphs/power_trace/gpu_models.png" alt="Runs per GPU model for the LLM power trace trace." loading="lazy">
+        </div>
+      </div>
+    </div>
+
+</div>
+<div class="tab-pane" id="kavier" role="tabpanel" aria-labelledby="kavier-tab">
+    <h2>Simulating this trace with Kavier</h2>
+    <p><code>kavier training</code> needs seven fields of the <code>workload</code> group. This trace has 7 of them.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">Jobs</th><th class="num">With all seven fields</th><th class="num">Whose model, GPU and method Kavier knows</th></tr></thead>
+      <tbody><tr><td class="num">251</td><td class="num">251</td><td class="num">33</td></tr></tbody>
+    </table></div>
+    <p>Models of those jobs: <code>Llama-2-13B</code>, <code>llama2-70b</code>, <code>llama3-70b</code>, <code>llama3-8b</code>, <code>llama3.1-70b</code>, <code>llama3.1-8b</code>, <code>mistral-7b-v0.1</code>, <code>mixtral-8x7b-instruct-v0.1</code>, <code>qwen3-30b-a3b</code>, <code>qwen3-32b</code>, <code>qwen3-8b</code>. Job training-0538d883424cdfb3 as a Kavier run:</p>
+    <pre class="code">kavier training --model_name Llama-2-13B --method full --gpu_model "H200 SXM" --tokens_per_sample 1024 --batch_size 8 --number_gpus 4 --number_nodes 1</pre>
+
+</div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+<script src="static/trace.js"></script>
+</body>
+</html>

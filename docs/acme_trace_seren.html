@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive - AcmeTrace Seren</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="traces.html" aria-current="page">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kavier.html">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-container">
+<div id="trace-details-div">
+  <div class="page-head">
+    <a class="btn btn-outline-primary btn-sm back-link" href="traces.html#fine-tuning" data-back="traces.html"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to traces</a>
+    <h1 class="page-title">AcmeTrace Seren</h1>
+    <p class="text-muted">AcmeTrace &middot; fine-tuning &middot; 66,971 jobs</p>
+  </div>
+  <p>This page contains generic and detailed information about the <strong>AcmeTrace Seren</strong> fine-tuning trace (<code>acme_trace/acme_trace_seren</code>).</p>
+
+  <ul class="nav nav-tabs section-tabs" role="tablist" aria-label="Sections">
+  <li class="nav-item"><a class="nav-link active" id="general-tab" data-toggle="tab" href="#general" role="tab" aria-controls="general" aria-selected="true">General information</a></li>
+  <li class="nav-item"><a class="nav-link" id="jobs-tab" data-toggle="tab" href="#jobs" role="tab" aria-controls="jobs" aria-selected="false">Jobs</a></li>
+  <li class="nav-item"><a class="nav-link" id="hardware-tab" data-toggle="tab" href="#hardware" role="tab" aria-controls="hardware" aria-selected="false">Hardware and models</a></li>
+  <li class="nav-item"><a class="nav-link" id="fields-tab" data-toggle="tab" href="#fields" role="tab" aria-controls="fields" aria-selected="false">Fields</a></li>
+  <li class="nav-item"><a class="nav-link" id="graphs-tab" data-toggle="tab" href="#graphs" role="tab" aria-controls="graphs" aria-selected="false">Graphs</a></li>
+  <li class="nav-item"><a class="nav-link" id="kavier-tab" data-toggle="tab" href="#kavier" role="tab" aria-controls="kavier" aria-selected="false">Kavier</a></li>
+</ul>
+
+  <div class="tab-content">
+<div class="tab-pane active" id="general" role="tabpanel" aria-labelledby="general-tab">
+    <h2>General trace information</h2>
+    <h5>Trace description</h5>
+    <p>Supervised fine-tuning (SFT) jobs from the job trace of the Seren cluster, one row per job. The parser keeps the rows with type SFT.</p>
+    <h6>Source of this trace:</h6>
+    <ul>
+      <li>AcmeTrace: <a href="https://github.com/InternLM/AcmeTrace">original data</a></li>
+      <li>Paper: Characterization of Large Language Model Development in the Datacenter, NSDI &#39;24 (<a href="https://arxiv.org/abs/2403.07648">link</a>)</li>
+    </ul>
+
+    <h5>Download &amp; citing this trace</h5>
+    <p>The trace can be downloaded in the following format(s):</p>
+    <ul><li><a href="https://github.com/sidsbgithub/LLM-Trace-Archive/raw/main/traces/fine-tuning/data/unified/acme_trace/acme_trace_seren.parquet" download>acme_trace_seren.parquet</a> (Parquet format, 2.0 MB, licence: CC-BY-4.0)</li></ul>
+    <p>It is built by <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/fine-tuning/parser/parse_acme.py">parse_acme.py</a>, <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/fine-tuning/normalize.py">normalize.py</a> and <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/fine-tuning/parquet/parquet.py">parquet.py</a>. If you use this trace, please cite the paper above.</p>
+
+</div>
+<div class="tab-pane" id="jobs" role="tabpanel" aria-labelledby="jobs-tab">
+    <h4>Generic workload information</h4>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Trace id</th><th class="num">Jobs</th><th class="num">Valid jobs</th><th class="num">Users</th><th class="num">GPU models</th><th>First job (UTC)</th><th>Last job (UTC)</th></tr></thead>
+    <tbody><tr><td>acme_trace/acme_trace_seren</td><td class="num">66,971</td><td class="num">39,349</td><td class="num">32</td><td class="num">1</td><td>2023-03-31 08:53</td><td>2023-08-16 14:31</td></tr></tbody>
+  </table>
+</div>
+
+    <p class="footnote">A job is valid if it has a run time and, where the trace has a state, completed. Power-trace runs shorter than 20 minutes at idle power (below 115 W per GPU) are not valid.</p>
+
+    <h4>Job statistics</h4>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th></th><th>Unit</th><th class="num">Min</th><th class="num">25th percentile</th><th class="num">Mean</th><th class="num">Median</th><th class="num">75th percentile</th><th class="num">95th percentile</th><th class="num">99th percentile</th><th class="num">Max</th><th class="num">Standard deviation</th><th class="num">Coefficient of variation</th></tr></thead>
+    <tbody><tr><td>Run time</td><td>s</td><td class="num">0</td><td class="num">48</td><td class="num">1,012</td><td class="num">200</td><td class="num">468</td><td class="num">2,380</td><td class="num">12,856</td><td class="num">800,743</td><td class="num">9,186</td><td class="num">9.07</td></tr><tr><td>Queue time</td><td>s</td><td class="num">0</td><td class="num">0</td><td class="num">142.6</td><td class="num">1</td><td class="num">4</td><td class="num">470</td><td class="num">2,305</td><td class="num">110,813</td><td class="num">1,303</td><td class="num">9.13</td></tr><tr><td>GPU time</td><td>GPU-s</td><td class="num">0</td><td class="num">128</td><td class="num">19,304</td><td class="num">1,152</td><td class="num">2,832</td><td class="num">13,568</td><td class="num">118,828</td><td class="num">37,920,000</td><td class="num">453,152</td><td class="num">23.47</td></tr><tr><td>GPUs per job</td><td>GPUs</td><td class="num">1</td><td class="num">2</td><td class="num">6.05</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">32</td><td class="num">512</td><td class="num">8.52</td><td class="num">1.41</td></tr><tr><td>GPUs per node</td><td>GPUs</td><td class="num">1</td><td class="num">2</td><td class="num">5.41</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">3.17</td><td class="num">0.587</td></tr><tr><td>Nodes per job</td><td>nodes</td><td class="num">1</td><td class="num">1</td><td class="num">1.08</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">4</td><td class="num">64</td><td class="num">0.963</td><td class="num">0.891</td></tr><tr><td>CPUs per job</td><td>CPUs</td><td class="num">2</td><td class="num">2</td><td class="num">8.14</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">160</td><td class="num">4,096</td><td class="num">66.11</td><td class="num">8.12</td></tr></tbody>
+  </table>
+</div>
+
+
+
+    <h4>Final states</h4>
+    <h6>Jobs per final state</h6>
+<div class="table-responsive"><table class="tg table">
+  <thead><tr><th>State</th><th class="num">Jobs</th><th class="num">Share</th></tr></thead>
+  <tbody><tr><td>COMPLETED</td><td class="num">39,349</td><td class="num">58.8%</td></tr><tr><td>FAILED</td><td class="num">19,355</td><td class="num">28.9%</td></tr><tr><td>CANCELLED</td><td class="num">5,581</td><td class="num">8.3%</td></tr><tr><td>PREEMPTED</td><td class="num">2,661</td><td class="num">4.0%</td></tr><tr><td>NODE_FAIL</td><td class="num">25</td><td class="num">0.0%</td></tr></tbody>
+</table></div>
+
+
+</div>
+<div class="tab-pane" id="hardware" role="tabpanel" aria-labelledby="hardware-tab">
+    <h4>Hardware and models</h4>
+    <h6>GPU models</h6>
+<div class="table-responsive"><table class="tg table">
+  <thead><tr><th>GPU model</th><th class="num">Jobs</th><th class="num">Share</th></tr></thead>
+  <tbody><tr><td>A100-80GB</td><td class="num">66,971</td><td class="num">100.0%</td></tr></tbody>
+</table></div>
+
+
+</div>
+<div class="tab-pane" id="fields" role="tabpanel" aria-labelledby="fields-tab">
+    <h4>Fields with data</h4>
+    <p>Share of the jobs in which each field is filled; fields without data in this trace are left out.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Group</th><th>Field</th><th>Type</th><th class="num">Filled</th></tr></thead>
+        <tbody>
+          <tr><td>Job</td><td><code>source</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Job</td><td><code>trace</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Job</td><td><code>job_id</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Job</td><td><code>is_valid</code></td><td class="type">bool</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>gpu_model</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>number_gpus</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">&gt;99%</td></tr>
+          <tr><td>Workload</td><td><code>number_nodes</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Workload</td><td><code>total_gpus</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Scheduling</td><td><code>user</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Scheduling</td><td><code>type</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Scheduling</td><td><code>cpu_num</code></td><td class="type">int64</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Scheduling</td><td><code>submit_time</code></td><td class="type">timestamp[ms, tz=UTC]</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Scheduling</td><td><code>queue_time</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Execution</td><td><code>state</code></td><td class="type">string</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Execution</td><td><code>start_time</code></td><td class="type">timestamp[ms, tz=UTC]</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Execution</td><td><code>end_time</code></td><td class="type">timestamp[ms, tz=UTC]</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Execution</td><td><code>train_runtime</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+          <tr><td>Execution</td><td><code>gpu_time</code></td><td class="type">double</td><td class="num" style="background:rgba(2,128,201,1.00);color:#fff">100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+</div>
+<div class="tab-pane" id="graphs" role="tabpanel" aria-labelledby="graphs-tab">
+    <h2>Detailed job statistics</h2>
+    <p>The distributions of the jobs of the trace, drawn from its parquet file.</p>
+    <div class="container-fluid px-0">
+      <div class="row">
+        <div class="col-12 col-xl-12 graph wide">
+          <h4>Job arrival graph</h4>
+          <p>The job arrival graph depicts how many jobs arrive over time. The figure has one sub-plot per granularity of the horizontal axis: seconds, minutes, hours and days; the vertical axis depicts the number of jobs submitted.</p>
+          <img src="graphs/acme_trace_seren/arrival.png" alt="Job arrival graph for the AcmeTrace Seren trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Job runtime CDF</h4>
+          <p>The figure below shows the CDF of the job run times. The horizontal axis depicts the run time in seconds, the vertical axis the share of jobs.</p>
+          <img src="graphs/acme_trace_seren/runtime_cdf.png" alt="Job runtime CDF for the AcmeTrace Seren trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Queue time CDF</h4>
+          <p>The figure below shows the CDF of the time between submission and start. Jobs that start at once make the line start above zero.</p>
+          <img src="graphs/acme_trace_seren/queue_cdf.png" alt="Queue time CDF for the AcmeTrace Seren trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>GPUs per job</h4>
+          <p>The figure below shows how many jobs use each number of GPUs.</p>
+          <img src="graphs/acme_trace_seren/gpus.png" alt="GPUs per job for the AcmeTrace Seren trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Final state of the jobs</h4>
+          <p>The figure below shows how many jobs end in each state.</p>
+          <img src="graphs/acme_trace_seren/states.png" alt="Final state of the jobs for the AcmeTrace Seren trace." loading="lazy">
+        </div>
+      </div>
+    </div>
+
+</div>
+<div class="tab-pane" id="kavier" role="tabpanel" aria-labelledby="kavier-tab">
+    <h2>Simulating this trace with Kavier</h2>
+    <p><code>kavier training</code> needs seven fields of the <code>workload</code> group. This trace has 3 of them; it misses <code>model_name</code>, <code>method</code>, <code>tokens_per_sample</code>, <code>batch_size</code>.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">Jobs</th><th class="num">With all seven fields</th><th class="num">Whose model, GPU and method Kavier knows</th></tr></thead>
+      <tbody><tr><td class="num">66,971</td><td class="num">0</td><td class="num">0</td></tr></tbody>
+    </table></div>
+
+</div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+<script src="static/trace.js"></script>
+</body>
+</html>

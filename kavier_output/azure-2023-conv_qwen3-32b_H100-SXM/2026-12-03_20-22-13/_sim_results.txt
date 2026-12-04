@@ -1,0 +1,16 @@
+
+----------------------------------------------
+              SIMULATION SUMMARY              
+----------------------------------------------
+GPU                         | H100-SXM
+Model                       | qwen3-32b
+Export rate (s)             | 0.1
+KV cache enabled            | True
+Prefix cache                | prefill | >=1024t | session
+Prefill time                |   5,428.3s (  1.51 h)
+Decode time                 | 133,441.0s ( 37.07 h)
+Total time                  | 138,869.3 s  ( 38.57 h)
+p95 latency                 |    14,991 ms
+Cache hit ratio             |     0.00%
+LRU evictions               |         0
+----------------------------------------------

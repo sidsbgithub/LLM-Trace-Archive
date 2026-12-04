@@ -1,0 +1,105 @@
+{
+  "job_id": "training-0538d883424cdfb3",
+  "parsed": {
+    "run_id": "training-0538d883424cdfb3",
+    "workload_type": "Training",
+    "model": "meta-llama/Llama-2-13b-chat-hf",
+    "method": "full",
+    "gpu_type": "H200",
+    "gpu_count": "4",
+    "sequence_length": "1024",
+    "microbatch_size": "8",
+    "grad_accum_steps": "4",
+    "checkpoint_interval": "Not reported",
+    "parallelism": "DP=1, TP=4, PP=1",
+    "duration_observed_s": "8989.1",
+    "sampling_interval_observed_median_s": "0.1",
+    "mean_total_power_w": "1079.8133",
+    "p95_total_power_w": "1140.1805",
+    "p99_total_power_w": "1165.4441",
+    "max_total_power_w": "1530.18",
+    "total_energy_wh": "2696.263777",
+    "ramp_up_p99_1s_w_per_s": "135.5529",
+    "num_samples": "89360",
+    "num_gpus_observed": "4",
+    "precision": "Not reported",
+    "compute_dtype": "Not reported",
+    "global_batch_size": "32",
+    "duration_declared_min": "149.8183",
+    "mean_power_per_gpu_w": "269.9533",
+    "model_family": "Llama",
+    "quantization_bits": "Not reported",
+    "ramp_down_p99_1s_w_per_s": "133.6238",
+    "ramp_event_frequency_1s": "15.178383",
+    "ramp_up_p95_1s_w_per_s": "100.6545",
+    "sampling_interval_declared_s": "Not reported",
+    "sampling_interval_observed_p95_s": "0.1"
+  },
+  "parsed_columns": 33,
+  "normalized_columns": 38,
+  "unified": {
+    "source": "power_trace",
+    "trace": "power_trace",
+    "job_id": "training-0538d883424cdfb3",
+    "is_valid": true,
+    "workload": {
+      "model_name": "Llama-2-13B",
+      "method": "full",
+      "gpu_model": "H200 SXM",
+      "tokens_per_sample": 1024,
+      "batch_size": 8,
+      "number_gpus": 4,
+      "number_nodes": 1
+    },
+    "training": {
+      "workload_type": "Training",
+      "global_batch_size": 32,
+      "grad_accum_steps": 4,
+      "parallelism": "DP=1, TP=4, PP=1",
+      "model_family": "Llama"
+    },
+    "execution": {
+      "run_id": "training-0538d883424cdfb3",
+      "train_runtime": 8989.1,
+      "duration_declared_min": 149.8183
+    },
+    "energy": {
+      "gpu_power_watts": 269.9533,
+      "energy_wh": 2696.263777,
+      "mean_total_power_w": 1079.8133,
+      "p95_total_power_w": 1140.1805,
+      "p99_total_power_w": 1165.4441,
+      "max_total_power_w": 1530.18,
+      "ramp_up_p95_1s_w_per_s": 100.6545,
+      "ramp_up_p99_1s_w_per_s": 135.5529,
+      "ramp_down_p99_1s_w_per_s": 133.6238,
+      "ramp_event_frequency_1s": 15.178383,
+      "num_samples": 89360,
+      "num_gpus_observed": 4,
+      "sampling_interval_observed_median_s": 0.1,
+      "sampling_interval_observed_p95_s": 0.1
+    }
+  },
+  "unified_null_fields": 15,
+  "kavier": {
+    "command": "kavier training --model_name Llama-2-13B --method full --gpu_model \"H200 SXM\" --tokens_per_sample 1024 --batch_size 8 --number_gpus 4 --number_nodes 1",
+    "warnings": [
+      "calibration: no mfu_multiplier entry for 'H200 SXM'; falling back to neutral 1.0",
+      "calibration: no model_scale entry for 'Llama-2-13B'; falling back to neutral 1.0"
+    ],
+    "result": {
+      "train_tokens_per_second": 22170.03076725623,
+      "train_tokens_per_gpu_per_second": 5542.507691814058,
+      "train_samples_per_second": 21.650420671148662,
+      "train_steps_per_second": 0.6765756459733957,
+      "train_runtime": 0.0,
+      "total_tokens": null,
+      "model_name": "Llama-2-13B",
+      "gpu_name": "H200 SXM",
+      "method": "full",
+      "batch_size": 8,
+      "tokens_per_sample": 1024,
+      "number_gpus": 4
+    }
+  }
+}

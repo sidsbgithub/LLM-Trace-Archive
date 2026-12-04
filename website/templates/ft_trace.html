@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% import "_sections.html" as sec with context %}
+{% block title %}LLM Trace Archive - {{ f.title }}{% endblock %}
+{% macro counts(title, d, head) %}
+{% if d %}
+<h6>{{ title }}</h6>
+<div class="table-responsive"><table class="tg table">
+  <thead><tr><th>{{ head }}</th><th class="num">Jobs</th><th class="num">Share</th></tr></thead>
+  <tbody>{% for k, n in d.items() %}<tr><td>{{ k }}</td><td class="num">{{ n | fmt }}</td><td class="num">{{ (n / f.jobs) | pct }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endmacro %}
+{% block content %}
+<div class="container-fluid page-container">
+<div id="trace-details-div">
+  <div class="page-head">
+    <a class="btn btn-outline-primary btn-sm back-link" href="traces.html#fine-tuning" data-back="traces.html"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to traces</a>
+    <h1 class="page-title">{{ f.title }}</h1>
+    <p class="text-muted">{{ f.info.name }} &middot; fine-tuning &middot; {{ f.jobs | fmt }} jobs</p>
+  </div>
+  <p>This page contains generic and detailed information about the <strong>{{ f.title }}</strong> fine-tuning trace (<code>{{ f.trace_id }}</code>).</p>
+
+  {{ sec.nav([("general", "General information"), ("jobs", "Jobs"), ("hardware", "Hardware and models"),
+              ("fields", "Fields"), ("graphs", "Graphs", f.graphs), ("kavier", "Kavier")]) }}
+  <div class="tab-content">
+  {% call sec.pane("general", true) %}
+    <h2>General trace information</h2>
+    <h5>Trace description</h5>
+    <p>{{ f.description }}</p>
+    <h6>Source of this trace:</h6>
+    <ul>
+      <li>{{ f.info.name }}: <a href="{{ f.repository }}">original data</a></li>
+      <li>Paper: {{ f.info.paper }}, {{ f.info.venue }} (<a href="{{ f.info.link }}">link</a>)</li>
+    </ul>
+
+    <h5>Download &amp; citing this trace</h5>
+    <p>The trace can be downloaded in the following format(s):</p>
+    <ul><li><a href="{{ f.download }}" download>{{ f.path.name }}</a> (Parquet format, {{ f.size_bytes | size }}, licence: {{ f.license }})</li></ul>
+    <p>It is built by <a href="{{ ('traces/fine-tuning/parser/' ~ f.info.parser) | blob }}">{{ f.info.parser }}</a>, <a href="{{ 'traces/fine-tuning/normalize.py' | blob }}">normalize.py</a> and <a href="{{ 'traces/fine-tuning/parquet/parquet.py' | blob }}">parquet.py</a>. If you use this trace, please cite the paper above.</p>
+  {% endcall %}
+  {% call sec.pane("jobs") %}
+    <h4>Generic workload information</h4>
+    {{ sec.info_table([("Trace id", f.trace_id, false), ("Jobs", f.jobs | fmt, true), ("Valid jobs", f.valid | fmt, true),
+        ("Users", f.users | fmt, true), ("GPU models", f.gpu_models | length if f.gpu_models else none, true),
+        ("Models", f.models | length if f.models else none, true), ("Methods", f.methods | join(", ") if f.methods else none, false),
+        ("First job (UTC)", f.first.strftime("%Y-%m-%d %H:%M") if f.first is not none else none, false),
+        ("Last job (UTC)", f.last.strftime("%Y-%m-%d %H:%M") if f.last is not none else none, false)]) }}
+    <p class="footnote">A job is valid if it has a run time and, where the trace has a state, completed. Power-trace runs shorter than 20 minutes at idle power (below 115 W per GPU) are not valid.</p>
+
+    <h4>Job statistics</h4>
+    {{ sec.stats(f.stats) }}
+
+    {% if f.states %}
+    <h4>Final states</h4>
+    {{ counts("Jobs per final state", f.states, "State") }}
+    {% endif %}
+  {% endcall %}
+  {% call sec.pane("hardware") %}
+    <h4>Hardware and models</h4>
+    {{ counts("GPU models", f.gpu_models, "GPU model") }}
+    {% if f.methods %}{{ counts("Fine-tuning methods", f.methods, "Method") }}{% endif %}
+    {% if f.models | length > 1 %}
+    <h6>Models ({{ f.models | length }})</h6>
+    <p>{% for m, n in f.models.items() %}{{ m }} ({{ n }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+    {% elif f.models %}<p>Model: {{ f.models | first }}.</p>{% endif %}
+    {% if f.companies %}{{ counts("Submitters", f.companies, "Organization") }}{% endif %}
+  {% endcall %}
+  {% call sec.pane("fields") %}
+    <h4>Fields with data</h4>
+    <p>Share of the jobs in which each field is filled; fields without data in this trace are left out.</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Group</th><th>Field</th><th>Type</th><th class="num">Filled</th></tr></thead>
+        <tbody>
+        {% for key, title, required, _, fields in texts.FT_GROUPS %}
+          {% for name in fields %}{% set col = name if key == "job" else key ~ "." ~ name %}
+          {% if f.fill.get(col, 0) > 0 %}
+          <tr><td>{{ title }}</td><td><code>{{ name }}</code></td><td class="type">{{ types.get(col, "") }}</td><td class="num" style="{{ f.fill[col] | fill_style }}">{{ f.fill[col] | share_pct }}</td></tr>
+          {% endif %}
+          {% endfor %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endcall %}
+  {% if f.graphs %}
+  {% call sec.pane("graphs") %}
+    <h2>Detailed job statistics</h2>
+    <p>The distributions of the jobs of the trace, drawn from its parquet file.</p>
+    <div class="container-fluid px-0">
+      <div class="row">
+        {% for gr in f.graphs %}
+        <div class="col-12 {{ 'col-xl-12' if gr.wide else 'col-lg-6' }} graph{{ ' wide' if gr.wide }}">
+          <h4>{{ gr.title }}</h4>
+          <p>{{ gr.text }}</p>
+          <img src="{{ gr.file }}" alt="{{ gr.alt }}" loading="lazy">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endcall %}
+  {% endif %}
+  {% call sec.pane("kavier") %}
+    <h2>Simulating this trace with Kavier</h2>
+    {% set k = f.kavier %}
+    <p><code>kavier training</code> needs seven fields of the <code>workload</code> group. This trace has {{ k.present | length }} of them{% if k.missing %}; it misses {% for m in k.missing %}<code>{{ m }}</code>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">Jobs</th><th class="num">With all seven fields</th><th class="num">Whose model, GPU and method Kavier knows</th></tr></thead>
+      <tbody><tr><td class="num">{{ f.jobs | fmt }}</td><td class="num">{{ k.complete | fmt }}</td><td class="num">{{ k.known | fmt }}</td></tr></tbody>
+    </table></div>
+    {% if k.example %}{% set e = k.example %}
+    <p>Models of those jobs: {% for m in k.known_models %}<code>{{ m }}</code>{% if not loop.last %}, {% endif %}{% endfor %}. Job {{ e.job_id }} as a Kavier run:</p>
+    <pre class="code">kavier training --model_name {{ e.model_name }} --method {{ e.method }} --gpu_model "{{ e.gpu_model }}" --tokens_per_sample {{ e.tokens_per_sample }} --batch_size {{ e.batch_size }} --number_gpus {{ e.number_gpus }} --number_nodes {{ e.number_nodes }}</pre>
+    {% endif %}
+  {% endcall %}
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="static/trace.js"></script>
+{% endblock %}

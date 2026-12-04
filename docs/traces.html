@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive - Traces</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="traces.html" aria-current="page">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kavier.html">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-container">
+  <h1 class="page-title">Traces</h1>
+  <p class="lead-small">17 inference traces with one row per LLM request, and 9 fine-tuning traces with one row per job.</p>
+
+  <ul class="nav nav-tabs section-tabs" role="tablist" aria-label="Sections">
+  <li class="nav-item"><a class="nav-link active" id="inference-tab" data-toggle="tab" href="#inference" role="tab" aria-controls="inference" aria-selected="true">Inference traces</a></li>
+  <li class="nav-item"><a class="nav-link" id="fine-tuning-tab" data-toggle="tab" href="#fine-tuning" role="tab" aria-controls="fine-tuning" aria-selected="false">Fine-tuning traces</a></li>
+  <li class="nav-item"><a class="nav-link" id="sources-tab" data-toggle="tab" href="#sources" role="tab" aria-controls="sources" aria-selected="false">Sources</a></li>
+</ul>
+
+  <div class="tab-content">
+<div class="tab-pane active" id="inference" role="tabpanel" aria-labelledby="inference-tab">
+    <form id="trace-filters" class="form-row" onsubmit="return false" aria-label="Filters">
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-domain">Domain</label>
+        <select id="f-domain" class="form-control form-control-sm trace-filter" data-filter="domain">
+          <option value="">All domains</option>
+<option value="chat">chat</option><option value="coding">coding</option><option value="agent">agent</option><option value="multimodal">multimodal</option><option value="batch">batch</option>        </select>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-source">Source</label>
+        <select id="f-source" class="form-control form-control-sm trace-filter" data-filter="source">
+          <option value="">All sources</option>
+<option value="azure-2023">azure-2023</option><option value="azure-2025">azure-2025</option><option value="ghcp-2026">ghcp-2026</option><option value="mooncake">mooncake</option><option value="qwen-bailian">qwen-bailian</option><option value="servegen">servegen</option><option value="swissai">swissai</option>        </select>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-licence">Licence</label>
+        <select id="f-licence" class="form-control form-control-sm trace-filter" data-filter="licence">
+          <option value="">All licences</option>
+<option value="Apache-2.0">Apache-2.0</option><option value="CC-BY-4.0">CC-BY-4.0</option><option value="unclear">unclear</option>        </select>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-column">Column with data</label>
+        <select id="f-column" class="form-control form-control-sm trace-filter" data-filter="column">
+          <option value="">Any column</option>
+<option value="arrival_s">arrival_s</option><option value="latency_s">latency_s</option><option value="num_cached_tokens">num_cached_tokens</option><option value="image_count">image_count</option><option value="max_tokens">max_tokens</option><option value="hashed_input">hashed_input</option><option value="hashed_output">hashed_output</option><option value="input_type">input_type</option><option value="session_id">session_id</option><option value="turn_id">turn_id</option><option value="parent_request_index">parent_request_index</option><option value="call_id">call_id</option><option value="initiator">initiator</option><option value="status">status</option><option value="model_id">model_id</option>        </select>
+      </div>
+      <div class="col-12 col-md-8 col-lg-4 mb-2">
+        <label for="trace-search">Search</label>
+        <input id="trace-search" type="search" class="form-control form-control-sm" placeholder="Trace, source, domain or licence">
+      </div>
+    </form>
+    <div class="btn-group btn-group-sm view-toggle" role="group" aria-label="View">
+      <button type="button" class="btn btn-outline-secondary active" data-view="table" aria-pressed="true">Table</button>
+      <button type="button" class="btn btn-outline-secondary" data-view="cards" aria-pressed="false">Cards</button>
+    </div>
+
+    <div id="table-view">
+      <div class="table-responsive">
+        <table id="traces" class="table table-striped" style="width:100%">
+          <thead>
+            <tr>
+              <th>TraceID</th><th>Domain</th><th class="num">Requests</th><th class="num">Sessions</th>
+              <th class="num">Median input</th><th class="num">Median output</th><th class="num">Duration</th>
+              <th class="num">Year</th><th>Licence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-id="azure-2023/code" data-domain="coding" data-source="azure-2023"
+                data-licence="CC-BY-4.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens">
+              <td><a href="azure-2023_code.html">azure-2023/code</a></td>
+              <td>coding</td>
+              <td class="num" data-order="8819">8,819</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="1469.0">1,469</td>
+              <td class="num" data-order="13.0">13</td>
+              <td class="num" data-order="3435.948056">57 min</td>
+              <td class="num" data-order="2023">2023</td>
+              <td>CC-BY-4.0</td>
+            </tr>
+            <tr data-id="azure-2023/conv" data-domain="chat" data-source="azure-2023"
+                data-licence="CC-BY-4.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens">
+              <td><a href="azure-2023_conv.html">azure-2023/conv</a></td>
+              <td>chat</td>
+              <td class="num" data-order="19366">19,366</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="1020.0">1,020</td>
+              <td class="num" data-order="129.0">129</td>
+              <td class="num" data-order="3501.721937">58 min</td>
+              <td class="num" data-order="2023">2023</td>
+              <td>CC-BY-4.0</td>
+            </tr>
+            <tr data-id="azure-2025/multimodal" data-domain="multimodal" data-source="azure-2025"
+                data-licence="CC-BY-4.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens image_count">
+              <td><a href="azure-2025_multimodal.html">azure-2025/multimodal</a></td>
+              <td>multimodal</td>
+              <td class="num" data-order="1000000">1,000,000</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="1124.0">1,124</td>
+              <td class="num" data-order="98.0">98</td>
+              <td class="num" data-order="604799.695">7.0 d</td>
+              <td class="num" data-order="2024">2024</td>
+              <td>CC-BY-4.0</td>
+            </tr>
+            <tr data-id="ghcp-2026/coding-agent" data-domain="agent" data-source="ghcp-2026"
+                data-licence="CC-BY-4.0" data-columns="trace_id request_index arrival_s latency_s num_input_tokens num_output_tokens num_cached_tokens session_id turn_id call_id initiator status model_id">
+              <td><a href="ghcp-2026_coding-agent.html">ghcp-2026/coding-agent</a></td>
+              <td>agent</td>
+              <td class="num" data-order="9300674">9,300,674</td>
+              <td class="num" data-order="300749">300,749</td>
+              <td class="num" data-order="56829.0">56,829</td>
+              <td class="num" data-order="175.0">175</td>
+              <td class="num" data-order="604800" title="The published week, 2026-06-01 to 2026-06-07.">1 week &Dagger;</td>
+              <td class="num" data-order="2026">2026</td>
+              <td>CC-BY-4.0</td>
+            </tr>
+            <tr data-id="mooncake/conversation" data-domain="chat" data-source="mooncake"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input">
+              <td><a href="mooncake_conversation.html">mooncake/conversation</a></td>
+              <td>chat</td>
+              <td class="num" data-order="12031">12,031</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="6909.0">6,909</td>
+              <td class="num" data-order="350.0">350</td>
+              <td class="num" data-order="3536.999">59 min</td>
+              <td class="num" data-order="2025">2025 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="mooncake/synthetic" data-domain="chat" data-source="mooncake"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input">
+              <td><a href="mooncake_synthetic.html">mooncake/synthetic</a></td>
+              <td>chat</td>
+              <td class="num" data-order="3993">3,993</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="11587.0">11,587</td>
+              <td class="num" data-order="69.0">69</td>
+              <td class="num" data-order="1022.025">17 min</td>
+              <td class="num" data-order="2025">2025 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="mooncake/toolagent" data-domain="agent" data-source="mooncake"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input">
+              <td><a href="mooncake_toolagent.html">mooncake/toolagent</a></td>
+              <td>agent</td>
+              <td class="num" data-order="23608">23,608</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="6346.0">6,346</td>
+              <td class="num" data-order="30.0">30</td>
+              <td class="num" data-order="3536.999">59 min</td>
+              <td class="num" data-order="2025">2025 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="qwen-bailian/coder" data-domain="coding" data-source="qwen-bailian"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input input_type session_id turn_id parent_request_index">
+              <td><a href="qwen-bailian_coder.html">qwen-bailian/coder</a></td>
+              <td>coding</td>
+              <td class="num" data-order="43011">43,011</td>
+              <td class="num" data-order="26406">26,406</td>
+              <td class="num" data-order="4540.0">4,540</td>
+              <td class="num" data-order="469.0">469</td>
+              <td class="num" data-order="7198.879">120 min</td>
+              <td class="num" data-order="2025">2025 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="qwen-bailian/thinking" data-domain="chat" data-source="qwen-bailian"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input input_type session_id turn_id parent_request_index">
+              <td><a href="qwen-bailian_thinking.html">qwen-bailian/thinking</a></td>
+              <td>chat</td>
+              <td class="num" data-order="10812">10,812</td>
+              <td class="num" data-order="9612">9,612</td>
+              <td class="num" data-order="3680.0">3,680</td>
+              <td class="num" data-order="1665.5">1,666</td>
+              <td class="num" data-order="7191.734">120 min</td>
+              <td class="num" data-order="2025">2025 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="qwen-bailian/to-b" data-domain="agent" data-source="qwen-bailian"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input input_type session_id turn_id">
+              <td><a href="qwen-bailian_to-b.html">qwen-bailian/to-b</a></td>
+              <td>agent</td>
+              <td class="num" data-order="172800">172,800</td>
+              <td class="num" data-order="172800">172,800</td>
+              <td class="num" data-order="574.0">574</td>
+              <td class="num" data-order="39.0">39</td>
+              <td class="num" data-order="7199.97">120 min</td>
+              <td class="num" data-order="2025">2025 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="qwen-bailian/to-c" data-domain="chat" data-source="qwen-bailian"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input input_type session_id turn_id parent_request_index">
+              <td><a href="qwen-bailian_to-c.html">qwen-bailian/to-c</a></td>
+              <td>chat</td>
+              <td class="num" data-order="43058">43,058</td>
+              <td class="num" data-order="23101">23,101</td>
+              <td class="num" data-order="1046.0">1,046</td>
+              <td class="num" data-order="375.5">375.5</td>
+              <td class="num" data-order="7199.464">120 min</td>
+              <td class="num" data-order="2025">2025 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="servegen/conversations" data-domain="chat" data-source="servegen"
+                data-licence="Apache-2.0" data-columns="trace_id request_index arrival_s num_input_tokens num_output_tokens hashed_input hashed_output session_id turn_id">
+              <td><a href="servegen_conversations.html">servegen/conversations</a></td>
+              <td>chat</td>
+              <td class="num" data-order="5720">5,720</td>
+              <td class="num" data-order="1616">1,616</td>
+              <td class="num" data-order="7745.0">7,745</td>
+              <td class="num" data-order="891.5">891.5</td>
+              <td class="num" data-order="86157.384">23.9 h</td>
+              <td class="num" data-order="2025">2025</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="servegen/offline-d" data-domain="batch" data-source="servegen"
+                data-licence="Apache-2.0" data-columns="trace_id request_index latency_s num_input_tokens num_output_tokens input_type">
+              <td><a href="servegen_offline-d.html">servegen/offline-d</a></td>
+              <td>batch</td>
+              <td class="num" data-order="49986">49,986</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="56.0">56</td>
+              <td class="num" data-order="1468.0">1,468</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="2026">2026 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="servegen/offline-e" data-domain="batch" data-source="servegen"
+                data-licence="Apache-2.0" data-columns="trace_id request_index latency_s num_input_tokens num_output_tokens input_type">
+              <td><a href="servegen_offline-e.html">servegen/offline-e</a></td>
+              <td>batch</td>
+              <td class="num" data-order="49999">49,999</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="707.0">707</td>
+              <td class="num" data-order="5.0">5</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="2026">2026 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="servegen/offline-f" data-domain="batch" data-source="servegen"
+                data-licence="Apache-2.0" data-columns="trace_id request_index latency_s num_input_tokens num_output_tokens input_type">
+              <td><a href="servegen_offline-f.html">servegen/offline-f</a></td>
+              <td>batch</td>
+              <td class="num" data-order="49985">49,985</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="1090.0">1,090</td>
+              <td class="num" data-order="452.0">452</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="2026">2026 &dagger;</td>
+              <td>Apache-2.0</td>
+            </tr>
+            <tr data-id="swissai/all" data-domain="chat" data-source="swissai"
+                data-licence="unclear" data-columns="trace_id request_index arrival_s latency_s num_input_tokens num_output_tokens max_tokens status model_id">
+              <td><a href="swissai_all.html">swissai/all</a></td>
+              <td>chat</td>
+              <td class="num" data-order="16329237">16,329,237</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="712.0">712</td>
+              <td class="num" data-order="87.0">87</td>
+              <td class="num" data-order="39484800" title="July 2024 to October 2025, as the trace description says.">Jul 2024 to Oct 2025 &Dagger;</td>
+              <td class="num" data-order="2024">2024</td>
+              <td><span class="badge badge-restricted" title="unclear (&#39;other&#39;, no terms given): do not redistribute">unclear</span></td>
+            </tr>
+            <tr data-id="swissai/qwen3-32b-buckets-sample" data-domain="chat" data-source="swissai"
+                data-licence="unclear" data-columns="trace_id request_index arrival_s latency_s num_input_tokens num_output_tokens hashed_input status">
+              <td><a href="swissai_qwen3-32b-buckets-sample.html">swissai/qwen3-32b-buckets-sample</a></td>
+              <td>chat</td>
+              <td class="num" data-order="1918">1,918</td>
+              <td class="num" data-order="-1">-</td>
+              <td class="num" data-order="117.0">117</td>
+              <td class="num" data-order="276.0">276</td>
+              <td class="num" data-order="24755.4">6.9 h</td>
+              <td class="num" data-order="2025">2025</td>
+              <td><span class="badge badge-restricted" title="unclear (&#39;other&#39;, no terms given): do not redistribute">unclear</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="cards-view" class="d-none">
+      <div class="row" id="trace-cards">
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="azure-2023/code">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="azure-2023_code.html">azure-2023/code</a></h5>
+              <h6 class="card-subtitle text-muted">Azure LLM Inference Trace 2023</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">coding</span>
+<span class="badge badge-licence">CC-BY-4.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>8,819</dd>
+<dt>Median input</dt><dd>1,469 tokens</dd><dt>Median output</dt><dd>13 tokens</dd><dt>Duration</dt><dd>57 min</dd>                <dt>Year</dt><dd>2023</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="azure-2023/conv">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="azure-2023_conv.html">azure-2023/conv</a></h5>
+              <h6 class="card-subtitle text-muted">Azure LLM Inference Trace 2023</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-licence">CC-BY-4.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>19,366</dd>
+<dt>Median input</dt><dd>1,020 tokens</dd><dt>Median output</dt><dd>129 tokens</dd><dt>Duration</dt><dd>58 min</dd>                <dt>Year</dt><dd>2023</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="azure-2025/multimodal">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="azure-2025_multimodal.html">azure-2025/multimodal</a></h5>
+              <h6 class="card-subtitle text-muted">Azure LMM Inference Trace 2025</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">multimodal</span>
+<span class="badge badge-licence">CC-BY-4.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>1,000,000</dd>
+<dt>Median input</dt><dd>1,124 tokens</dd><dt>Median output</dt><dd>98 tokens</dd><dt>Duration</dt><dd>7.0 d</dd>                <dt>Year</dt><dd>2024</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="ghcp-2026/coding-agent">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="ghcp-2026_coding-agent.html">ghcp-2026/coding-agent</a></h5>
+              <h6 class="card-subtitle text-muted">GitHub Copilot Coding Agent Traces 2026</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">agent</span>
+<span class="badge badge-licence">CC-BY-4.0</span><span class="badge badge-licence">not hosted</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>9,300,674</dd>
+<dt>Sessions</dt><dd>300,749</dd><dt>Median input</dt><dd>56,829 tokens</dd><dt>Median output</dt><dd>175 tokens</dd><dt>Duration</dt><dd>1 week</dd>                <dt>Year</dt><dd>2026</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="mooncake/conversation">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="mooncake_conversation.html">mooncake/conversation</a></h5>
+              <h6 class="card-subtitle text-muted">Mooncake FAST&#39;25 traces (Moonshot AI, Kimi)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>12,031</dd>
+<dt>Median input</dt><dd>6,909 tokens</dd><dt>Median output</dt><dd>350 tokens</dd><dt>Duration</dt><dd>59 min</dd>                <dt>Year</dt><dd>2025 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="mooncake/synthetic">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="mooncake_synthetic.html">mooncake/synthetic</a></h5>
+              <h6 class="card-subtitle text-muted">Mooncake FAST&#39;25 traces (Moonshot AI, Kimi)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>3,993</dd>
+<dt>Median input</dt><dd>11,587 tokens</dd><dt>Median output</dt><dd>69 tokens</dd><dt>Duration</dt><dd>17 min</dd>                <dt>Year</dt><dd>2025 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="mooncake/toolagent">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="mooncake_toolagent.html">mooncake/toolagent</a></h5>
+              <h6 class="card-subtitle text-muted">Mooncake FAST&#39;25 traces (Moonshot AI, Kimi)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">agent</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>23,608</dd>
+<dt>Median input</dt><dd>6,346 tokens</dd><dt>Median output</dt><dd>30 tokens</dd><dt>Duration</dt><dd>59 min</dd>                <dt>Year</dt><dd>2025 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="qwen-bailian/coder">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="qwen-bailian_coder.html">qwen-bailian/coder</a></h5>
+              <h6 class="card-subtitle text-muted">Qwen-Bailian usage traces (Alibaba Cloud)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">coding</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>43,011</dd>
+<dt>Sessions</dt><dd>26,406</dd><dt>Median input</dt><dd>4,540 tokens</dd><dt>Median output</dt><dd>469 tokens</dd><dt>Duration</dt><dd>120 min</dd>                <dt>Year</dt><dd>2025 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="qwen-bailian/thinking">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="qwen-bailian_thinking.html">qwen-bailian/thinking</a></h5>
+              <h6 class="card-subtitle text-muted">Qwen-Bailian usage traces (Alibaba Cloud)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>10,812</dd>
+<dt>Sessions</dt><dd>9,612</dd><dt>Median input</dt><dd>3,680 tokens</dd><dt>Median output</dt><dd>1,666 tokens</dd><dt>Duration</dt><dd>120 min</dd>                <dt>Year</dt><dd>2025 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="qwen-bailian/to-b">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="qwen-bailian_to-b.html">qwen-bailian/to-b</a></h5>
+              <h6 class="card-subtitle text-muted">Qwen-Bailian usage traces (Alibaba Cloud)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">agent</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>172,800</dd>
+<dt>Sessions</dt><dd>172,800</dd><dt>Median input</dt><dd>574 tokens</dd><dt>Median output</dt><dd>39 tokens</dd><dt>Duration</dt><dd>120 min</dd>                <dt>Year</dt><dd>2025 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="qwen-bailian/to-c">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="qwen-bailian_to-c.html">qwen-bailian/to-c</a></h5>
+              <h6 class="card-subtitle text-muted">Qwen-Bailian usage traces (Alibaba Cloud)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>43,058</dd>
+<dt>Sessions</dt><dd>23,101</dd><dt>Median input</dt><dd>1,046 tokens</dd><dt>Median output</dt><dd>375.5 tokens</dd><dt>Duration</dt><dd>120 min</dd>                <dt>Year</dt><dd>2025 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="servegen/conversations">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="servegen_conversations.html">servegen/conversations</a></h5>
+              <h6 class="card-subtitle text-muted">ServeGen (Alibaba Cloud Model Studio)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>5,720</dd>
+<dt>Sessions</dt><dd>1,616</dd><dt>Median input</dt><dd>7,745 tokens</dd><dt>Median output</dt><dd>891.5 tokens</dd><dt>Duration</dt><dd>23.9 h</dd>                <dt>Year</dt><dd>2025</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="servegen/offline-d">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="servegen_offline-d.html">servegen/offline-d</a></h5>
+              <h6 class="card-subtitle text-muted">ServeGen (Alibaba Cloud Model Studio)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">batch</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>49,986</dd>
+<dt>Median input</dt><dd>56 tokens</dd><dt>Median output</dt><dd>1,468 tokens</dd>                <dt>Year</dt><dd>2026 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="servegen/offline-e">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="servegen_offline-e.html">servegen/offline-e</a></h5>
+              <h6 class="card-subtitle text-muted">ServeGen (Alibaba Cloud Model Studio)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">batch</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>49,999</dd>
+<dt>Median input</dt><dd>707 tokens</dd><dt>Median output</dt><dd>5 tokens</dd>                <dt>Year</dt><dd>2026 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="servegen/offline-f">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="servegen_offline-f.html">servegen/offline-f</a></h5>
+              <h6 class="card-subtitle text-muted">ServeGen (Alibaba Cloud Model Studio)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">batch</span>
+<span class="badge badge-licence">Apache-2.0</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>49,985</dd>
+<dt>Median input</dt><dd>1,090 tokens</dd><dt>Median output</dt><dd>452 tokens</dd>                <dt>Year</dt><dd>2026 &dagger;</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="swissai/all">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="swissai_all.html">swissai/all</a></h5>
+              <h6 class="card-subtitle text-muted">Swiss AI / DataSys LLM serving trace (ETH Zurich)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-restricted">licence unclear</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>16,329,237</dd>
+<dt>Median input</dt><dd>712 tokens</dd><dt>Median output</dt><dd>87 tokens</dd><dt>Duration</dt><dd>Jul 2024 to Oct 2025</dd>                <dt>Year</dt><dd>2024</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="swissai/qwen3-32b-buckets-sample">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="swissai_qwen3-32b-buckets-sample.html">swissai/qwen3-32b-buckets-sample</a></h5>
+              <h6 class="card-subtitle text-muted">Swiss AI / DataSys LLM serving trace (ETH Zurich)</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">chat</span>
+<span class="badge badge-restricted">licence unclear</span>              </p>
+              <dl>
+                <dt>Requests</dt><dd>1,918</dd>
+<dt>Median input</dt><dd>117 tokens</dd><dt>Median output</dt><dd>276 tokens</dd><dt>Duration</dt><dd>6.9 h</dd>                <dt>Year</dt><dd>2025</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="cards-empty" class="not-available d-none">No trace matches the filters.</p>
+    </div>
+
+    <p class="footnote mt-2">&dagger; Year of publication: the trace has no start time. &Dagger; The period that the trace description states; the parquet file is not hosted here.</p>
+    <p class="footnote">ServeGen offline-a, offline-b and offline-c are not listed. We dropped them because they miss core fields: none of their 153,430 rows has an output token count or a status. All removed data is listed on the <a href="about.html#removed">about page</a>.</p>
+
+</div>
+<div class="tab-pane" id="fine-tuning" role="tabpanel" aria-labelledby="fine-tuning-tab">
+    <p>One row per job or run, in the nested format described on the <a href="format.html#fine-tuning">trace format</a> page.</p>
+    <div class="table-responsive">
+      <table id="ft-traces" class="table table-striped" style="width:100%">
+        <thead>
+          <tr>
+            <th>TraceID</th><th>Source</th><th class="num">Jobs</th><th class="num">Valid jobs</th><th>Models</th>
+            <th>GPU models</th><th>Methods</th><th class="num">Year</th><th>Licence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="acme_trace_kalos.html">acme_trace_kalos</a></td>
+            <td>AcmeTrace</td>
+            <td class="num" data-order="8">8</td>
+            <td class="num" data-order="6">6</td>
+            <td>-</td>
+            <td>A100-80GB</td>
+            <td>-</td>
+            <td class="num" data-order="2023">2023</td>
+            <td>CC-BY-4.0</td>
+          </tr>
+          <tr>
+            <td><a href="acme_trace_seren.html">acme_trace_seren</a></td>
+            <td>AcmeTrace</td>
+            <td class="num" data-order="66971">66,971</td>
+            <td class="num" data-order="39349">39,349</td>
+            <td>-</td>
+            <td>A100-80GB</td>
+            <td>-</td>
+            <td class="num" data-order="2023">2023</td>
+            <td>CC-BY-4.0</td>
+          </tr>
+          <tr>
+            <td><a href="mlperf_v4.0_llama2_70b_lora.html">mlperf_v4.0_llama2_70b_lora</a></td>
+            <td>MLPerf Training</td>
+            <td class="num" data-order="310">310</td>
+            <td class="num" data-order="310">310</td>
+            <td>llama2-70b</td>
+            <td>5 GPU models</td>
+            <td>lora</td>
+            <td class="num" data-order="2024">2024</td>
+            <td>Apache-2.0</td>
+          </tr>
+          <tr>
+            <td><a href="mlperf_v4.1_llama2_70b_lora.html">mlperf_v4.1_llama2_70b_lora</a></td>
+            <td>MLPerf Training</td>
+            <td class="num" data-order="300">300</td>
+            <td class="num" data-order="300">300</td>
+            <td>llama2-70b</td>
+            <td>3 GPU models</td>
+            <td>lora</td>
+            <td class="num" data-order="2024">2024</td>
+            <td>none stated in the repository</td>
+          </tr>
+          <tr>
+            <td><a href="mlperf_v5.0_llama2_70b_lora.html">mlperf_v5.0_llama2_70b_lora</a></td>
+            <td>MLPerf Training</td>
+            <td class="num" data-order="510">510</td>
+            <td class="num" data-order="509">509</td>
+            <td>llama2-70b</td>
+            <td>7 GPU models</td>
+            <td>lora</td>
+            <td class="num" data-order="2025">2025</td>
+            <td>Apache-2.0</td>
+          </tr>
+          <tr>
+            <td><a href="mlperf_v5.1_llama2_70b_lora.html">mlperf_v5.1_llama2_70b_lora</a></td>
+            <td>MLPerf Training</td>
+            <td class="num" data-order="630">630</td>
+            <td class="num" data-order="629">629</td>
+            <td>llama2-70b</td>
+            <td>10 GPU models</td>
+            <td>lora</td>
+            <td class="num" data-order="2025">2025</td>
+            <td>Apache-2.0</td>
+          </tr>
+          <tr>
+            <td><a href="mlperf_v6.0_llama2_70b_lora.html">mlperf_v6.0_llama2_70b_lora</a></td>
+            <td>MLPerf Training</td>
+            <td class="num" data-order="650">650</td>
+            <td class="num" data-order="650">650</td>
+            <td>llama2-70b</td>
+            <td>11 GPU models</td>
+            <td>lora</td>
+            <td class="num" data-order="2025">2025</td>
+            <td>Apache-2.0</td>
+          </tr>
+          <tr>
+            <td><a href="mlperf_v6.1_llama2_70b_lora.html">mlperf_v6.1_llama2_70b_lora</a></td>
+            <td>MLPerf Training</td>
+            <td class="num" data-order="580">580</td>
+            <td class="num" data-order="580">580</td>
+            <td>llama2-70b</td>
+            <td>10 GPU models</td>
+            <td>lora</td>
+            <td class="num" data-order="2025">2025</td>
+            <td>Apache-2.0</td>
+          </tr>
+          <tr>
+            <td><a href="power_trace.html">power_trace</a></td>
+            <td>LLM power trace</td>
+            <td class="num" data-order="251">251</td>
+            <td class="num" data-order="215">215</td>
+            <td>57 models</td>
+            <td>4 GPU models</td>
+            <td>qlora, lora, full</td>
+            <td class="num" data-order="2026">2026 &dagger;</td>
+            <td>CC-BY-4.0 (data), Apache-2.0 (code)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+</div>
+<div class="tab-pane" id="sources" role="tabpanel" aria-labelledby="sources-tab">
+    <p>Every trace keeps the licence of its source. The papers are also on the <a href="publications.html">publications</a> page.</p>
+    <div class="table-responsive">
+      <table class="table table-striped tg">
+        <thead>
+          <tr><th>Source</th><th>Kind</th><th class="wrap">Paper</th><th>Venue</th><th class="num">Traces</th><th>Licence</th><th>Original data</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Azure LLM Inference Trace 2023</td>
+            <td>inference</td>
+            <td class="wrap">Splitwise: Efficient Generative LLM Inference Using Phase Splitting</td>
+            <td class="wrap">ISCA 2024</td>
+            <td class="num">2</td>
+            <td class="wrap">CC-BY-4.0</td>
+            <td><a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md">repository</a></td>
+          </tr>
+          <tr>
+            <td>Azure LMM Inference Trace 2025</td>
+            <td>inference</td>
+            <td class="wrap">ModServe: Modality- and Stage-Aware Resource Disaggregation for Scalable Multimodal Model Serving</td>
+            <td class="wrap">SoCC 2025</td>
+            <td class="num">1</td>
+            <td class="wrap">CC-BY-4.0</td>
+            <td><a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLMMInferenceDataset2025.md">repository</a></td>
+          </tr>
+          <tr>
+            <td>GitHub Copilot Coding Agent Traces 2026</td>
+            <td>inference</td>
+            <td class="wrap">Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale</td>
+            <td class="wrap">arXiv preprint 2026</td>
+            <td class="num">1</td>
+            <td class="wrap">CC-BY-4.0</td>
+            <td><a href="https://github.com/Azure/AzurePublicDataset/blob/master/GitHubCopilotCodingAgentDataset2026.md">repository</a></td>
+          </tr>
+          <tr>
+            <td>Mooncake FAST&#39;25 traces (Moonshot AI, Kimi)</td>
+            <td>inference</td>
+            <td class="wrap">Mooncake: Trading More Storage for Less Computation - A KVCache-centric Architecture for Serving LLM Chatbot</td>
+            <td class="wrap">FAST 2025</td>
+            <td class="num">3</td>
+            <td class="wrap">Apache-2.0</td>
+            <td><a href="https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release">repository</a></td>
+          </tr>
+          <tr>
+            <td>Qwen-Bailian usage traces (Alibaba Cloud)</td>
+            <td>inference</td>
+            <td class="wrap">KVCache Cache in the Wild: Characterizing and Optimizing KVCache Cache at a Large Cloud Provider</td>
+            <td class="wrap">USENIX ATC 2025</td>
+            <td class="num">4</td>
+            <td class="wrap">Apache-2.0</td>
+            <td><a href="https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon">repository</a></td>
+          </tr>
+          <tr>
+            <td>ServeGen (Alibaba Cloud Model Studio)</td>
+            <td>inference</td>
+            <td class="wrap">ServeGen: Workload Characterization and Generation of Large Language Model Serving in Production (conversations); Batched in Back: Characterizing and Optimizing Offline LLM Inference in Production with ACDC (offline)</td>
+            <td class="wrap">NSDI 2026 (conversations); SOSP 2026 (offline)</td>
+            <td class="num">4</td>
+            <td class="wrap">Apache-2.0</td>
+            <td><a href="https://github.com/alibaba/ServeGen">repository</a></td>
+          </tr>
+          <tr>
+            <td>Swiss AI / DataSys LLM serving trace (ETH Zurich)</td>
+            <td>inference</td>
+            <td class="wrap">OpenTela: Unifying Decentralized Computing Resources for Heterogeneous LLM Serving</td>
+            <td class="wrap">OSDI 2026</td>
+            <td class="num">2</td>
+            <td class="wrap">unclear (&#39;other&#39;, no terms given): do not redistribute</td>
+            <td><a href="https://huggingface.co/datasets/eth-easl/swissai-serving-trace">repository</a></td>
+          </tr>
+          <tr>
+            <td>AcmeTrace</td>
+            <td>fine-tuning</td>
+            <td class="wrap">Characterization of Large Language Model Development in the Datacenter</td>
+            <td class="wrap">NSDI &#39;24</td>
+            <td class="num">2</td>
+            <td class="wrap">CC-BY-4.0</td>
+            <td><a href="https://github.com/InternLM/AcmeTrace">repository</a></td>
+          </tr>
+          <tr>
+            <td>MLPerf Training</td>
+            <td>fine-tuning</td>
+            <td class="wrap">MLPerf Training Benchmark</td>
+            <td class="wrap">MLSys 2020</td>
+            <td class="num">6</td>
+            <td class="wrap">Apache-2.0</td>
+            <td><a href="https://github.com/mlcommons">repository</a></td>
+          </tr>
+          <tr>
+            <td>LLM power trace</td>
+            <td>fine-tuning</td>
+            <td class="wrap">LLM-PowerTrace: A Dataset of Time-Resolved GPU Power Traces for AI Compute</td>
+            <td class="wrap">preprint, under submission</td>
+            <td class="num">1</td>
+            <td class="wrap">CC-BY-4.0 (data), Apache-2.0 (code)</td>
+            <td><a href="https://github.com/systems-power-review/AI-power-trace-explorer">repository</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+<script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
+<script src="static/traces.js"></script>
+</body>
+</html>

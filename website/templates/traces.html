@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% import "_sections.html" as sec with context %}
+{% block title %}LLM Trace Archive - Traces{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/jquery.dataTables.min.css" crossorigin="anonymous">
+{% endblock %}
+{% block content %}
+<div class="container-fluid page-container">
+  <h1 class="page-title">Traces</h1>
+  <p class="lead-small">{{ n_traces }} inference traces with one row per LLM request, and {{ n_ft }} fine-tuning traces with one row per job.</p>
+
+  {{ sec.nav([("inference", "Inference traces"), ("fine-tuning", "Fine-tuning traces"), ("sources", "Sources")]) }}
+  <div class="tab-content">
+  {% call sec.pane("inference", true) %}
+    <form id="trace-filters" class="form-row" onsubmit="return false" aria-label="Filters">
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-domain">Domain</label>
+        <select id="f-domain" class="form-control form-control-sm trace-filter" data-filter="domain">
+          <option value="">All domains</option>
+          {% for d in domains %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-source">Source</label>
+        <select id="f-source" class="form-control form-control-sm trace-filter" data-filter="source">
+          <option value="">All sources</option>
+          {% for s in sources %}<option value="{{ s.source_id }}">{{ s.source_id }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-licence">Licence</label>
+        <select id="f-licence" class="form-control form-control-sm trace-filter" data-filter="licence">
+          <option value="">All licences</option>
+          {% for l in traces | map(attribute="license_short") | unique | sort %}<option value="{{ l }}">{{ l }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2 mb-2">
+        <label for="f-column">Column with data</label>
+        <select id="f-column" class="form-control form-control-sm trace-filter" data-filter="column">
+          <option value="">Any column</option>
+          {% for c in columns if c not in ("trace_id", "request_index", "num_input_tokens", "num_output_tokens") %}
+          {% if traces | selectattr("with_data", "contains", c) | list %}<option value="{{ c }}">{{ c }}</option>{% endif %}
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-12 col-md-8 col-lg-4 mb-2">
+        <label for="trace-search">Search</label>
+        <input id="trace-search" type="search" class="form-control form-control-sm" placeholder="Trace, source, domain or licence">
+      </div>
+    </form>
+    <div class="btn-group btn-group-sm view-toggle" role="group" aria-label="View">
+      <button type="button" class="btn btn-outline-secondary active" data-view="table" aria-pressed="true">Table</button>
+      <button type="button" class="btn btn-outline-secondary" data-view="cards" aria-pressed="false">Cards</button>
+    </div>
+
+    <div id="table-view">
+      <div class="table-responsive">
+        <table id="traces" class="table table-striped" style="width:100%">
+          <thead>
+            <tr>
+              <th>TraceID</th><th>Domain</th><th class="num">Requests</th><th class="num">Sessions</th>
+              <th class="num">Median input</th><th class="num">Median output</th><th class="num">Duration</th>
+              <th class="num">Year</th><th>Licence</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for t in traces %}
+            <tr data-id="{{ t.trace_id }}" data-domain="{{ t.domain }}" data-source="{{ t.source_id }}"
+                data-licence="{{ t.license_short }}" data-columns="{{ t.with_data | join(' ') }}">
+              <td><a href="{{ t.slug }}.html">{{ t.trace_id }}</a></td>
+              <td>{{ t.domain }}</td>
+              <td class="num" data-order="{{ t.row_count }}">{{ t.row_count | fmt }}</td>
+              <td class="num" data-order="{{ t.sessions if t.sessions is not none else -1 }}">{{ t.sessions | fmt }}</td>
+              <td class="num" data-order="{{ t.median_input }}">{{ t.median_input | fmt }}</td>
+              <td class="num" data-order="{{ t.median_output }}">{{ t.median_output | fmt }}</td>
+              <td class="num" data-order="{{ t.duration_s if t.duration_s is not none else -1 }}"{% if t.duration_note %} title="{{ t.duration_note }}"{% endif %}>{{ t.duration_text or (t.duration_s | dur) }}{% if t.duration_note %} &Dagger;{% endif %}</td>
+              <td class="num" data-order="{{ t.year }}">{{ t.year }}{% if t.year_published %} &dagger;{% endif %}</td>
+              <td>{% if t.license_short == "unclear" %}<span class="badge badge-restricted" title="{{ t.source.license }}">unclear</span>{% else %}{{ t.license_short }}{% endif %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="cards-view" class="d-none">
+      <div class="row" id="trace-cards">
+        {% for t in traces %}
+        <div class="col-xl-3 col-lg-4 col-md-6 trace-card" data-id="{{ t.trace_id }}">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title"><a href="{{ t.slug }}.html">{{ t.trace_id }}</a></h5>
+              <h6 class="card-subtitle text-muted">{{ t.source.name }}</h6>
+              <p class="mt-2 mb-0">
+                <span class="badge badge-domain">{{ t.domain }}</span>
+                {% if t.license_short == "unclear" %}<span class="badge badge-restricted">licence unclear</span>{% else %}<span class="badge badge-licence">{{ t.license_short }}</span>{% endif %}
+                {% if t.hosted == "build" %}<span class="badge badge-licence">not hosted</span>{% endif %}
+              </p>
+              <dl>
+                <dt>Requests</dt><dd>{{ t.row_count | fmt }}</dd>
+                {% if t.sessions is filled %}<dt>Sessions</dt><dd>{{ t.sessions | fmt }}</dd>{% endif %}
+                {% if t.median_input is filled %}<dt>Median input</dt><dd>{{ t.median_input | fmt }} tokens</dd>{% endif %}
+                {% if t.median_output is filled %}<dt>Median output</dt><dd>{{ t.median_output | fmt }} tokens</dd>{% endif %}
+                {% set d = t.duration_text or (t.duration_s | dur) %}{% if d is filled %}<dt>Duration</dt><dd>{{ d }}</dd>{% endif %}
+                <dt>Year</dt><dd>{{ t.year }}{% if t.year_published %} &dagger;{% endif %}</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <p id="cards-empty" class="not-available d-none">No trace matches the filters.</p>
+    </div>
+
+    <p class="footnote mt-2">&dagger; Year of publication: the trace has no start time. &Dagger; The period that the trace description states; the parquet file is not hosted here.</p>
+    <p class="footnote">ServeGen {% for t in dropped %}{{ t.name }}{% if not loop.last %}{{ ", " if loop.revindex > 2 else " and " }}{% endif %}{% endfor %} are not listed. We dropped them because they miss core fields: none of their {{ dropped | sum(attribute="rows_read") | fmt }} rows has an output token count or a status. All removed data is listed on the <a href="about.html#removed">about page</a>.</p>
+  {% endcall %}
+  {% call sec.pane("fine-tuning") %}
+    <p>One row per job or run, in the nested format described on the <a href="format.html#fine-tuning">trace format</a> page.</p>
+    <div class="table-responsive">
+      <table id="ft-traces" class="table table-striped" style="width:100%">
+        <thead>
+          <tr>
+            <th>TraceID</th><th>Source</th><th class="num">Jobs</th><th class="num">Valid jobs</th><th>Models</th>
+            <th>GPU models</th><th>Methods</th><th class="num">Year</th><th>Licence</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for f in ft %}
+          <tr>
+            <td><a href="{{ f.slug }}.html">{{ f.name }}</a></td>
+            <td>{{ f.info.name }}</td>
+            <td class="num" data-order="{{ f.jobs }}">{{ f.jobs | fmt }}</td>
+            <td class="num" data-order="{{ f.valid }}">{{ f.valid | fmt }}</td>
+            <td>{% if f.models | length == 1 %}{{ f.models | first }}{% elif f.models %}{{ f.models | length }} models{% else %}-{% endif %}</td>
+            <td>{% if f.gpu_models | length <= 2 %}{{ f.gpu_models | join(", ") }}{% else %}{{ f.gpu_models | length }} GPU models{% endif %}</td>
+            <td>{{ f.methods | join(", ") if f.methods else "-" }}</td>
+            <td class="num" data-order="{{ f.year }}">{{ f.year }}{% if f.year_published %} &dagger;{% endif %}</td>
+            <td>{{ f.license }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endcall %}
+  {% call sec.pane("sources") %}
+    <p>Every trace keeps the licence of its source. The papers are also on the <a href="publications.html">publications</a> page.</p>
+    <div class="table-responsive">
+      <table class="table table-striped tg">
+        <thead>
+          <tr><th>Source</th><th>Kind</th><th class="wrap">Paper</th><th>Venue</th><th class="num">Traces</th><th>Licence</th><th>Original data</th></tr>
+        </thead>
+        <tbody>
+        {% for s in sources %}
+          {% set n = traces | selectattr("source_id", "equalto", s.source_id) | list | length %}
+          <tr>
+            <td>{{ s.name }}</td>
+            <td>inference</td>
+            <td class="wrap">{{ s.paper }}</td>
+            <td class="wrap">{{ s.venue }}</td>
+            <td class="num">{{ n }}</td>
+            <td class="wrap">{{ s.license }}</td>
+            <td><a href="{{ s.repository }}">repository</a></td>
+          </tr>
+        {% endfor %}
+        {% for key, info in texts.FT_SOURCES.items() %}
+          <tr>
+            <td>{{ info.name }}</td>
+            <td>fine-tuning</td>
+            <td class="wrap">{{ info.paper }}</td>
+            <td class="wrap">{{ info.venue }}</td>
+            <td class="num">{{ ft | selectattr("source_key", "equalto", key) | list | length }}</td>
+            <td class="wrap">{{ info.license }}</td>
+            <td><a href="{{ info.home }}">repository</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endcall %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
+<script src="static/traces.js"></script>
+{% endblock %}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="traces.html">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kavier.html">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="jumbotron main-jumbotron">
+  <div class="jumbotron-img" role="img" aria-label="Every hosted request as a dot: input tokens against output tokens"></div>
+  <div class="container landing-title-container text-center">
+    <h1 class="display-4 landing-title">LLM Trace Archive</h1>
+    <p class="lead">An open archive of LLM inference and fine-tuning traces, all in one format.</p>
+    <a class="btn btn-light btn-lg" href="traces.html" role="button">Browse the traces</a>
+  </div>
+</div>
+
+<div class="numbers-section">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-6 col-lg-3"><span class="number">17</span>inference traces from 7 sources</div>
+      <div class="col-6 col-lg-3"><span class="number">27,125,017</span>LLM requests</div>
+      <div class="col-6 col-lg-3"><span class="number">9</span>fine-tuning traces from 3 sources</div>
+      <div class="col-6 col-lg-3"><span class="number">70,210</span>fine-tuning jobs and runs</div>
+    </div>
+  </div>
+</div>
+
+<div class="container logos-row">
+  <h5 class="logo-type-heading text-center">Traces by</h5>
+  <div class="row justify-content-center source-names">
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md">Azure LLM Inference Trace 2023</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLMMInferenceDataset2025.md">Azure LMM Inference Trace 2025</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/Azure/AzurePublicDataset/blob/master/GitHubCopilotCodingAgentDataset2026.md">GitHub Copilot Coding Agent Traces 2026</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/kvcache-ai/Mooncake/tree/main/FAST25-release">Mooncake FAST&#39;25 traces (Moonshot AI, Kimi)</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/alibaba-edu/qwen-bailian-usagetraces-anon">Qwen-Bailian usage traces (Alibaba Cloud)</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/alibaba/ServeGen">ServeGen (Alibaba Cloud Model Studio)</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://huggingface.co/datasets/eth-easl/swissai-serving-trace">Swiss AI / DataSys LLM serving trace (ETH Zurich)</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/InternLM/AcmeTrace">AcmeTrace</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/mlcommons">MLPerf Training</a></div>
+    <div class="col-6 col-md-4 col-lg-3 text-center"><a href="https://github.com/systems-power-review/AI-power-trace-explorer">LLM power trace</a></div>
+  </div>
+  <h5 class="logo-type-heading text-center">Simulated with</h5>
+  <div class="row justify-content-center source-names">
+    <div class="col text-center"><a href="kavier.html">Kavier</a>, from <a href="https://github.com/atlarge-research/Kavier">atlarge-research/Kavier</a> with our model specs</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+</body>
+</html>

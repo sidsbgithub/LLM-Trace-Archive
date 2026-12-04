@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}LLM Trace Archive - About{% endblock %}
+{% block content %}
+<div class="container-fluid page-container">
+  <h1 class="page-title">The LLM Trace Archive</h1>
+  <p class="lead-small">The LLM Trace Archive is an open archive of LLM workload traces in one format: {{ n_traces }} inference traces with {{ n_requests | fmt }} requests from {{ n_sources }} sources, and {{ n_ft }} fine-tuning traces with {{ n_jobs | fmt }} jobs from {{ n_ft_sources }} sources.</p>
+
+  <h2>1. Motivation</h2>
+  <p>Each source publishes its traces in its own format, with its own columns, units and gaps. Comparing two traces, or running one in a simulator, first means writing a parser for each.</p>
+
+  <h2>2. Approach</h2>
+  <ul>
+    <li>One parquet file per inference trace, one row per request, in the <a href="format.html#inference">unified format</a> of {{ texts.COLUMNS | length }} columns. A column the source does not record stays empty.</li>
+    <li>One parquet file per fine-tuning trace, one row per job, with a required <code>workload</code> group and optional groups for the rest.</li>
+    <li>Metadata on every trace, source, model and GPU, in four JSON files.</li>
+    <li>The download, parser, analysis and conversion scripts are <a href="{{ texts.REPO }}">on GitHub</a>, so every file can be built again from the original data.</li>
+    <li>Every inference trace can be converted for the <a href="kavier.html">Kavier</a> simulator.</li>
+  </ul>
+
+  <h3>3. Contributing Traces</h3>
+  <p>Our bar for every trace: real traffic, published with a paper or by the operator, and, wherever the data allows, runnable in Kavier. We also wanted the set to cover different kinds of work. These candidates did not make it:</p>
+  <div class="table-responsive">
+    <table class="tg table">
+      <thead><tr><th>Candidate</th><th class="wrap">Why not</th></tr></thead>
+      <tbody>{% for name, why in rejected %}<tr><td>{{ name }}</td><td class="wrap">{{ why }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <p>Traces that meet the bar are welcome as an issue or a pull request on <a href="{{ texts.REPO }}">GitHub</a>, with a link to the data and its paper.</p>
+
+  <h3 id="removed">4. Removed Data</h3>
+  <p>The parsers count every row they drop, and the trace pages list them.</p>
+  {% if removed.whole %}
+  <h5>Whole traces</h5>
+  <p>We dropped these traces because they miss core fields.</p>
+  <div class="table-responsive">
+    <table class="tg table">
+      <thead><tr><th>Trace</th><th class="num">Rows</th><th class="wrap">Missing</th></tr></thead>
+      <tbody>{% for r in removed.whole %}<tr><td>{{ r.id }}</td><td class="num">{{ r.rows | fmt }}</td><td class="wrap">{{ r.reason }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% if removed.rows %}
+  <h5>Rows</h5>
+  <div class="table-responsive">
+    <table class="tg table">
+      <thead><tr><th>Trace</th><th class="num">Rows read</th><th class="num">Dropped</th><th class="num">Share</th><th class="wrap">Why</th></tr></thead>
+      <tbody>{% for r in removed.rows %}<tr><td><a href="{{ r.id.replace('/', '_') }}.html">{{ r.id }}</a></td><td class="num">{{ r.read | fmt }}</td><td class="num">{{ r.dropped | fmt }}</td><td class="num">{{ r.share | pct(2) }}</td><td class="wrap">{{ r.reason }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+  {% if removed.no_tokens %}
+  <h5>Requests without token counts</h5>
+  <p>These requests stay in the archive because they have a status, failed ones included, but <a href="{{ 'traces/inference/kavier_scripts/to_kavier.py' | blob }}">to_kavier.py</a> leaves them out of the Kavier input.</p>
+  <div class="table-responsive">
+    <table class="tg table">
+      <thead><tr><th>Trace</th><th class="num">Requests</th><th class="num">Without token counts</th><th class="num">Share</th><th class="wrap">Details</th></tr></thead>
+      <tbody>{% for r in removed.no_tokens %}<tr><td><a href="{{ r.page }}">{{ r.id }}</a></td><td class="num">{{ r.rows | fmt }}</td><td class="num">{{ r.n | fmt }}</td><td class="num">{{ r.share | pct }}</td><td class="wrap">{{ r.detail }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <h3>5. Support and Contact</h3>
+  <p>Questions and problems with a trace go to the <a href="{{ texts.REPO }}/issues">issues of the repository</a>.</p>
+
+  <h3>6. Team</h3>
+  <p>The archive is built by {{ texts.PEOPLE[:-1] | join(", ") }} and {{ texts.PEOPLE[-1] }}.</p>
+
+  <h4 class="mt-5">Sources</h4>
+  <p class="footnote">This site uses <a href="https://getbootstrap.com/docs/4.0/">Bootstrap</a>, <a href="https://jquery.com/">jQuery</a>, <a href="https://datatables.net/">DataTables</a>, <a href="https://fontawesome.com/v4/">Font Awesome</a> and the <a href="https://fonts.google.com/specimen/Oswald">Oswald</a> font. The pages are generated with <a href="https://jinja.palletsprojects.com/">Jinja2</a> and the graphs with <a href="https://matplotlib.org/">matplotlib</a>.</p>
+</div>
+{% endblock %}

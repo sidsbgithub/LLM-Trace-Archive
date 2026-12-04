@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}LLM Trace Archive - Publications{% endblock %}
+{% block content %}
+<div class="container-fluid page-container">
+  <h1 class="page-title">Publications</h1>
+  <p class="lead-small">The papers that published the traces of this archive. If you use a trace, please cite its paper.</p>
+
+  {% for year, items in years %}
+  <h3 class="mt-4">{{ year }}</h3>
+  {% for p in items %}
+  <div class="row publication-list-item">
+    <div class="col-12 col-md-9 col-lg-10">
+      <span class="publication-title">{{ p.title }}</span><br>
+      <span class="text-muted">{{ p.venue }}</span>
+      {% if p.traces %}
+      <br>Traces in this archive: <ul class="publication-traces">{% for t in p.traces %}<li><a href="{{ t.page }}">{{ t.id }}</a></li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 mt-2 mt-md-0">
+      {% if p.link %}<a class="publication-link pdf-download" href="{{ p.link }}">Paper</a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  {% endfor %}
+</div>
+{% endblock %}

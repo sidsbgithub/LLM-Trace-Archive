@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>LLM Trace Archive - servegen/offline-d</title>
+  <meta name="description" content="An open archive of LLM inference and fine-tuning traces in one format.">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Oswald">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<nav class="navbar fixed-top navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">LLM Trace Archive</a>
+    <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item active">
+          <a class="nav-link" href="traces.html" aria-current="page">Traces</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="format.html">Trace format</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="compare.html">Compare</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="kavier.html">Kavier</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="publications.html">Publications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid page-container">
+<div id="trace-details-div">
+  <div class="page-head">
+    <a class="btn btn-outline-primary btn-sm back-link" href="traces.html#inference" data-back="traces.html"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to traces</a>
+    <h1 class="page-title">servegen/offline-d</h1>
+    <p class="text-muted">ServeGen (Alibaba Cloud Model Studio) &middot; batch &middot; 49,986 requests</p>
+  </div>
+  <p>This page contains generic and detailed information about the <strong>servegen/offline-d</strong> trace.</p>
+
+  <ul class="nav nav-tabs section-tabs" role="tablist" aria-label="Sections">
+  <li class="nav-item"><a class="nav-link active" id="general-tab" data-toggle="tab" href="#general" role="tab" aria-controls="general" aria-selected="true">General information</a></li>
+  <li class="nav-item"><a class="nav-link" id="workload-tab" data-toggle="tab" href="#workload" role="tab" aria-controls="workload" aria-selected="false">Workload</a></li>
+  <li class="nav-item"><a class="nav-link" id="latency-tab" data-toggle="tab" href="#latency" role="tab" aria-controls="latency" aria-selected="false">Latency</a></li>
+  <li class="nav-item"><a class="nav-link" id="graphs-tab" data-toggle="tab" href="#graphs" role="tab" aria-controls="graphs" aria-selected="false">Graphs</a></li>
+  <li class="nav-item"><a class="nav-link" id="kavier-tab" data-toggle="tab" href="#kavier" role="tab" aria-controls="kavier" aria-selected="false">Kavier</a></li>
+</ul>
+
+  <div class="tab-content">
+<div class="tab-pane active" id="general" role="tabpanel" aria-labelledby="general-tab">
+    <h2>General trace information</h2>
+    <h5>Trace description</h5>
+    <p>One offline batch job: generation-heavy (short input, long output). Model and GPU are not disclosed.</p>
+    <h6>Source of this trace:</h6>
+    <ul>
+      <li>ServeGen (Alibaba Cloud Model Studio): <a href="https://github.com/alibaba/ServeGen">original data</a></li>
+      <li>Paper: ServeGen: Workload Characterization and Generation of Large Language Model Serving in Production (conversations), NSDI 2026 (conversations) (<a href="https://arxiv.org/abs/2505.09999">link</a>)</li>
+      <li>Paper: Batched in Back: Characterizing and Optimizing Offline LLM Inference in Production with ACDC (offline), SOSP 2026 (offline) (<a href="https://doi.org/10.1145/3830418.3843877">link</a>)</li>
+    </ul>
+
+    <h5>Download &amp; citing this trace</h5>
+    <p>The trace can be downloaded in the following format(s):</p>
+    <ul><li><a href="https://github.com/sidsbgithub/LLM-Trace-Archive/raw/main/traces/inference/parsed_data/servegen/offline-d.parquet" download>offline-d.parquet</a> (Parquet format, 0.4 MB, Apache-2.0)</li></ul>
+    <p>If you use this trace, please cite the papers above.</p>
+
+    <h5>Known issues</h5>
+    <ul><li>Batch job: the requests are submitted together, so there is no arrival time. request_index is the order in the submitted file.</li></ul>
+
+</div>
+<div class="tab-pane" id="workload" role="tabpanel" aria-labelledby="workload-tab">
+    <h4>Generic workload information</h4>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Trace id</th><th>Domain</th><th class="num">Requests</th><th class="num">Rows read</th><th class="num">Rows dropped</th></tr></thead>
+    <tbody><tr><td>servegen/offline-d</td><td>batch</td><td class="num">49,986</td><td class="num">49,986</td><td class="num">0</td></tr></tbody>
+  </table>
+</div>
+
+
+    <h4>Request statistics</h4>
+    <p>Distributions of the numeric columns, from the parquet file and the percentiles in traces.json.</p>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th></th><th>Unit</th><th class="num">Min</th><th class="num">25th percentile</th><th class="num">Mean</th><th class="num">Median</th><th class="num">75th percentile</th><th class="num">95th percentile</th><th class="num">99th percentile</th><th class="num">Max</th><th class="num">Standard deviation</th><th class="num">Coefficient of variation</th></tr></thead>
+    <tbody><tr><td>Input tokens</td><td>tokens</td><td class="num">32</td><td class="num">45</td><td class="num">96.38</td><td class="num">56</td><td class="num">66</td><td class="num">130</td><td class="num">1,264</td><td class="num">98,411</td><td class="num">537.8</td><td class="num">5.58</td></tr><tr><td>Output tokens</td><td>tokens</td><td class="num">3</td><td class="num">649</td><td class="num">1,819</td><td class="num">1,468</td><td class="num">2,574</td><td class="num">5,022</td><td class="num">6,144</td><td class="num">6,144</td><td class="num">1,491</td><td class="num">0.820</td></tr><tr><td>Latency</td><td>s</td><td class="num">0.360</td><td class="num">7.36</td><td class="num">28.89</td><td class="num">16.73</td><td class="num">37.08</td><td class="num">103.9</td><td class="num">152.0</td><td class="num">265.4</td><td class="num">32.72</td><td class="num">1.13</td></tr></tbody>
+  </table>
+</div>
+
+
+
+    <h4>Columns with data</h4>
+    <p>Share of the rows in which each column is filled; columns without data in this trace are left out.</p>
+    <div class="table-responsive">
+      <table class="fill" aria-label="Share of rows with a value, per column">
+        <thead><tr><th class="rot"><div>trace_id</div></th><th class="rot"><div>request_index</div></th><th class="rot"><div>latency_s</div></th><th class="rot"><div>num_input_tokens</div></th><th class="rot"><div>num_output_tokens</div></th><th class="rot"><div>input_type</div></th></tr></thead>
+        <tbody><tr><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="trace_id: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="request_index: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="latency_s: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="num_input_tokens: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="num_output_tokens: 100.0%"></td><td class="cell" style="background:rgba(2,128,201,1.00);color:#fff" title="input_type: 100.0%"></td></tr></tbody>
+      </table>
+    </div>
+    <p class="footnote fill-legend">Filled in<span style="background:rgba(2,128,201,1.00);color:#fff"></span>every row,<span style="background:rgba(2,128,201,0.57);color:#222"></span>part of the rows (the number is the percentage).</p>
+
+    <h4>Token share</h4>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th class="num">Input tokens</th><th class="num">Output tokens</th><th class="num">Input share</th><th class="num">Output share</th><th class="num">Median input share per request</th><th class="num">Requests with more output than input</th></tr></thead>
+        <tbody><tr><td class="num">4,817,900</td><td class="num">90,902,600</td><td class="num">5.0%</td><td class="num">95.0%</td><td class="num">4.1%</td><td class="num">95.5%</td></tr></tbody>
+      </table>
+    </div>
+
+</div>
+<div class="tab-pane" id="latency" role="tabpanel" aria-labelledby="latency-tab">
+    <h4>Causes of latency</h4>
+    <p>How much of the differences in latency between requests goes along with each token count (R² of a regression on ranks, split between the two). It is a correlation, not a measurement of the prefill and decode times.</p>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Requests used</th><th class="num">Requests</th><th class="num">Median latency (s)</th><th class="num">90th percentile (s)</th><th>Main cause</th><th class="num">Explained by input</th><th class="num">Explained by output</th><th class="num">Not explained</th><th class="num">Long vs short input</th><th class="num">Long vs short output</th></tr></thead>
+    <tbody><tr><td>all with a latency</td><td class="num">49,986</td><td class="num">16.73</td><td class="num">72.66</td><td>output</td><td class="num">2.9%</td><td class="num">58.1%</td><td class="num">39.0%</td><td class="num">1.04x</td><td class="num">15.73x</td></tr></tbody>
+  </table>
+</div>
+
+    <h6>The slowest 10% of the requests compared with the others (median tokens)</h6>
+    <div class="table-responsive">
+  <table class="tg table">
+    <thead><tr><th>Requests used</th><th class="num">Input, slowest 10%</th><th class="num">Input, others</th><th class="num">Output, slowest 10%</th><th class="num">Output, others</th></tr></thead>
+    <tbody><tr><td>all with a latency</td><td class="num">63</td><td class="num">55</td><td class="num">3,926</td><td class="num">1,294</td></tr></tbody>
+  </table>
+</div>
+
+
+</div>
+<div class="tab-pane" id="graphs" role="tabpanel" aria-labelledby="graphs-tab">
+    <h2>Detailed request statistics</h2>
+    <p>The distributions of the requests of the trace, drawn from its parquet file.</p>
+    <div class="container-fluid px-0">
+      <div class="row">
+        <div class="col-12 col-lg-6 graph">
+          <h4>Input tokens CDF</h4>
+          <p>The figure below shows the CDF of the prompt size, history included. The horizontal axis depicts the number of input tokens, the vertical axis the share of requests.</p>
+          <img src="graphs/servegen_offline-d/input_cdf.png" alt="Input tokens CDF for the servegen/offline-d trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Output tokens CDF</h4>
+          <p>The figure below shows the CDF of the answer size. The horizontal axis depicts the number of output tokens, the vertical axis the share of requests.</p>
+          <img src="graphs/servegen_offline-d/output_cdf.png" alt="Output tokens CDF for the servegen/offline-d trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Input and output tokens</h4>
+          <p>Each cell counts the requests with that combination of input and output tokens. Both axes are logarithmic; requests with 0 tokens are drawn at 1.</p>
+          <img src="graphs/servegen_offline-d/tokens.png" alt="Input and output tokens for the servegen/offline-d trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Request latency CDF</h4>
+          <p>The figure below shows the CDF of the end-to-end latency. The horizontal axis depicts the latency in seconds, the vertical axis the share of requests.</p>
+          <img src="graphs/servegen_offline-d/latency_cdf.png" alt="Request latency CDF for the servegen/offline-d trace." loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6 graph">
+          <h4>Request types</h4>
+          <p>The figure below shows how many requests the source logged with each request type.</p>
+          <img src="graphs/servegen_offline-d/types.png" alt="Request types for the servegen/offline-d trace." loading="lazy">
+        </div>
+      </div>
+    </div>
+
+</div>
+<div class="tab-pane" id="kavier" role="tabpanel" aria-labelledby="kavier-tab">
+    <h2>Simulating this trace with Kavier</h2>
+    <p><a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/kavier_scripts/to_kavier.py">to_kavier.py</a> writes 49,986 of the 49,986 requests to <code>kavier_data/servegen/offline-d.parquet</code>, with these columns:</p>
+    <p class="cols-badges"><span class="badge">num_input_tokens</span><span class="badge">num_output_tokens</span></p>
+    <pre class="code">kavier inference --trace ../kavier_data/servegen/offline-d.parquet --llm llama3-8b --gpu A100-80GB</pre>
+    <p class="footnote">The trace does not name its model, so the command uses the model of the example in <a href="https://github.com/sidsbgithub/LLM-Trace-Archive/blob/main/traces/inference/README.md">traces/inference/README.md</a>; the <a href="kavier.html#models">Kavier page</a> lists the others.</p>
+
+</div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col">
+        <p>If you use a trace from this archive, please cite the paper of its source, listed on <u><a href="publications.html">our publications page</a></u> and on the page of the trace.</p>
+      </div>
+    </div>
+    <div class="row">
+      <h3 class="col">Contact</h3>
+    </div>
+    <div class="row">
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12">
+        <p><i class="fa fa-github" aria-hidden="true"></i>&nbsp; <a href="https://github.com/sidsbgithub/LLM-Trace-Archive">github.com/sidsbgithub/LLM-Trace-Archive</a></p>
+      </div>
+      <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 col-12 text-right">
+        <a href="https://github.com/sidsbgithub/LLM-Trace-Archive" aria-label="The LLM Trace Archive on GitHub"><i class="fa fa-github fa-3x" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        <p class="team">Team: Siddhant, Daniele Marchetilli and Arish Rahil Shah.</p>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>&copy; Copyright 2026 LLM Trace Archive. Built 2026-12-04.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="static/sections.js"></script>
+<script src="static/trace.js"></script>
+</body>
+</html>

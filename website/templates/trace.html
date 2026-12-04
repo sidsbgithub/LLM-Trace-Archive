@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% import "_sections.html" as sec with context %}
+{% block title %}LLM Trace Archive - {{ t.trace_id }}{% endblock %}
+{% block content %}
+<div class="container-fluid page-container">
+<div id="trace-details-div">
+  <div class="page-head">
+    <a class="btn btn-outline-primary btn-sm back-link" href="traces.html#inference" data-back="traces.html"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back to traces</a>
+    <h1 class="page-title">{{ t.trace_id }}</h1>
+    <p class="text-muted">{{ t.source.name }} &middot; {{ t.domain }} &middot; {{ t.row_count | fmt }} requests</p>
+  </div>
+  <p>This page contains generic and detailed information about the <strong>{{ t.trace_id }}</strong> trace.</p>
+
+  {{ sec.nav([("general", "General information"), ("workload", "Workload"), ("failures", "Failures", an.failures),
+              ("latency", "Latency", an.latency), ("kv-cache", "KV cache", an.kv_observed or an.kv_size),
+              ("graphs", "Graphs", t.graphs), ("kavier", "Kavier")]) }}
+  <div class="tab-content">
+  {% call sec.pane("general", true) %}
+    <h2>General trace information</h2>
+    <h5>Trace description</h5>
+    <p>{{ t.description }}</p>
+    {% set papers = t.source.paper.split("; ") %}
+    <h6>Source of this trace:</h6>
+    <ul>
+      <li>{{ t.source.name }}: <a href="{{ t.source.repository }}">original data</a></li>
+      {% for p in papers %}
+      <li>Paper: {{ p }}, {{ t.source.venue.split("; ")[loop.index0] if t.source.venue.split("; ") | length > loop.index0 else t.source.venue }}{% set links = t.source.link.split("; ") %} (<a href="{{ (links[loop.index0] if links | length > loop.index0 else links[0]).split(' (')[0] }}">link</a>)</li>
+      {% endfor %}
+    </ul>
+
+    <h5>Download &amp; citing this trace</h5>
+    {% if t.download %}
+    <p>The trace can be downloaded in the following format(s):</p>
+    <ul><li><a href="{{ t.download }}" download>{{ t.file.split("/")[-1] }}</a> (Parquet format, {{ t.size_bytes | size }}, {{ t.source.license }})</li></ul>
+    {% else %}
+    <p>{{ t.hosted_note }} Licence: {{ t.source.license }}.</p>
+    <ul>
+      <li>Download script: <a href="{{ ('traces/inference/download_scripts/download_' ~ t.source_id.replace('-', '_') ~ '.py') | blob }}">download_{{ t.source_id.replace('-', '_') }}.py</a></li>
+      <li>Parser script: <a href="{{ ('traces/inference/parser_scripts/parse_' ~ t.source_id.replace('-', '_') ~ '.py') | blob }}">parse_{{ t.source_id.replace('-', '_') }}.py</a></li>
+    </ul>
+    {% endif %}
+    <p>If you use this trace, please cite the {{ "papers" if papers | length > 1 else "paper" }} above.</p>
+
+    {% if t.known_issues %}
+    <h5>Known issues</h5>
+    <ul>{% for issue in t.known_issues %}<li>{{ issue }}</li>{% endfor %}</ul>
+    {% endif %}
+  {% endcall %}
+  {% call sec.pane("workload") %}
+    <h4>Generic workload information</h4>
+    {{ sec.info_table([("Trace id", t.trace_id, false), ("Domain", t.domain, false), ("Requests", t.row_count | fmt, true),
+        ("Sessions", t.sessions | fmt, true), ("Duration", t.duration_text or (t.duration_s | dur), true),
+        ("Start (UTC)", t.start_time_utc, false), ("Model", t.model_id or ("per request" if t.column_fill.model_id else none), false),
+        ("GPU", t.gpu_id, false), ("Rows read", t.rows_read | fmt, true), ("Rows dropped", (t.rows_dropped.values() | sum) | fmt, true)]) }}
+    {% for reason, n in t.rows_dropped.items() %}<p class="footnote">Dropped: {{ n | fmt }} rows, {{ reason }}.</p>{% endfor %}
+    {% if t.duration_note %}<p class="footnote">Duration: {{ t.duration_note }}</p>{% endif %}
+
+    <h4>Request statistics</h4>
+    {% if t.local %}
+    <p>Distributions of the numeric columns, from the parquet file and the percentiles in traces.json.</p>
+    {% else %}
+    <p>Percentiles from traces.json and medians from the analysis, as the parquet file is not hosted here.</p>
+    {% endif %}
+    {{ sec.stats(t.stats) }}
+
+    <h4>Columns with data</h4>
+    <p>Share of the rows in which each column is filled; columns without data in this trace are left out.</p>
+    <div class="table-responsive">
+      <table class="fill" aria-label="Share of rows with a value, per column">
+        <thead><tr>{% for c, share in t.fill_sorted if share > 0 %}<th class="rot"><div>{{ c }}</div></th>{% endfor %}</tr></thead>
+        <tbody><tr>{% for c, share in t.fill_sorted if share > 0 %}<td class="cell" style="{{ share | fill_style }}" title="{{ c }}: {{ share | pct }}">{{ share | share_label }}</td>{% endfor %}</tr></tbody>
+      </table>
+    </div>
+    <p class="footnote fill-legend">Filled in<span style="{{ 1 | fill_style }}"></span>every row,<span style="{{ 0.5 | fill_style }}"></span>part of the rows (the number is the percentage).</p>
+
+    {% set ts = an.token_share %}
+    {% if ts %}
+    <h4>Token share</h4>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th class="num">Input tokens</th><th class="num">Output tokens</th><th class="num">Input share</th><th class="num">Output share</th><th class="num">Median input share per request</th><th class="num">Requests with more output than input</th></tr></thead>
+        <tbody><tr><td class="num">{{ ts.input_tokens | fmt }}</td><td class="num">{{ ts.output_tokens | fmt }}</td><td class="num">{{ ts.input_share | pct }}</td><td class="num">{{ ts.output_share | pct }}</td><td class="num">{{ ts.median_request_input_share | pct }}</td><td class="num">{{ ts.requests_with_more_output_than_input | pct }}</td></tr></tbody>
+      </table>
+    </div>
+    {% endif %}
+  {% endcall %}
+  {% if an.failures %}
+  {% call sec.pane("failures") %}
+    <h4>Request status and failures</h4>
+    {% set fl = an.failures %}
+    <p><code>error</code>: the request failed. <code>cancelled</code>: the user stopped it; it does not count as an error. {% if t.status_mapping %}Raw values: {% for raw, st in t.status_mapping.items() %}{{ raw }} is {{ st }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %}</p>
+    <div class="table-responsive">
+      <table class="tg table">
+        <thead><tr><th>Status</th><th class="num">Requests</th><th class="num">Share</th><th class="num">Median latency (s)</th><th class="num">Without token counts</th></tr></thead>
+        <tbody>
+        {% for st in ["ok", "error", "cancelled", "unknown"] %}
+          {% if fl[st ~ "_requests"] %}
+          <tr><td>{{ st }}</td><td class="num">{{ fl[st ~ "_requests"] | fmt }}</td><td class="num">{{ fl[st ~ "_share"] | pct(2) }}</td><td class="num">{{ fl[st ~ "_latency_median_s"] | fmt }}</td><td class="num">{{ fl[st ~ "_without_token_counts"] | pct }}</td></tr>
+          {% endif %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if an.fail_initiator %}
+    <h6>By initiator</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Initiator</th><th class="num">Requests</th><th class="num">Errors</th><th class="num">Cancelled</th><th class="num">Error rate</th><th class="num">Cancelled rate</th><th class="num">Share of all errors</th></tr></thead>
+      <tbody>{% for r in an.fail_initiator %}<tr><td>{{ r.initiator }}</td><td class="num">{{ r.requests | fmt }}</td><td class="num">{{ r.errors | fmt }}</td><td class="num">{{ r.cancelled | fmt }}</td><td class="num">{{ r.error_rate | pct(2) }}</td><td class="num">{{ r.cancelled_rate | pct(2) }}</td><td class="num">{{ r.share_of_all_errors | pct }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% endif %}
+    {% if an.fail_session %}{% set fs = an.fail_session %}
+    <h6>By session</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">Sessions</th><th class="num">Sessions with an error</th><th class="num">Errors per affected session (median)</th><th class="num">Sessions with only errors</th><th class="num">Errors in the worst 1% of sessions</th></tr></thead>
+      <tbody><tr><td class="num">{{ fs.sessions | fmt }}</td><td class="num">{{ fs.sessions_with_error | pct }}</td><td class="num">{{ fs.errors_per_affected_session_median | fmt }}</td><td class="num">{{ fs.sessions_only_errors | pct }}</td><td class="num">{{ fs.errors_in_worst_1pct_of_sessions | pct }}</td></tr></tbody>
+    </table></div>
+    {% endif %}
+    {% if an.fail_models %}
+    <h6>By model ({{ an.fail_models | length }} with the most requests, of {{ an.fail_models_total }})</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Model</th><th class="num">Requests</th><th class="num">Errors</th><th class="num">Cancelled</th><th class="num">Error rate</th><th class="num">Share of all errors</th></tr></thead>
+      <tbody>{% for r in an.fail_models %}<tr><td>{{ r.model_id }}</td><td class="num">{{ r.requests | fmt }}</td><td class="num">{{ r.errors | fmt }}</td><td class="num">{{ r.cancelled | fmt }}</td><td class="num">{{ r.error_rate | pct(2) }}</td><td class="num">{{ r.share_of_all_errors | pct }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% endif %}
+  {% endcall %}
+  {% endif %}
+  {% if an.latency %}
+  {% call sec.pane("latency") %}
+    <h4>Causes of latency</h4>
+    <p>How much of the differences in latency between requests goes along with each token count (R² of a regression on ranks, split between the two). It is a correlation, not a measurement of the prefill and decode times.</p>
+    {{ sec.data_table(an.latency, [("variant", "Requests used", "text", "all with a latency"), ("requests", "Requests", "num"),
+        ("latency_median_s", "Median latency (s)", "num"), ("latency_p90_s", "90th percentile (s)", "num"), ("main_cause", "Main cause", "text"),
+        ("explained_by_input", "Explained by input", "pct"), ("explained_by_output", "Explained by output", "pct"),
+        ("not_explained", "Not explained", "pct"), ("long_vs_short_input", "Long vs short input", "x"),
+        ("long_vs_short_output", "Long vs short output", "x")]) }}
+    <h6>The slowest 10% of the requests compared with the others (median tokens)</h6>
+    {{ sec.data_table(an.latency, [("variant", "Requests used", "text", "all with a latency"),
+        ("slowest_10pct_input_median", "Input, slowest 10%", "num"), ("others_input_median", "Input, others", "num"),
+        ("slowest_10pct_output_median", "Output, slowest 10%", "num"), ("others_output_median", "Output, others", "num")]) }}
+  {% endcall %}
+  {% endif %}
+  {% if an.kv_observed or an.kv_size %}
+  {% call sec.pane("kv-cache") %}
+    <h4>KV cache hits</h4>
+    {% if an.kv_observed %}
+    <p>Input tokens that the provider served from its prefix cache, as the trace logs them.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Requests</th><th class="num">Count</th><th class="num">Cached input tokens</th><th class="num">Requests with a hit</th><th class="num">Median share cached per request</th><th class="num">Median cached tokens</th></tr></thead>
+      <tbody>{% for r in an.kv_observed %}<tr><td>{{ r.group }}</td><td class="num">{{ r.requests | fmt }}</td><td class="num">{{ r.token_hit_ratio | pct }}</td><td class="num">{{ r.requests_with_hit | pct }}</td><td class="num">{{ r.request_hit_share_median | pct }}</td><td class="num">{{ r.cached_tokens_median | fmt }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% elif an.kv_size %}
+    <p>A simulated prefix cache: the requests go one after the other to one cache that starts empty. Share of the prompt tokens found in the cache, by cache size (tokens) and eviction policy.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">Cache size (tokens)</th><th class="num">LRU</th><th class="num">LFU</th><th class="num">FIFO</th><th class="num">optimal</th></tr></thead>
+      <tbody>{% for r in an.kv_size %}<tr><td class="num">{{ r.limit | fmt }}</td><td class="num">{{ r.LRU | pct }}</td><td class="num">{{ r.LFU | pct }}</td><td class="num">{{ r.FIFO | pct }}</td><td class="num">{{ r.optimal | pct }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% if an.kv_ttl %}
+    <h6>No size limit, but a block leaves after a time to live</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">60 s</th><th class="num">300 s</th><th class="num">900 s</th><th class="num">1,800 s</th><th class="num">3,600 s</th><th class="num">unlimited</th></tr></thead>
+      <tbody><tr>{% for k in ["ttl_60s", "ttl_300s", "ttl_900s", "ttl_1800s", "ttl_3600s", "unlimited"] %}<td class="num">{{ an.kv_ttl[k] | pct }}</td>{% endfor %}</tr></tbody>
+    </table></div>
+    {% endif %}
+    {% if an.kv_unlimited %}{% set u = an.kv_unlimited %}
+    <h6>Unlimited cache</h6>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th class="num">Cached prompt tokens</th><th class="num">Requests with a hit</th><th class="num">Median share cached per request</th><th class="num">Distinct prompt tokens</th>{% if u.same_session_token_hit_ratio is not none %}<th class="num">Hits within the same session</th>{% endif %}</tr></thead>
+      <tbody><tr><td class="num">{{ u.token_hit_ratio | pct }}</td><td class="num">{{ u.requests_with_hit | pct }}</td><td class="num">{{ u.request_hit_share_median | pct }}</td><td class="num">{{ u.distinct_prompt_tokens | fmt }}</td>{% if u.same_session_token_hit_ratio is not none %}<td class="num">{{ u.same_session_token_hit_ratio | pct }}</td>{% endif %}</tr></tbody>
+    </table></div>
+    {% endif %}
+    {% endif %}
+  {% endcall %}
+  {% endif %}
+  {% if t.graphs %}
+  {% call sec.pane("graphs") %}
+    <h2>Detailed request statistics</h2>
+    <p>The distributions of the requests of the trace, drawn from its parquet file.</p>
+    <div class="container-fluid px-0">
+      <div class="row">
+        {% for gr in t.graphs %}
+        <div class="col-12 {{ 'col-xl-12' if gr.wide else 'col-lg-6' }} graph{{ ' wide' if gr.wide }}">
+          <h4>{{ gr.title }}</h4>
+          <p>{{ gr.text }}</p>
+          <img src="{{ gr.file }}" alt="{{ gr.alt }}" loading="lazy">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endcall %}
+  {% endif %}
+  {% call sec.pane("kavier") %}
+    <h2>Simulating this trace with Kavier</h2>
+    <p><a href="{{ 'traces/inference/kavier_scripts/to_kavier.py' | blob }}">to_kavier.py</a> writes {% if t.kavier_rows is defined %}{{ t.kavier_rows | fmt }} of the {{ t.row_count | fmt }} requests{% else %}the requests that have both token counts{% endif %} to <code>kavier_data/{{ t.file }}</code>, with these columns:</p>
+    <p class="cols-badges">{% for c in t.kavier_cols %}<span class="badge">{{ c }}</span>{% endfor %}</p>
+    {% for note in t.kavier_notes %}<p class="footnote">{{ note }}</p>{% endfor %}
+    <pre class="code">kavier inference --trace ../kavier_data/{{ t.file }} --llm {{ t.kavier_llm or "llama3-8b" }} --gpu A100-80GB</pre>
+    <p class="footnote">{% if t.kavier_llm %}The trace was served by {{ t.model_id }}; its spec is <code>{{ t.kavier_llm }}</code> in our fork of Kavier.{% else %}The trace does not name its model, so the command uses the model of the example in <a href="{{ 'traces/inference/README.md' | blob }}">traces/inference/README.md</a>; the <a href="kavier.html#models">Kavier page</a> lists the others.{% endif %}</p>
+    {% if t.kavier_runs %}
+    <h4>Runs of this trace</h4>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Model</th><th>GPU</th><th class="num">Prefill (s)</th><th class="num">Decode (s)</th><th class="num">Total (h)</th><th class="num">p95 latency (s)</th><th>Cache hits</th></tr></thead>
+      <tbody>{% for r in t.kavier_runs %}<tr><td>{{ r.llm }}</td><td>{{ r.gpu }}</td><td class="num">{{ r.prefill_s | fmt }}</td><td class="num">{{ r.decode_s | fmt }}</td><td class="num">{{ (r.total_s / 3600) | fmt }}</td><td class="num">{{ (r.p95_ms / 1000) | fmt }}</td><td>{{ r.hit_ratio }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% endif %}
+    {% if t.splitwise %}
+    <h4>Splitwise scenario</h4>
+    <p>Llama 2 70B on an A100 and an H100: the best GPU per phase for this trace (2 of 3 criteria: time, energy, cost). Details on the <a href="kavier.html#splitwise">Kavier page</a>.</p>
+    <div class="table-responsive"><table class="tg table">
+      <thead><tr><th>Phase</th><th class="num">ms per token, A100</th><th class="num">H100</th><th>Faster</th><th>Less energy</th><th>Cheaper</th><th>Best</th></tr></thead>
+      <tbody>{% for r in t.splitwise %}<tr><td>{{ r.phase }}</td><td class="num">{{ r.time_a100 | fmt }}</td><td class="num">{{ r.time_h100 | fmt }}</td><td>{{ r.time_best }}</td><td>{{ r.energy_best }}</td><td>{{ r.cost_best }}</td><td><strong>{{ r.best }}</strong></td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% endif %}
+  {% endcall %}
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="static/trace.js"></script>
+{% endblock %}

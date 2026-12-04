@@ -1,0 +1,140 @@
+{
+ "archive": "https://github.com/Azure/AzurePublicDataset/releases/download/ghcp-coding-agent-2026/date.2026-06-01.tar.gz",
+ "bytes_read": 5242880,
+ "member": "date=2026-06-01/shard-0000.jsonl.gz",
+ "line": 2,
+ "turn_index": 0,
+ "call_index": 0,
+ "calls_in_turn": 31,
+ "turns_in_session": 1,
+ "raw": {
+  "session_id": "2ec164ce09dec431df8162233e0b1102",
+  "date": "2026-06-01",
+  "turns": [
+   {
+    "turn_id": "5ee2bb4fb7ef37d5f3202afeb66fea85",
+    "llm_calls": [
+     {
+      "message_id": "f8a38f2f53dcdb2f3097580b9831a467",
+      "timestamp": "2026-06-01T19:57:30.000000000Z",
+      "duration_ms": 8894.5118,
+      "initiator_type": "user",
+      "model": "Model D",
+      "result": "Success",
+      "status_code": "OK",
+      "tokens": {
+       "total": 9333,
+       "prompt": 8970,
+       "completion": 363,
+       "cached": 8701,
+       "cached_pct": 97.00111482720179
+      },
+      "message_metadata": [
+       {
+        "type": "System",
+        "role": "system",
+        "sequenceId": 0,
+        "token_len": 7797
+       },
+       {
+        "type": "RepositoryWideCustomInstructions",
+        "role": "system",
+        "sequenceId": 1,
+        "token_len": 483
+       },
+       {
+        "type": "Context",
+        "role": "user",
+        "sequenceId": 2,
+        "token_len": 195
+       },
+       {
+        "type": "IdeState",
+        "role": "user",
+        "sequenceId": 3,
+        "token_len": 407
+       },
+       {
+        "type": "UserMessage",
+        "role": "user",
+        "sequenceId": 4,
+        "token_len": 88
+       }
+      ]
+     }
+    ],
+    "tool_batches": "..."
+   }
+  ]
+ },
+ "message_token_sum": 8970,
+ "unified": {
+  "trace_id": "ghcp-2026/coding-agent",
+  "request_index": null,
+  "num_input_tokens": 8970,
+  "num_output_tokens": 363,
+  "arrival_s": 71850.0,
+  "gpu_id": null,
+  "model_id": "ghcp-2026/Model D",
+  "session_id": 1,
+  "turn_id": 0,
+  "parent_request_index": null,
+  "call_id": 0,
+  "initiator": "user",
+  "num_cached_tokens": 8701,
+  "status": "ok",
+  "image_count": null,
+  "hashed_input": null,
+  "hashed_output": null,
+  "input_text": null,
+  "latency_s": 8.8945118,
+  "max_tokens": null,
+  "input_type": null
+ },
+ "kavier_input": {
+  "num_input_tokens": 8970,
+  "num_output_tokens": 363,
+  "session_id": 1
+ },
+ "kavier": {
+  "command": "kavier inference --trace kavier_input.parquet --llm qwen3-32b --gpu A100-80GB",
+  "llm": "qwen3-32b",
+  "gpu": "A100-80GB",
+  "summary": "----------------------------------------------\n              SIMULATION SUMMARY              \n----------------------------------------------\nGPU                         | A100-80GB\nModel                       | qwen3-32b\nExport rate (s)             | 0.1\nKV cache enabled            | True\nPrefix cache                | prefill | >=1024t | session\nPrefill time                |       6.3s (  0.00 h)\nDecode time                 |      20.5s (  0.01 h)\nTotal time                  |      26.8 s  (  0.01 h)\np95 latency                 |    26,822 ms\nCache hit ratio             |     0.00%\nLRU evictions               |         0\n----------------------------------------------",
+  "log": [
+   "No 'input_tokens' column; prefix cache not used.",
+   "No 'output_tokens' column; skipping output token lists.",
+   "Found 1 unique sessions in the trace."
+  ],
+  "tasks": [
+   {
+    "id": 0,
+    "submission_time": "2026-01-01 00:00:00",
+    "duration": 26822,
+    "cpu_count": 1,
+    "cpu_capacity": 1000.0,
+    "mem_capacity": 81920,
+    "gpu_count": 1,
+    "gpu_capacity": 9745920.0,
+    "total_tokens": 9333
+   }
+  ],
+  "fragments": {
+   "rows": 268,
+   "duration_s": [
+    0.1,
+    0.122
+   ],
+   "gpu_usage": [
+    {
+     "gpu_usage": 4872960.0,
+     "fragments": 3
+    },
+    {
+     "gpu_usage": 9258624.0,
+     "fragments": 265
+    }
+   ]
+  }
+ }
+}

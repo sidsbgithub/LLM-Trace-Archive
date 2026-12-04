@@ -37,6 +37,7 @@ MODEL_MAP = {
     "Qwen/Qwen3-8B": "qwen3-8b",
     "Qwen/Qwen3-30B-A3B": "qwen3-30b-a3b",
     "meta-llama/Llama-2-70b-chat-hf": "llama2-70b",
+    "meta-llama/Llama-2-13b-chat-hf": "Llama-2-13B",
     "meta-llama/Meta-Llama-3-8B-Instruct": "llama3-8b",
     "meta-llama/Meta-Llama-3-70B-Instruct": "llama3-70b",
     "meta-llama/Llama-3.1-8B-Instruct": "llama3.1-8b",

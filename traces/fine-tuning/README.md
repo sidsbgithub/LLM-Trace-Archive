@@ -30,6 +30,100 @@ The fields are grouped into nested objects. The `workload` group uses Kavier's t
 | `energy` | no | `gpu_power_watts`, `energy_wh`, `mean`/`p95`/`p99`/`max_total_power_w`, `ramp_*`, `num_samples`, `num_gpus_observed`, `sampling_interval_*` |
 | `benchmark` | no | `company`, `system_name`, `log_file`, `final_eval_accuracy`, `num_evals`, `samples_count_at_stop` |
 
+The class diagram below shows every field with its type. `1` marks a required group and `0..1` an optional one.
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Job {
+        +string source
+        +string trace
+        +string job_id
+        +bool is_valid
+    }
+
+    class Workload {
+        +string model_name
+        +string method
+        +string gpu_model
+        +int tokens_per_sample
+        +int batch_size
+        +int number_gpus
+        +int number_nodes
+        +int total_gpus
+    }
+
+    class Training {
+        +string workload_type
+        +int global_batch_size
+        +int grad_accum_steps
+        +string parallelism
+        +string precision
+        +string compute_dtype
+        +int quantization_bits
+        +string model_family
+        +float checkpoint_interval
+    }
+
+    class Scheduling {
+        +string user
+        +string type
+        +int cpu_num
+        +float mem_per_pod_GB
+        +float shared_mem_per_pod
+        +timestamp submit_time
+        +float queue_time
+    }
+
+    class Execution {
+        +string run_id
+        +string state
+        +timestamp start_time
+        +timestamp end_time
+        +timestamp fail_time
+        +timestamp stop_time
+        +float train_runtime
+        +float init_time_s
+        +float gpu_time
+        +float duration_declared_min
+    }
+
+    class Energy {
+        +float gpu_power_watts
+        +float energy_wh
+        +float mean_total_power_w
+        +float p95_total_power_w
+        +float p99_total_power_w
+        +float max_total_power_w
+        +float ramp_up_p95_1s_w_per_s
+        +float ramp_up_p99_1s_w_per_s
+        +float ramp_down_p99_1s_w_per_s
+        +float ramp_event_frequency_1s
+        +int num_samples
+        +int num_gpus_observed
+        +float sampling_interval_declared_s
+        +float sampling_interval_observed_median_s
+        +float sampling_interval_observed_p95_s
+    }
+
+    class Benchmark {
+        +string company
+        +string system_name
+        +string log_file
+        +float final_eval_accuracy
+        +int num_evals
+        +int samples_count_at_stop
+    }
+
+    Job *-- "1" Workload : workload
+    Job *-- "0..1" Training : training
+    Job *-- "0..1" Scheduling : scheduling
+    Job *-- "0..1" Execution : execution
+    Job *-- "0..1" Energy : energy
+    Job *-- "0..1" Benchmark : benchmark
+```
+
 Times are UTC timestamps, durations are in seconds and power is in watts. `number_gpus` is null for 11 ACME jobs whose GPUs are spread unevenly over nodes.
 
 ## Characterization

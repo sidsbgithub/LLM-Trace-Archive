@@ -1,4 +1,0 @@
-WARNING PARTIAL QLoRA-Experiment/20230817-143106-1xL4048GB-std-oasst1-fp16-fp16-False.log: no final train result (failed: KeyboardInterrupt)
-INFO wrote qlora_runs.csv.gz: 78 rows x 126 columns
-INFO wrote qlora_training_log.csv.gz: 10423 rows x 70 columns
-INFO wrote qlora_flops_profile.csv.gz: 32 rows x 52 columns

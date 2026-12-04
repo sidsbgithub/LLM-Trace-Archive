@@ -1,0 +1,9 @@
+model_name,method,gpu_model,tokens_per_sample,batch_size,number_gpus,number_nodes,source,trace,job_id,user,cpu_num,mem_per_pod_GB,shared_mem_per_pod,type,state,submit_time,start_time,end_time,fail_time,stop_time,train_runtime,queue_time,gpu_time,total_gpus,is_valid
+,,A100-80GB,,,8,2,acme_trace,acme_trace_kalos,dlcb1z2f8fwkf4sc,u212a,240,1000,100.0,SFT,COMPLETED,2023-05-23 18:10:48+00:00,2023-05-23 18:10:59+00:00,2023-05-23 19:05:10+00:00,,,3262,11,52192.0,16,True
+,,A100-80GB,,,8,2,acme_trace,acme_trace_kalos,dlcu3lts4wtadfc3,u212a,240,1000,100.0,SFT,COMPLETED,2023-05-24 05:51:40+00:00,2023-05-24 05:51:53+00:00,2023-05-24 06:47:26+00:00,,,3346,13,53536.0,16,True
+,,A100-80GB,,,8,2,acme_trace,acme_trace_kalos,dlc4v2878q5ab4br,u212a,240,1000,100.0,SFT,COMPLETED,2023-05-24 06:37:05+00:00,2023-05-24 06:37:15+00:00,2023-05-24 07:31:07+00:00,,,3242,10,51872.0,16,True
+,,A100-80GB,,,8,4,acme_trace,acme_trace_kalos,dlc3uyww4evil71f,u212a,480,1000,100.0,SFT,CANCELLED,2023-05-24 13:39:26+00:00,2023-05-24 13:39:34+00:00,2023-05-25 13:36:38+00:00,,2023-05-25 13:36:38+00:00,86232,8,2759424.0,32,False
+,,A100-80GB,,,8,8,acme_trace,acme_trace_kalos,dlcdnxkasxggiz4y,u212a,960,1000,100.0,SFT,CANCELLED,2023-06-01 09:49:37+00:00,2023-06-01 09:49:50+00:00,2023-06-01 09:57:41+00:00,,2023-06-01 09:57:41+00:00,484,13,30976.0,64,False
+,,A100-80GB,,,8,8,acme_trace,acme_trace_kalos,dlc1ng5dl06fchhq,u212a,960,1000,100.0,SFT,COMPLETED,2023-06-01 10:00:55+00:00,2023-06-01 10:01:05+00:00,2023-06-01 10:33:59+00:00,,,1984,10,126976.0,64,True
+,,A100-80GB,,,8,8,acme_trace,acme_trace_kalos,dlc13htiisdzv9i4,u212a,960,1000,100.0,SFT,COMPLETED,2023-06-01 11:33:35+00:00,2023-06-01 11:33:44+00:00,2023-06-01 11:34:56+00:00,,,81,9,5184.0,64,True
+,,A100-80GB,,,8,8,acme_trace,acme_trace_kalos,dlcyi3mro5svwui4,u212a,960,1000,100.0,SFT,COMPLETED,2023-06-01 11:41:49+00:00,2023-06-01 11:42:00+00:00,2023-06-03 04:49:51+00:00,,,148082,11,9477248.0,64,True

@@ -1,4 +1,4 @@
-"""Read all training bundles from raw_data/power_trace into parsed_data/power_trace/power_trace.csv (one row per run)."""
+"""Read all training bundles from raw/power_trace into parsed/power_trace/power_trace.csv (one row per run)."""
 import glob
 import json
 import os
@@ -7,8 +7,8 @@ import re
 import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-IN_DIR = os.path.join(ROOT, "raw_data", "power_trace", "LLM-Power-Trace-Representative-v2", "bundles")
-OUT_DIR = os.path.join(ROOT, "parsed_data", "power_trace")
+IN_DIR = os.path.join(ROOT, "raw", "power_trace", "LLM-Power-Trace-Representative-v2", "bundles")
+OUT_DIR = os.path.join(ROOT, "parsed", "power_trace")
 
 # Provenance / QA / release bookkeeping fields, not workload characteristics.
 DROP = {

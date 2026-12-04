@@ -1,15 +1,13 @@
 """Parse MLPerf Training result logs for llama2_70b_lora into one CSV (one row per run log).
 
 Writes one CSV per MLPerf version: mlperf_v<ver>_llama2_70b_lora.csv.
-
-Usage: python parse_mlperf.py [raw_dir] [out_dir]
 """
-import csv, json, re, sys
+import csv, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "data"
-RAW = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "raw_data" / "mlperf"
-OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "parsed_data" / "mlperf"
+IN_DIR = ROOT / "raw" / "mlperf"
+OUT_DIR = ROOT / "parsed" / "mlperf"
 
 BENCH = "llama2_70b_lora"
 COLS = ["company", "system_name", "gpu", "num_gpus", "num_nodes", "global_batch_size", "log_file", "status", "run_start_ms", "run_stop_ms",
@@ -74,15 +72,15 @@ def system_info(ver_dir, company, system):
 
 def main():
     by_ver = {}
-    for p in sorted(RAW.glob(f"training_results_v*/*/results/*/{BENCH}/result*.txt")):
+    for p in sorted(IN_DIR.glob(f"training_results_v*/*/results/*/{BENCH}/result*.txt")):
         ver = p.parents[4].name.replace("training_results_", "")
         r = parse_log(p)
         r.update(system_info(p.parents[4], p.parents[3].name, p.parents[1].name))
         r.update(company=p.parents[3].name, system_name=p.parents[1].name, log_file=p.name)
         by_ver.setdefault(ver, []).append(r)
-    OUT.mkdir(parents=True, exist_ok=True)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     for ver, rows in by_ver.items():
-        out = OUT / f"mlperf_{ver}_{BENCH}.csv"
+        out = OUT_DIR / f"mlperf_{ver}_{BENCH}.csv"
         with open(out, "w", newline="") as f:
             w = csv.DictWriter(f, COLS)
             w.writeheader()

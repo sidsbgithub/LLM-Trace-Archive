@@ -1,12 +1,12 @@
-"""Filter rows with type == "SFT" from acme_trace_*.csv into parsed_data/acme_trace."""
+"""Filter rows with type == "SFT" from acme_trace_*.csv into parsed/acme_trace."""
 import glob
 import os
 
 import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
-IN_DIR = os.path.join(ROOT, "raw_data", "acme_trace")
-OUT_DIR = os.path.join(ROOT, "parsed_data", "acme_trace")
+IN_DIR = os.path.join(ROOT, "raw", "acme_trace")
+OUT_DIR = os.path.join(ROOT, "parsed", "acme_trace")
 
 os.makedirs(OUT_DIR, exist_ok=True)
 

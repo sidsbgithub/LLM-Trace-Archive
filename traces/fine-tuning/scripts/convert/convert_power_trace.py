@@ -50,6 +50,8 @@ rows = []
 for bundle in sorted(RAW.glob("*/bundles/*.json")):
     for entry in json.loads(bundle.read_text(encoding="utf-8")).values():
         run = entry["run"]
+        if run["workload_type"] != "Training":  # skip inference (vLLM serving) runs
+            continue
         rows.append({
             "model_name": kavier_model(run["model"]),
             "method": run["method"].lower(),

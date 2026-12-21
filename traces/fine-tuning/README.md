@@ -73,6 +73,70 @@ classDiagram
 | Execution | ✓ | ✓ | ✓ | ✓ |
 | Energy | | | ✓ | |
 
+## Assumptions and calibration
+
+### ACME trace
+
+#### Assumptions
+
+ACME Trace doesn't log model, method, sequence length or batch size, so the following are assumed:
+
+- **Model** `llama-7b`, **method** `full` (only SFT jobs), **GPU** `NVIDIA-A100-SXM4-80GB`
+- **Sequence length** 2048, **batch size** 4
+- **GPUs per node** = `gpu_num // node_num`, **nodes** = `node_num`
+
+Tokens and energy per job are estimates, not measurements: Kavier's tokens/s and GPU power × measured duration.
+
+#### Calibration
+
+- A100 and `full` method are calibrated
+- `llama-7b` is not
+
+### MLPerf
+
+#### Assumptions
+Following are assumed:
+
+- **Model** `llama2-70b`, **method** `lora`, **sequence length** 8192 (fixed by the MLPerf benchmark)
+- **Batch size per GPU** = global batch ÷ total GPUs
+- **Tokens** = samples trained × 8192
+- **Measured runtime** = MLPerf time-to-train (`runtime_s`)
+
+#### Calibration
+
+- Only `lora`, the A100-SXM4 and the L40S are calibrated
+- `llama2-70b` and the other 14 GPUs are not
+
+### LLM-PowerTrace
+
+#### Assumptions
+Only training runs. The trace logs model, method, GPU, sequence length, micro-batch size and GPU count. Following are assumed:
+
+- **Nodes** = 1 (the trace has no node count)
+- **Model and GPU names** are mapped to Kavier's names (e.g. `google/gemma-3-4b-it` → `gemma-3-4b-it`)
+
+#### Calibration
+
+- `full` and `lora` are calibrated; `qlora` is not
+- A100-SXM4 and L40S are calibrated; H100-SXM and H200 SXM are not
+- Only `mistral-7b-v0.1` is calibrated; the other models are not
+
+### QLoRA experiment
+
+#### Assumptions
+Inputs come from each run's logged arguments. Following are assumed:
+
+- **Sequence length** = `source_max_len` + `target_max_len` (528)
+- **Model stand-ins**: Llama-2-7B and WizardLM-7B → `llama-7b`; Llama-2-70B and WizardLM-70B → `llama2-70b`
+- **Method** `std` → `full`
+- **Nodes** = 1
+
+#### Calibration
+
+- `full` and `lora` are calibrated; `qlora` (most runs) is not
+- Neither GPU (`A100-80GB`, `L40`) is calibrated
+- None of the models are calibrated
+
 ## Kavier catalog additions
 
 ### GPUs (`gpu.py`)

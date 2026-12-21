@@ -1,0 +1,749 @@
+{
+ "traces": {
+  "swissai/all": {
+   "description": "All requests to the LLM serving platform of the Swiss AI research cluster, July 2024 to October 2025, for many models (see model_id). The GPU is not recorded per request; the OpenTela paper describes clusters with A100 and GH200 GPUs (gpus.json).",
+   "status_mapping": {
+    "DEFAULT": "ok",
+    "ERROR": "error"
+   }
+  },
+  "ghcp-2026/coding-agent": {
+   "description": "Uniform sample of agentic coding sessions of non-enterprise GitHub Copilot users, one week. One row per LLM call: a session has turns (user messages), a turn has one or more LLM calls. Model names are anonymized (Model A is the most used) and the GPU is not disclosed.",
+   "status_mapping": {
+    "Failure": "error",
+    "Success": "ok",
+    "UserCancel": "cancelled",
+    "UserFault": "error"
+   }
+  }
+ },
+ "swissai/all": {
+  "headline": {
+   "requests": 16329237,
+   "errors": 2451168,
+   "error_rate": 0.15010915696795876,
+   "cancelled_rate": 0.0,
+   "first_day": "2024-07-17",
+   "last_day": "2025-10-23",
+   "days_with_requests": 362,
+   "models": 212,
+   "median_requests_per_day": 1659.0,
+   "max_requests_per_day": 1200812,
+   "error_latency_p50": 0.009,
+   "ok_latency_p50": 5.243,
+   "errors_under_100ms": 0.6626730603532683,
+   "errors_over_30s": 0.00864853000691915,
+   "errors_with_output_tokens": 0.0,
+   "errors_without_token_counts": 0.9777281687750493,
+   "error_latency_bands": {
+    "under 0.1 s": 0.654451673651092,
+    "0.1\u20131 s": 0.02031888471128866,
+    "1\u20131.25 s": 0.05258105523570804,
+    "1.25\u20131.5 s": 0.2310425070823379,
+    "1.5\u201330 s": 0.024550336819018526,
+    "30 s \u2013 30 min": 0.005832729539550125,
+    "about 30 min": 0.0028035614041958773,
+    "over 30 min": 1.2239063173148474e-05
+   },
+   "ok_requests_about_30_min": 11
+  },
+  "concentration": {
+   "hours": 4007,
+   "errors_in_worst_1pct_hours": 0.6051816929724931,
+   "errors_in_worst_10pct_hours": 0.9867638611470123,
+   "hours_for_half_of_errors": 28,
+   "hours_with_rate_over_10pct": 0.19177489177489176,
+   "hours_with_rate_over_50pct": 0.12207792207792208,
+   "median_hourly_error_rate": 0.0,
+   "median_daily_error_rate": 0.03806376402391418,
+   "days_with_rate_over_10pct": 0.35315985130111527,
+   "errors_in_worst_10_days": 0.7254978034961292
+  },
+  "incidents": {
+   "count": 130,
+   "hours": 282,
+   "share_of_errors": 0.7335592664395096,
+   "share_of_requests": 0.13024723690396556,
+   "error_rate_outside": 0.04598455514452171,
+   "active_hours_without_errors": 0.5995670995670995,
+   "longest_h": 18,
+   "median_h": 1.0,
+   "list": [
+    {
+     "start": "2025-07-13 04:00",
+     "hours": 15,
+     "requests": 376773,
+     "errors": 295592,
+     "error_rate": 0.7845360469035733,
+     "main_model": "Qwen/Qwen3-32B",
+     "main_model_share": 0.9998985087553114
+    },
+    {
+     "start": "2025-05-26 09:00",
+     "hours": 7,
+     "requests": 203341,
+     "errors": 165630,
+     "error_rate": 0.8145430582125592,
+     "main_model": "swissai/apertus3-8b-prompt-translated",
+     "main_model_share": 0.42347400833182397
+    },
+    {
+     "start": "2025-05-09 09:00",
+     "hours": 1,
+     "requests": 169709,
+     "errors": 163178,
+     "error_rate": 0.9615164782068129,
+     "main_model": "meta-llama/Llama-3.3-70B-Instruct",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-05-25 23:00",
+     "hours": 5,
+     "requests": 171214,
+     "errors": 162474,
+     "error_rate": 0.9489527725536463,
+     "main_model": "swissai/apertus3-8b-6.3T-sft",
+     "main_model_share": 0.999852284057757
+    },
+    {
+     "start": "2025-07-12 18:00",
+     "hours": 4,
+     "requests": 169983,
+     "errors": 148485,
+     "error_rate": 0.8735285293235205,
+     "main_model": "Qwen/Qwen3-32B",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-10-17 03:00",
+     "hours": 5,
+     "requests": 143522,
+     "errors": 139414,
+     "error_rate": 0.9713772104625075,
+     "main_model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+     "main_model_share": 0.5433241998651498
+    },
+    {
+     "start": "2025-04-01 01:00",
+     "hours": 7,
+     "requests": 100484,
+     "errors": 94506,
+     "error_rate": 0.9405079415628359,
+     "main_model": "meta-llama/Llama-3.3-70B-Instruct",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-07-24 20:00",
+     "hours": 3,
+     "requests": 93948,
+     "errors": 63937,
+     "error_rate": 0.6805573295865798,
+     "main_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+     "main_model_share": 0.6172325883291365
+    },
+    {
+     "start": "2025-08-21 21:00",
+     "hours": 13,
+     "requests": 78337,
+     "errors": 63933,
+     "error_rate": 0.8161277557220726,
+     "main_model": "Qwen/Qwen3-32B",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-06-30 03:00",
+     "hours": 2,
+     "requests": 51951,
+     "errors": 51950,
+     "error_rate": 0.9999807510923755,
+     "main_model": "Qwen/Qwen3-32B",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-10-15 04:00",
+     "hours": 4,
+     "requests": 46335,
+     "errors": 46335,
+     "error_rate": 1.0,
+     "main_model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-06-29 18:00",
+     "hours": 2,
+     "requests": 57509,
+     "errors": 45273,
+     "error_rate": 0.787233302613504,
+     "main_model": "Qwen/Qwen3-32B",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-08-09 20:00",
+     "hours": 1,
+     "requests": 71366,
+     "errors": 38694,
+     "error_rate": 0.5421909592803296,
+     "main_model": "Qwen/Qwen3-32B",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2025-08-07 22:00",
+     "hours": 9,
+     "requests": 34096,
+     "errors": 33898,
+     "error_rate": 0.9941928671984983,
+     "main_model": "swissai/apertus3-70b-15T-sft",
+     "main_model_share": 1.0
+    },
+    {
+     "start": "2024-12-07 20:00",
+     "hours": 18,
+     "requests": 24380,
+     "errors": 24344,
+     "error_rate": 0.9985233798195242,
+     "main_model": "meta-llama/Meta-Llama-3.1-70B-Instruct",
+     "main_model_share": 1.0
+    }
+   ]
+  },
+  "load": {
+   "models": 29,
+   "bins": [
+    {
+     "load": "< 1\u00d7",
+     "requests": 437139,
+     "share_of_requests": 0.02841553178813694,
+     "error_rate": 0.0762251823790602,
+     "fast_error_rate": 0.0493527230469027
+    },
+    {
+     "load": "1\u20132\u00d7",
+     "requests": 817542,
+     "share_of_requests": 0.053143029309068855,
+     "error_rate": 0.04892714992012643,
+     "fast_error_rate": 0.03488261153555414
+    },
+    {
+     "load": "2\u20135\u00d7",
+     "requests": 3071970,
+     "share_of_requests": 0.19968856859535075,
+     "error_rate": 0.0738115932121733,
+     "fast_error_rate": 0.0494933218748881
+    },
+    {
+     "load": "5\u201310\u00d7",
+     "requests": 2706502,
+     "share_of_requests": 0.17593189721268568,
+     "error_rate": 0.09655821425589192,
+     "fast_error_rate": 0.0652717049534787
+    },
+    {
+     "load": "10\u201330\u00d7",
+     "requests": 3176881,
+     "share_of_requests": 0.20650814281642285,
+     "error_rate": 0.15735968706413617,
+     "fast_error_rate": 0.12514034992182585
+    },
+    {
+     "load": "30\u2013100\u00d7",
+     "requests": 2950697,
+     "share_of_requests": 0.19180540834988483,
+     "error_rate": 0.13906138109063723,
+     "fast_error_rate": 0.07511648942605764
+    },
+    {
+     "load": "> 100\u00d7",
+     "requests": 2223074,
+     "share_of_requests": 0.1445074219284501,
+     "error_rate": 0.1999704013451644,
+     "fast_error_rate": 0.1800934201920404
+    }
+   ]
+  },
+  "clustering": {
+   "p_error_after_error": 0.8860373451008984,
+   "p_error_after_ok": 0.02013898816494804
+  },
+  "models": {
+   "groups": [
+    {
+     "group": "public open-weight models",
+     "models": 43,
+     "requests": 15292350,
+     "error_rate": 0.13076649435829027,
+     "share_of_errors": 0.8158261694016893
+    },
+    {
+     "group": "in-house models and checkpoints",
+     "models": 101,
+     "requests": 996289,
+     "error_rate": 0.4191063034922598,
+     "share_of_errors": 0.17034776890037728
+    },
+    {
+     "group": "always fails (typo, removed model)",
+     "models": 68,
+     "requests": 33857,
+     "error_rate": 1.0,
+     "share_of_errors": 0.01381259872844293
+    }
+   ],
+   "always_failing_models": 68,
+   "models": 212,
+   "models_over_50pct": 82,
+   "top": [
+    {
+     "model": "meta-llama/Llama-3.3-70B-Instruct",
+     "requests": 7800555,
+     "error_rate": 0.08687445957370982
+    },
+    {
+     "model": "Qwen/Qwen3-32B",
+     "requests": 4949821,
+     "error_rate": 0.19301384837956767
+    },
+    {
+     "model": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+     "requests": 1237004,
+     "error_rate": 0.00019078353829090285
+    },
+    {
+     "model": "meta-llama/Meta-Llama-3.1-70B-Instruct",
+     "requests": 516208,
+     "error_rate": 0.16653170814865326
+    },
+    {
+     "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+     "requests": 344809,
+     "error_rate": 0.42934784184867564
+    },
+    {
+     "model": "Qwen/Qwen2.5-VL-72B-Instruct",
+     "requests": 219401,
+     "error_rate": 0.18844946012096572
+    },
+    {
+     "model": "swissai/apertus3-8b-6.3T-sft",
+     "requests": 177805,
+     "error_rate": 0.9140462866623549
+    },
+    {
+     "model": "swissai/Apertus-8B-Instruct",
+     "requests": 168656,
+     "error_rate": 0.05879423204629542
+    },
+    {
+     "model": "openai/gpt-oss-120b",
+     "requests": 100026,
+     "error_rate": 0.6557595025293423
+    },
+    {
+     "model": "swissai/apertus3-70b-15T-sft",
+     "requests": 93914,
+     "error_rate": 0.4735609174351002
+    }
+   ]
+  },
+  "filters": {
+   "nothing removed": {
+    "error_rate": 0.15010915696795876,
+    "kept": 1.0
+   },
+   "errors under 0.1 s": {
+    "error_rate": 0.05622916257789743,
+    "kept": 0.9005267055649936
+   },
+   "models that always fail": {
+    "error_rate": 0.1483433341229232,
+    "kept": 0.9979266024493367
+   },
+   "busiest 1% of minutes": {
+    "error_rate": 0.15441396162114338,
+    "kept": 0.6979093389360446
+   },
+   "fast errors + always-failing models": {
+    "error_rate": 0.05409251199145457,
+    "kept": 0.8984925627572189
+   },
+   "10 days with most errors": {
+    "error_rate": 0.05718654514823647,
+    "kept": 0.7205417497461761
+   },
+   "fast errors + always-failing models + 10 worst days": {
+    "error_rate": 0.03412890028808838,
+    "kept": 0.7033407010995064
+   }
+  },
+  "top_days": [
+   {
+    "day": "2025-04-01",
+    "requests": 406527,
+    "errors": 94788,
+    "error_rate": 0.2331653248123741,
+    "main_model": "meta-llama/Llama-3.3-70B-Instruct",
+    "main_model_requests": 406527,
+    "main_model_error_rate": 0.2331653248123741,
+    "main_model_share_of_errors": 1.0,
+    "errors_under_100ms": 0.998101025446259
+   },
+   {
+    "day": "2025-05-09",
+    "requests": 552142,
+    "errors": 164586,
+    "error_rate": 0.2980863618417001,
+    "main_model": "meta-llama/Llama-3.3-70B-Instruct",
+    "main_model_requests": 552132,
+    "main_model_error_rate": 0.2980917606659277,
+    "main_model_share_of_errors": 1.0,
+    "errors_under_100ms": 0.997976741642667
+   },
+   {
+    "day": "2025-05-26",
+    "requests": 375909,
+    "errors": 318129,
+    "error_rate": 0.8462925867696703,
+    "main_model": "swissai/apertus3-8b-6.3T-sft",
+    "main_model_requests": 151723,
+    "main_model_error_rate": 0.9902717452199074,
+    "main_model_share_of_errors": 0.47228325616338024,
+    "errors_under_100ms": 0.6445058451131459
+   },
+   {
+    "day": "2025-06-29",
+    "requests": 138624,
+    "errors": 70423,
+    "error_rate": 0.5080144852262235,
+    "main_model": "Qwen/Qwen3-32B",
+    "main_model_requests": 138504,
+    "main_model_error_rate": 0.508454629469185,
+    "main_model_share_of_errors": 1.0,
+    "errors_under_100ms": 0.0
+   },
+   {
+    "day": "2025-07-12",
+    "requests": 194941,
+    "errors": 162689,
+    "error_rate": 0.8345550705085129,
+    "main_model": "Qwen/Qwen3-32B",
+    "main_model_requests": 194936,
+    "main_model_error_rate": 0.8345764763819921,
+    "main_model_share_of_errors": 1.0,
+    "errors_under_100ms": 0.9917203990435739
+   },
+   {
+    "day": "2025-07-13",
+    "requests": 402039,
+    "errors": 297570,
+    "error_rate": 0.7401520747987136,
+    "main_model": "Qwen/Qwen3-32B",
+    "main_model_requests": 400850,
+    "main_model_error_rate": 0.7422726705750281,
+    "main_model_share_of_errors": 0.9998991833854219,
+    "errors_under_100ms": 0.9603723493631751
+   },
+   {
+    "day": "2025-07-24",
+    "requests": 149346,
+    "errors": 68763,
+    "error_rate": 0.46042746374191473,
+    "main_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "main_model_requests": 66049,
+    "main_model_error_rate": 0.6034307862344623,
+    "main_model_share_of_errors": 0.5796140366185303,
+    "errors_under_100ms": 0.9542050230501868
+   },
+   {
+    "day": "2025-07-27",
+    "requests": 963695,
+    "errors": 288266,
+    "error_rate": 0.2991257607438038,
+    "main_model": "meta-llama/Llama-3.3-70B-Instruct",
+    "main_model_requests": 962617,
+    "main_model_error_rate": 0.2992290807247327,
+    "main_model_share_of_errors": 0.9992264089417413,
+    "errors_under_100ms": 0.9305225035210535
+   },
+   {
+    "day": "2025-08-09",
+    "requests": 1200812,
+    "errors": 168552,
+    "error_rate": 0.1403650196700233,
+    "main_model": "Qwen/Qwen3-32B",
+    "main_model_requests": 1192735,
+    "main_model_error_rate": 0.13507442977694123,
+    "main_model_share_of_errors": 0.9558355878304619,
+    "errors_under_100ms": 0.7637464995965637
+   },
+   {
+    "day": "2025-10-17",
+    "requests": 179305,
+    "errors": 144551,
+    "error_rate": 0.8061738378740135,
+    "main_model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+    "main_model_requests": 93811,
+    "main_model_error_rate": 0.8251910756734285,
+    "main_model_share_of_errors": 0.5355341713305338,
+    "errors_under_100ms": 7.609770945894529e-05
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2024-07",
+    "requests": 56,
+    "error_rate": 0.21428571428571427
+   },
+   {
+    "month": "2024-08",
+    "requests": 188,
+    "error_rate": 0.015957446808510637
+   },
+   {
+    "month": "2024-09",
+    "requests": 16482,
+    "error_rate": 0.0
+   },
+   {
+    "month": "2024-10",
+    "requests": 2614,
+    "error_rate": 0.0019127773527161439
+   },
+   {
+    "month": "2024-11",
+    "requests": 77797,
+    "error_rate": 0.0003470570844634112
+   },
+   {
+    "month": "2024-12",
+    "requests": 547278,
+    "error_rate": 0.2125921378166124
+   },
+   {
+    "month": "2025-01",
+    "requests": 79010,
+    "error_rate": 0.022845209467156055
+   },
+   {
+    "month": "2025-02",
+    "requests": 1710364,
+    "error_rate": 0.006502709364790185
+   },
+   {
+    "month": "2025-03",
+    "requests": 1395368,
+    "error_rate": 0.0018704743121527798
+   },
+   {
+    "month": "2025-04",
+    "requests": 1770967,
+    "error_rate": 0.054814685987937664
+   },
+   {
+    "month": "2025-05",
+    "requests": 2231763,
+    "error_rate": 0.22966237902501296
+   },
+   {
+    "month": "2025-06",
+    "requests": 348421,
+    "error_rate": 0.46334176183410297
+   },
+   {
+    "month": "2025-07",
+    "requests": 3355220,
+    "error_rate": 0.262649245056956
+   },
+   {
+    "month": "2025-08",
+    "requests": 3991005,
+    "error_rate": 0.10672274276779908
+   },
+   {
+    "month": "2025-09",
+    "requests": 157998,
+    "error_rate": 0.060570386966923635
+   },
+   {
+    "month": "2025-10",
+    "requests": 644706,
+    "error_rate": 0.35896206953246906
+   }
+  ]
+ },
+ "ghcp-2026/coding-agent": {
+  "headline": {
+   "requests": 9300674,
+   "errors": 51638,
+   "error_rate": 0.005552070742399959,
+   "cancelled_rate": 0.0077276119988723396,
+   "first_day": "2026-06-01",
+   "last_day": "2026-06-07",
+   "days_with_requests": 7,
+   "models": 37,
+   "median_requests_per_day": 1654196.0,
+   "max_requests_per_day": 1827507,
+   "error_latency_p50": 1.6679639,
+   "ok_latency_p50": 5.31687045,
+   "errors_under_100ms": 0.008482125566443318,
+   "errors_over_30s": 0.12932336651303303,
+   "errors_with_output_tokens": 0.0,
+   "errors_without_token_counts": 1.0,
+   "error_latency_bands": {
+    "under 0.1 s": 0.008482125566443318,
+    "0.1\u20131 s": 0.29908207134280956,
+    "1\u20131.25 s": 0.08098687013439715,
+    "1.25\u20131.5 s": 0.07072311088733103,
+    "1.5\u201330 s": 0.4113830899725009,
+    "30 s \u2013 30 min": 0.12639916340679344,
+    "about 30 min": 1.9365583485030405e-05,
+    "over 30 min": 0.0029048375227545605
+   },
+   "ok_requests_about_30_min": 0
+  },
+  "concentration": {
+   "hours": 168,
+   "errors_in_worst_1pct_hours": 0.013807661024826678,
+   "errors_in_worst_10pct_hours": 0.20240907858553778,
+   "hours_for_half_of_errors": 44,
+   "hours_with_rate_over_10pct": 0.0,
+   "hours_with_rate_over_50pct": 0.0,
+   "median_hourly_error_rate": 0.0056667540821239235,
+   "median_daily_error_rate": 0.005579145397522422,
+   "days_with_rate_over_10pct": 0.0,
+   "errors_in_worst_10_days": 1.0
+  },
+  "incidents": {
+   "count": 0,
+   "hours": 0,
+   "share_of_errors": 0.0,
+   "longest_h": 0,
+   "median_h": 0,
+   "list": []
+  },
+  "load": null,
+  "clustering": {
+   "p_error_after_error": 0.04129142215249937,
+   "p_error_after_ok": 0.005352035743524384
+  },
+  "models": {
+   "groups": [
+    {
+     "group": "public open-weight models",
+     "models": 36,
+     "requests": 9300655,
+     "error_rate": 0.005550039217668003,
+     "share_of_errors": 0.9996320539137844
+    },
+    {
+     "group": "always fails (typo, removed model)",
+     "models": 1,
+     "requests": 19,
+     "error_rate": 1.0,
+     "share_of_errors": 0.00036794608621557766
+    }
+   ],
+   "always_failing_models": 1,
+   "models": 37,
+   "models_over_50pct": 1,
+   "top": [
+    {
+     "model": "ghcp-2026/Model A",
+     "requests": 2396479,
+     "error_rate": 0.0034170964986549018
+    },
+    {
+     "model": "ghcp-2026/Model B",
+     "requests": 1313698,
+     "error_rate": 0.0070625059945284225
+    },
+    {
+     "model": "ghcp-2026/Model C",
+     "requests": 973888,
+     "error_rate": 0.003208787868830913
+    },
+    {
+     "model": "ghcp-2026/Model F",
+     "requests": 848677,
+     "error_rate": 0.009680950467610175
+    },
+    {
+     "model": "ghcp-2026/Model E",
+     "requests": 766557,
+     "error_rate": 0.006230456443552143
+    },
+    {
+     "model": "ghcp-2026/Model D",
+     "requests": 762603,
+     "error_rate": 0.005828720841643686
+    },
+    {
+     "model": "ghcp-2026/Model H",
+     "requests": 433968,
+     "error_rate": 0.0032352615861077315
+    },
+    {
+     "model": "ghcp-2026/Model I",
+     "requests": 399858,
+     "error_rate": 0.0031961346277928665
+    },
+    {
+     "model": "ghcp-2026/Model G",
+     "requests": 386746,
+     "error_rate": 0.0038552434931453717
+    },
+    {
+     "model": "ghcp-2026/Model K",
+     "requests": 200547,
+     "error_rate": 0.008910629428513017
+    }
+   ]
+  },
+  "filters": {
+   "nothing removed": {
+    "error_rate": 0.005552070742399959,
+    "kept": 1.0
+   },
+   "errors under 0.1 s": {
+    "error_rate": 0.005505236641306737,
+    "kept": 0.9999529066388092
+   },
+   "models that always fail": {
+    "error_rate": 0.005550039217668003,
+    "kept": 0.9999979571372999
+   },
+   "busiest 1% of minutes": {
+    "error_rate": 0.0055686142023998,
+    "kept": 0.9764081613870135
+   },
+   "fast errors + always-failing models": {
+    "error_rate": 0.005503204925218412,
+    "kept": 0.9999508637761091
+   }
+  },
+  "copilot": {
+   "initiator": {
+    "user": {
+     "requests": 1128972,
+     "error_rate": 0.02809547092399103,
+     "share_of_errors": 0.6142569425616794
+    },
+    "agent": {
+     "requests": 8155285,
+     "error_rate": 0.0022684676255949362,
+     "share_of_errors": 0.3582632944730625
+    }
+   },
+   "errors_followed_by_call_in_session": 0.6645299972888183,
+   "next_call_ok_after_error": 0.3907620574092962,
+   "next_call_same_turn_after_error": 0.11598047949184709,
+   "next_call_status_after_error": {
+    "error": 0.5747923648550197,
+    "ok": 0.3907620574092962,
+    "cancelled": 0.0344455777356841
+   },
+   "gap_to_next_call_after_error_s": 50.14499999996042,
+   "sessions": 300749,
+   "sessions_with_error": 0.08610502445560916,
+   "sessions_only_errors": 0.02362435120316277
+  }
+ }
+}

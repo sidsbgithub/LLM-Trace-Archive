@@ -7,9 +7,9 @@ Prices: $2.20 and $4.75 per GPU hour (Splitwise, Table I). Power of a busy GPU: 
 **Compare the GPUs, do not use the latencies as predictions.** Kavier runs one request at a time on one GPU, without batching and
 queueing, and does not check the memory: Llama 2 70B needs 140 GB in 16 bit, so at least two of these GPUs.
 
-![H100 compared with the A100 in each phase, one dot per trace. Left of the line the H100 needs less, right of it the A100](gpu_per_phase.png)
+![What one token costs in each phase, simulated with Kavier. Every request of the trace runs alone on one GPU; time is the prefill or decode time of all requests divided by their input or output tokens. Energy is that time at Kavier's power of a busy GPU (384 W, 671 W), cost that time at the GPU's price per hour. Prefill: the H100 needs less of all three. Decode: the H100 is faster, but its higher power and price make a token cost more energy and money than on the A100. Kavier's decode time per token does not depend on the request, so both traces have the same decode values](gpu_per_phase.png)
 
-*H100 compared with the A100 in each phase, one dot per trace. Left of the line the H100 needs less, right of it the A100*
+*What one token costs in each phase, simulated with Kavier. Every request of the trace runs alone on one GPU; time is the prefill or decode time of all requests divided by their input or output tokens. Energy is that time at Kavier's power of a busy GPU (384 W, 671 W), cost that time at the GPU's price per hour. Prefill: the H100 needs less of all three. Decode: the H100 is faster, but its higher power and price make a token cost more energy and money than on the A100. Kavier's decode time per token does not depend on the request, so both traces have the same decode values*
 
 ## Best GPU per phase (Kavier)
 
@@ -33,11 +33,15 @@ All columns: [gpu_per_phase.csv](gpu_per_phase.csv)
 
 All columns: [gpu_per_phase_measured.csv](gpu_per_phase_measured.csv)
 
+![Kavier's simulated times next to the medians that the paper measured with Llama 70B (Table IV, no batching). Kavier runs the model on one GPU, the paper on a machine with 8 GPUs that splits every layer over them, so Kavier's absolute times are much longer on the A100: 10.0 to 12.0 times for the first token, 2.2 to 2.9 times between tokens. The choice of the GPU only uses how much faster the H100 is, and that is closer: 3.1 times (Kavier) and 1.8 to 1.9 times (measured) for the first token, 1.6 and 1.4 to 1.7 times between tokens](kavier_vs_measured.png)
+
+*Kavier's simulated times next to the medians that the paper measured with Llama 70B (Table IV, no batching). Kavier runs the model on one GPU, the paper on a machine with 8 GPUs that splits every layer over them, so Kavier's absolute times are much longer on the A100: 10.0 to 12.0 times for the first token, 2.2 to 2.9 times between tokens. The choice of the GPU only uses how much faster the H100 is, and that is closer: 3.1 times (Kavier) and 1.8 to 1.9 times (measured) for the first token, 1.6 and 1.4 to 1.7 times between tokens*
+
 Measured: median time to the first token (prefill) and between tokens (decode) of Llama 70B on machines with 8 GPUs (Splitwise, Table IV). The energy uses Kavier's power for both phases; the paper found that a decode draws less than that. For the decode of the code trace the paper prints a ratio of 0.70, but its own 52 and 31 ms give 0.60; the A100 wins with both.
 
-![The four ways to combine the GPUs, relative to A100 only (lower is better). Green: the best GPU of each phase](configurations.png)
+![The four ways to combine the GPUs, simulated with Kavier on whole requests (lower is better). Prefill and decode of a request run on the GPU named for that phase; if the two differ, the request also waits for its KV cache to be copied at 25 GB/s. Latency: prefill, copy and decode of a request that runs alone. Energy and cost: GPU time of all requests at Kavier's power and the GPU's price, per 1,000 requests. Green: the best GPU of each phase combined](configurations.png)
 
-*The four ways to combine the GPUs, relative to A100 only (lower is better). Green: the best GPU of each phase*
+*The four ways to combine the GPUs, simulated with Kavier on whole requests (lower is better). Prefill and decode of a request run on the GPU named for that phase; if the two differ, the request also waits for its KV cache to be copied at 25 GB/s. Latency: prefill, copy and decode of a request that runs alone. Energy and cost: GPU time of all requests at Kavier's power and the GPU's price, per 1,000 requests. Green: the best GPU of each phase combined*
 
 ## Whole requests
 

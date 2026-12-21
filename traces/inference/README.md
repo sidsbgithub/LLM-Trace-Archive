@@ -164,12 +164,18 @@ Which GPU for the prefill and which for the decode, if we serve the Splitwise tr
 git submodule update --init                     # once: Kavier is in external/kavier
 cd kavier_scripts
 python3 splitwise_scenario.py                   # ~1 second
+python3 splitwise_latex.py                      # optional: the charts as LaTeX figures, from the CSV files
 ```
 
 It simulates every request on both GPUs with Kavier, compares time, energy and cost of each phase and of the four ways to combine the
 GPUs, and repeats the choice with the speeds measured in the Splitwise paper. See [report.md](kavier_results/splitwise/report.md). Kavier
 has no batching or queueing and does not check if the model fits into the memory, so compare the GPUs and do not use the latencies as
 predictions.
+
+`splitwise_latex.py` writes the three charts as compact pgfplots figures with their captions to `kavier_results/splitwise/latex/`
+(`gpu_per_phase.tex`, `kavier_vs_measured.tex`, `configurations.tex`; all three in `preview.pdf`). Each file is a whole `figure` that
+fits `\linewidth`, also one column of a paper with two. In the document: `\usepackage{pgfplots}`, `\usepgfplotslibrary{groupplots}`,
+`\pgfplotsset{compat=1.18}` and `\input{gpu_per_phase.tex}`.
 
 ## Analysis (`analysis_results/`)
 

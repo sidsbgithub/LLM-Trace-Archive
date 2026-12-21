@@ -5,4 +5,5 @@ numpy>=2.0
 orjson>=3.10
 pandas>=2.2
 pyarrow>=17
+reportlab>=4.0  # only for analysis_scripts/failure_comparison_pdf.py
 tqdm>=4.67

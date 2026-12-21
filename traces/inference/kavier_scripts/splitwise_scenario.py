@@ -29,6 +29,7 @@ if not KAVIER.exists():
     sys.exit("external/kavier is empty. Run: git submodule update --init")
 sys.path[:0] = [str(KAVIER), str(ROOT / "analysis_scripts")]
 
+import matplotlib  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -115,46 +116,126 @@ def measured_row(name, phase, kavier):
             **choose(ratios), "best_kavier": kavier["best"]}
 
 
-def phase_chart(phases, measured):
-    """H100 / A100 per phase and metric: simulated and with the measured speeds."""
-    fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.5), sharey=True)
-    for ax, phase in zip(axes, PHASES):
-        for y, metric in enumerate(reversed(METRICS)):
-            for df, color, offset, label in ((phases, BLUE, 0.12, "simulated with Kavier"),
-                                             (measured, ORANGE, -0.12, "with the speeds measured in the paper")):
-                values = df[df["phase"] == phase].set_index("trace")[f"{metric}_h100_vs_a100"]
-                ax.hlines(y + offset, values.min(), values.max(), color=color, alpha=0.45, linewidth=3)
-                ax.plot(values, [y + offset] * len(values), "o", color=color, markersize=8, markeredgecolor="white", label=label if y == 0 else None)
-                ax.text(values.max() + 0.05, y + offset, " / ".join(dict.fromkeys(f"{v:.2f}" for v in values)), va="center", fontsize=8,
-                        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
-        ax.axvline(1, color=INK, linewidth=1, zorder=1)
-        ax.text(0.98, 2.62, "H100 is better", ha="right", fontsize=8)
-        ax.text(1.02, 2.62, "A100 is better", ha="left", fontsize=8)
-        ax.set(title=phase, xlim=(0.2, 1.9), ylim=(-0.45, 2.85), xlabel="H100 / A100")
-        ax.set_yticks(range(3), reversed(METRICS))
-        ax.grid(axis="y", visible=False)
-    fig.legend(*axes[0].get_legend_handles_labels(), loc="outside upper center", ncols=2)
+UNITS = {"time": ("ms per {}", lambda v: f"{v:.3g}"), "energy": ("Wh per 1M {}s", lambda v: f"{v:,.0f}"),
+         "cost": ("$ per 1M {}s", lambda v: f"${v:.2f}")}
+TOKEN = {"prefill": "input token", "decode": "output token"}
+GPU_COLOR = {"A100": BLUE, "H100": ORANGE}
+
+
+def bars(ax, labels, values, colors, fmt, alphas=None):
+    """Horizontal bars from top to bottom, each with its value at the end."""
+    y = np.arange(len(values))[::-1]
+    ax.barh(y, values, color=colors, height=0.7, alpha=None if alphas is None else 1)
+    if alphas is not None:  # lighter bars: draw again with transparency over a white base
+        for yi, v, c, a in zip(y, values, colors, alphas):
+            ax.barh(yi, v, color="white", height=0.7)
+            ax.barh(yi, v, color=c, height=0.7, alpha=a)
+    for yi, v in zip(y, values):
+        ax.text(v, yi, " " + fmt(v), va="center", fontsize=8)
+    ax.set_yticks(y, labels)
+    ax.set_xlim(0, max(values) * 1.22)
+    if max(values) >= 1000:
+        ax.xaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("{x:,.0f}"))
+    ax.grid(axis="y", visible=False)
+
+
+def phase_chart(phases):
+    """Kavier's time, energy and cost of each phase per token, on both GPUs."""
+    fig, axes = plt.subplots(len(METRICS), len(PHASES), figsize=(9.5, 5.6))
+    for col, phase in enumerate(PHASES):
+        df = phases[phases["phase"] == phase]
+        for row, metric in enumerate(METRICS):
+            unit, fmt = UNITS[metric]
+            labels = [f"{t.split('/')[1]}, {g}" for t in df["trace"] for g in GPUS]
+            values = [v for _, r in df.iterrows() for v in (r[f"{metric}_a100"], r[f"{metric}_h100"])]
+            ax = axes[row, col]
+            bars(ax, labels, values, [GPU_COLOR[g] for _ in df["trace"] for g in GPUS], fmt)
+            ax.set_title(f"{phase}: {metric}, {unit.format(TOKEN[phase])}")
     return fig
+
+
+def measured_chart(configs, phases):
+    """Median time of the first token and between tokens: Kavier next to what the paper measured."""
+    names = list(MEASURED)
+    fig, axes = plt.subplots(len(names), len(PHASES), figsize=(9.5, 1.55 * len(names) + 0.6), squeeze=False)
+    for row, name in zip(axes, names):
+        for ax, phase in zip(row, PHASES):
+            if phase == "prefill":  # median time to the first token of a request
+                kavier = configs[configs["trace"] == name].set_index("config")["ttft_median_s"] * 1000
+                kavier = {g: kavier[f"{g} only"] for g in GPUS}
+                title = "median ms to the first token"
+            else:  # Kavier's decode takes the same time for every token
+                r = phases[(phases["trace"] == name) & (phases["phase"] == "decode")].iloc[0]
+                kavier, title = {g: r[f"time_{g.lower()}"] for g in GPUS}, "median ms between tokens"
+            labels, values, colors, alphas = [], [], [], []
+            for g, paper in zip(GPUS, MEASURED[name][phase]):
+                labels += [f"{g}, Kavier (1 GPU)", f"{g}, measured (8 GPUs)"]
+                values += [kavier[g], paper]
+                colors += [GPU_COLOR[g]] * 2
+                alphas += [1, 0.4]
+            bars(ax, labels, values, colors, lambda v: f"{v:,.0f}", alphas)
+            ax.set_title(f"{name}: {title}")
+    return fig
+
+
+def measured_numbers(configs, phases):
+    """Ranges over the traces: Kavier / measured on the A100, and H100 speed-up, per phase."""
+    out = {}
+    for phase in PHASES:
+        longer, kavier_up, paper_up = [], [], []
+        for name, paper in MEASURED.items():
+            if phase == "prefill":
+                ms = configs[configs["trace"] == name].set_index("config")["ttft_median_s"] * 1000
+                a, h = ms["A100 only"], ms["H100 only"]
+            else:
+                r = phases[(phases["trace"] == name) & (phases["phase"] == "decode")].iloc[0]
+                a, h = r["time_a100"], r["time_h100"]
+            longer.append(a / paper[phase][0])
+            kavier_up.append(a / h)
+            paper_up.append(paper[phase][0] / paper[phase][1])
+        out[phase] = [" to ".join(dict.fromkeys(f"{v:.1f}" for v in (min(x), max(x)))) for x in (longer, kavier_up, paper_up)]
+    return out
 
 
 def config_chart(configs, phases):
     """Highlights the combination of the GPUs that won the two phases."""
     names = list(dict.fromkeys(configs["trace"]))
-    metrics = {"latency_median_s": "median latency", "wh_per_1000_requests": "energy", "usd_per_1000_requests": "cost"}
-    fig, axes = plt.subplots(len(names), 3, figsize=(10, 1.75 * len(names) + 0.4), sharey=True, squeeze=False)
+    metrics = {"latency_median_s": ("median latency (s)", lambda v: f"{v:.2f}"),
+               "wh_per_1000_requests": ("Wh per 1,000 requests", lambda v: f"{v:,.0f}"),
+               "usd_per_1000_requests": ("$ per 1,000 requests", lambda v: f"${v:.2f}")}
+    fig, axes = plt.subplots(len(names), 3, figsize=(10, 1.75 * len(names) + 0.4), squeeze=False)
     for row, name in zip(axes, names):
         df = configs[configs["trace"] == name].set_index("config")
         best = tuple(phases[phases["trace"] == name].set_index("phase")["best"][list(PHASES)])
-        for ax, (column, title) in zip(row, metrics.items()):
-            value = (df[column] / df.loc["A100 only", column]).iloc[::-1]
-            colors = [AQUA if CONFIGS[c] == best else NEUTRAL for c in value.index]
-            ax.barh(value.index, value, color=colors, height=0.62)
-            for y, v in enumerate(value):
-                ax.text(v + 0.02, y, f"{v:.2f}", va="center", fontsize=8)
-            ax.set(title=f"{name}: {title}", xlim=(0, 1.5), xticks=[])
-            ax.grid(False)
+        for i, (ax, (column, (title, fmt))) in enumerate(zip(row, metrics.items())):
+            bars(ax, df.index if i == 0 else [""] * len(df), df[column], [AQUA if CONFIGS[c] == best else NEUTRAL for c in df.index], fmt)
+            ax.set(title=f"{name}: {title}", xticks=[])
             ax.spines["bottom"].set_visible(False)
     return fig
+
+
+def captions(configs, phases):
+    """Caption of each chart, for report.md and for the LaTeX figures of splitwise_latex.py."""
+    nums = measured_numbers(configs, phases)
+    return {
+        "gpu_per_phase":
+            "What one token costs in each phase, simulated with Kavier. Every request of the trace runs alone on one GPU; time is the "
+            "prefill or decode time of all requests divided by their input or output tokens. Energy is that time at Kavier's power of a "
+            f"busy GPU ({watt('A100'):.0f} W, {watt('H100'):.0f} W), cost that time at the GPU's price per hour. Prefill: the H100 needs "
+            "less of all three. Decode: the H100 is faster, but its higher power and price make a token cost more energy and money than "
+            "on the A100. Kavier's decode time per token does not depend on the request, so both traces have the same decode values",
+        "kavier_vs_measured":
+            "Kavier's simulated times next to the medians that the paper measured with Llama 70B (Table IV, no batching). Kavier runs "
+            "the model on one GPU, the paper on a machine with 8 GPUs that splits every layer over them, so Kavier's absolute times are "
+            f"much longer on the A100: {nums['prefill'][0]} times for the first token, {nums['decode'][0]} times between tokens. The "
+            "choice of the GPU only uses how much faster the H100 is, and that is closer: "
+            f"{nums['prefill'][1]} times (Kavier) and {nums['prefill'][2]} times (measured) for the first token, "
+            f"{nums['decode'][1]} and {nums['decode'][2]} times between tokens",
+        "configurations":
+            "The four ways to combine the GPUs, simulated with Kavier on whole requests (lower is better). Prefill and decode of a "
+            "request run on the GPU named for that phase; if the two differ, the request also waits for its KV cache to be copied at "
+            f"{LINK_BYTES_PER_S / 1e9:.0f} GB/s. Latency: prefill, copy and decode of a request that runs alone. Energy and cost: GPU "
+            "time of all requests at Kavier's power and the GPU's price, per 1,000 requests. Green: the best GPU of each phase combined"}
 
 
 def main():
@@ -182,8 +263,8 @@ queueing, and does not check the memory: Llama 2 70B needs 140 GB in 16 bit, so 
 """, out_dir=OUT_DIR)
     two = lambda x: f"{x:.2f}"  # noqa: E731
     sig = lambda x: f"{x:.3g}"  # noqa: E731
-    report.chart(phase_chart(phases, measured), "gpu_per_phase",
-                 "H100 compared with the A100 in each phase, one dot per trace. Left of the line the H100 needs less, right of it the A100")
+    caption = captions(configs, phases)
+    report.chart(phase_chart(phases), "gpu_per_phase", caption["gpu_per_phase"])
     report.table(phases, "gpu_per_phase", "Best GPU per phase (Kavier)", {
         "trace": ("Trace", None), "phase": ("Phase", None), "time_a100": ("ms per token, A100", sig), "time_h100": ("H100", sig),
         "energy_a100": ("Wh per 1M tokens, A100", num), "energy_h100": ("H100", num), "cost_a100": ("$ per 1M tokens, A100", two),
@@ -193,11 +274,11 @@ queueing, and does not check the memory: Llama 2 70B needs 140 GB in 16 bit, so 
         "trace": ("Trace", None), "phase": ("Phase", None), "measured_ms_a100": ("Measured ms, A100", num), "measured_ms_h100": ("H100", num),
         **{f"{m}_h100_vs_a100": (f"H100 / A100: {m}", two) for m in METRICS}, "best": ("Best (2 of 3)", None),
         "best_kavier": ("Best with Kavier", None)})
+    report.chart(measured_chart(configs, phases), "kavier_vs_measured", caption["kavier_vs_measured"])
     report.text("Measured: median time to the first token (prefill) and between tokens (decode) of Llama 70B on machines with 8 GPUs (Splitwise, "
                 "Table IV). The energy uses Kavier's power for both phases; the paper found that a decode draws less than that. "
                 "For the decode of the code trace the paper prints a ratio of 0.70, but its own 52 and 31 ms give 0.60; the A100 wins with both.")
-    report.chart(config_chart(configs, phases), "configurations", "The four ways to combine the GPUs, relative to A100 only (lower is better). "
-                 "Green: the best GPU of each phase")
+    report.chart(config_chart(configs, phases), "configurations", caption["configurations"])
     report.table(configs, "configurations", "Whole requests", {
         "trace": ("Trace", None), "config": ("GPUs", None), "ttft_median_s": ("Median time to first token (s)", two),
         "latency_median_s": ("Median latency (s)", two), "latency_p99_s": ("p99 latency (s)", two),
